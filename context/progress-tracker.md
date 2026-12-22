@@ -1,0 +1,144 @@
+# Progress Tracker
+
+Update this file after every meaningful implementation
+change.
+
+## Current Phase
+
+- Unit 1 selesai (2026-12-23). Unit 2 siap dimulai.
+
+## Current Goal
+
+- Unit 2: data penitip.
+
+## Completed
+
+- Unit 1: fondasi dan login (2026-12-23).
+  - Vite + React + TS strict, Tailwind dengan token warna, Inter,
+    shadcn (Button, Input, Toast), React Router, koneksi Supabase.
+  - Migrasi `profiles` dan `user_roles` + RLS; peran rangkap dijaga
+    database.
+  - Halaman masuk, menu per peran (HP menu bawah, laptop menu samping),
+    halaman Akun, pesan saat server tidak bisa dihubungi.
+  - `npm test` lolos 6/6; dicoba pemilik proyek di HP dan laptop.
+  - Netlify belum dihubungkan; disiapkan sebelum uji coba satu minggu.
+  - `supabase/setup/` dijalankan di SQL Editor dengan peran `postgres`,
+    bukan `authenticated`. `beri-peran.sql` berisi email asli dan tidak
+    masuk Git; contohnya ada di `beri-peran.contoh.sql`.
+
+## In Progress
+
+- None yet.
+
+## Next Up
+
+Kerjakan berurutan.
+
+| #  | Unit                          | Selesai kalau                                                                                                                     | Menunggu |
+| -- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| #  | Unit | Batas sistem | Membangun | Selesai kalau | Menunggu |
+| -- | ---- | ------------ | --------- | ------------- | -------- |
+| 1  | Fondasi dan login | `akun`, `lib`, `components` | Vite + React + TS strict, Tailwind + token warna, Inter, shadcn (Button, Input, Toast), React Router, koneksi Supabase, tabel profil dan peran + RLS, halaman masuk, kerangka menu per peran (HP: menu bawah, laptop: menu samping), Vitest, Netlify + `_redirects`, pesan saat Supabase dijeda | Aplikasi terbuka di HP; setiap peran bisa masuk dan melihat menunya; petugas ditolak database saat membuka data ketua | Proyek Supabase, akun Netlify, akun uji per peran |
+| 2  | Data penitip | `titipan` | Tabel `consignor` + RLS, daftar dan form penitip (Table, Dialog) | Ketua dan sekretaris menambah dan mengubah penitip; petugas ditolak | 1 |
+| 3  | Produk dan SKU | `produk` | Tabel produk dengan `owner_type` dan jenis, SKU otomatis per jenis yang tidak berubah, data titipan (penitip, `consign_price`, jadwal bayar), log perubahan harga (Select, Badge) | Produk titipan, milik koperasi, dan jasa bisa didaftarkan; SKU muncul otomatis; perubahan harga tercatat; petugas ditolak | 2 |
+| 4  | Jadwal jaga | `akun` | Tabel `shift` (utama dan pengganti), hanya ketua dan sekretaris yang mengubah, riwayat perubahan, fungsi database `is_on_shift` | Ketua atau sekretaris mengisi petugas utama dan pengganti; perubahan jadwal tercatat; peran lain ditolak | 1 |
+| 5  | Barang masuk titipan | `stok` | `stock_batch` dan pergerakan stok, stok tidak bisa minus atau diketik langsung, hanya petugas terjadwal, penitip dan harga terisi otomatis, tugas pertama di "Hari ini". Barang koperasi menyusul di unit 14 | Memasukkan 20 risoles menambah stok 20; dua batch dengan harga berbeda tersimpan pada satu SKU; perubahan stok punya nama dan waktu; guru tidak terjadwal ditolak database | 3, 4 |
+| 6  | Mesin jurnal dan modal awal | `buku-besar` | Daftar akun, `journal_entry` dan barisnya, cek seimbang, tidak bisa diubah atau dihapus, fungsi posting bersama, form modal awal, daftar jurnal | Jurnal tidak seimbang ditolak; jurnal tidak bisa diubah atau dihapus; modal awal tercatat dan tampil | 1 |
+| 7  | Catat penjualan barang awet dan jasa | `penjualan` | Fungsi jual yang menyimpan penjualan dan jurnal bersamaan, batch terlama dulu, bagian penitip jadi utang, layar tombol kurang/tambah dan total bayar | Jasa print 10 @500 menghasilkan kas +5.000 dan pendapatan +5.000 tanpa mengubah stok; batch lama terjual dulu; stok tidak bisa minus | 5, 6 |
+| 8  | Hitung sisa makanan | `penjualan` | Layar isi sisa dan rusak per makanan, jumlah terjual tampil langsung, sisa dan rusak kembali ke penitip | Masuk 20, sisa 3 menghasilkan kas +34.000, utang penitip +25.500, pendapatan +8.500 | 7 |
+| 9  | Barang hilang, pengembalian, cek stok fisik | `stok` | Titipan hilang: penitip tetap dibayar harga setor, nilainya jadi beban koperasi; cek fisik mingguan barang awet; penyesuaian wajib beralasan | Penyesuaian stok punya nama, alasan, dan jurnal yang benar; stok tetap tidak bisa minus | 5, 6 |
+| 10 | Tutup kas, selisih, dan koreksi | `kas` | Tabel pengaturan (uang kembalian Rp20.000), jumlah seharusnya, uang di laci, selisih + keterangan, status "belum selesai", baris koreksi, selisih dihitung ulang | Selisih benar dengan uang awal Rp20.000; selisih punya keterangan; petugas mengoreksi catatannya sebelum tutup; setelah ditutup petugas ditolak, bendahara dan sekretaris bisa | 7, 8 |
+| 11 | Bayar penitip | `titipan` | Bayar harian oleh petugas (makanan) dan mingguan oleh bendahara (barang awet), jurnal utang ke kas, foto bukti bayar di Supabase Storage | Utang penitip menjadi 0 setelah dibayar; tidak bisa dibayar dua kali; bukti bayar tersimpan | 6, 10 |
+| 12 | Serah terima ke bendahara | `kas` | Jumlah serah terima = uang di laci − uang kembalian − bayar penitip harian, konfirmasi bendahara, jurnal kas laci ke kas bendahara | Serah terima tercatat dengan nama dan waktu; uang di laci kembali Rp20.000 | 10, 11 |
+| 13 | Ekspor data | `buku-besar` | Unduh semua tabel untuk backup mingguan | Bendahara bisa mengunduh semua data | 2–12 |
+| —  | Uji coba satu minggu | — | — | 2–3 petugas, tetap mencatat di buku; angka sama 5 hari sekolah berturut-turut; petugas tutup kas tanpa bantuan ketua | 1–13 |
+| 14 | Usaha sendiri | `usaha` | Barang masuk koperasi oleh bendahara dengan harga beli dan foto nota, harga pokok saat barang koperasi terjual (migrasi baru), biaya bahan jasa | Beli 20 @3.000, jual 10 @5.000 menghasilkan laba kotor 20.000 dan sisa persediaan 30.000; biaya bahan jasa tercatat | 5, 6, 7, 11 |
+| 15 | Fee petugas | `akun` | Nominal fee di pengaturan, hitungan dari hari jaga yang sudah tutup kas, pembayaran fee oleh bendahara dengan jurnal | Fee sebulan = hari jaga selesai × nominal | 4, 10 |
+| 16 | Buku besar dan laporan | `buku-besar` | Laporan arus kas, utang penitip, modal, laba, dan fee; pilihan semester; pimpinan hanya melihat | Saldo kas sama dengan hitung manual; laporan bisa dipilih per semester; pimpinan bisa melihat tetapi tidak mengubah | 14, 15 |
+| 17 | Ringkasan ketua | `buku-besar`, `akun` | Bagian "Perlu dicek" di atas daftar transaksi | Selisih kas, tutup kas terlewat, koreksi, dan perubahan harga muncul di "Perlu dicek" | 3, 4, 10 |
+
+## Open Questions
+
+### Dijawab pemilik proyek
+
+- Q14: ekspor data belum punya folder di `architecture.md`. Sementara
+  ditaruh di `src/features/buku-besar/`. Tidak menghambat sampai unit 13.
+
+### Dibahas dengan pimpinan sekolah
+
+Tidak menghambat pembangunan. Nominal dibuat sebagai pengaturan.
+
+- Potongan koperasi untuk barang titipan
+- Nominal fee per hari jaga
+- Sumber dan jumlah modal awal
+- Jenis usaha sendiri
+- Penanggung selisih kas
+- Persentase pembagian keuntungan dan siapa yang disebut anggota
+- Status ATK menurut PP 17/2010 Pasal 181
+
+## Architecture Decisions
+
+### Ditetapkan pemilik proyek
+
+- Titipan dan usaha sendiri masuk versi pertama.
+- Buku besar ada sejak awal, karena ini usaha bersama.
+- Barcode, struk, QRIS, dan simpan pinjam ditunda.
+- Petugas memakai HP.
+- Produk baru dan harga hanya diatur oleh ketua dan sekretaris.
+- Fee petugas tetap per hari jaga.
+- Bendahara dipegang orang lain, bukan ketua.
+- Tampilan bersih dan sederhana seperti Notion: hitam, putih, abu-abu.
+- Hosting memakai Netlify, karena akunnya sudah ada.
+- Titipan dan usaha sendiri memakai daftar produk dan stok yang sama,
+  dibedakan oleh label pemilik.
+- Jenis produk jasa tersedia sejak unit 2.
+- Q1: tanpa mode offline, karena internet sekolah stabil.
+- Q2: produk baru disampaikan lisan, lalu dimasukkan ketua atau
+  sekretaris.
+- Q3: harga baru berlaku setelah stok lama habis.
+- Q4: titipan rusak dikembalikan ke penitip; barang hilang ditanggung
+  koperasi; makanan harian yang tersisa dibawa pulang penitip.
+- Q5: uang kembalian Rp20.000 tetap di laci; sisanya diserahkan ke
+  bendahara setiap hari.
+- Q6: selisih kas diberi keterangan dan dikoreksi kalau salah input.
+- Q7: peran rangkap hanya untuk ketua, sekretaris, dan bendahara.
+- Q8: yang mencatat hanya petugas terjadwal dan pengganti; jadwal hanya
+  bisa diubah ketua dan sekretaris. Karena itu unit jadwal dikerjakan sebelum stok.
+- Q9: pembagian keuntungan di luar aplikasi, setelah tutup buku setiap
+  semester.
+- Q11 dan Q12: mengikuti usulan standar kode, alat, dan folder.
+- Q13: sekretaris mengatur jadwal, produk, dan harga, melihat laporan,
+  dan mengoreksi catatan uang.
+
+### Usulan dari diskusi, belum dikonfirmasi satu per satu
+
+- **Supabase:** data saling terhubung dan tidak perlu mengelola server.
+- **shadcn/ui:** kode komponennya ada di proyek dan mudah diubah AI.
+- **Hitungan uang di database:** satu sumber angka yang tidak bisa
+  dilewati dari layar.
+- **Koreksi tanpa hapus:** perubahan uang selalu bisa ditelusuri.
+- **Mesin jurnal sebelum penjualan:** setiap transaksi langsung masuk
+  buku besar.
+- **Dua cara catat penjualan:** makanan dari sisa, barang awet per
+  pembelian, agar ringan untuk guru.
+- **Jadwal bayar penitip:** makanan harian dan barang awet mingguan;
+  belum disepakati dengan guru.
+- **Login penitip dan siswa ditunda.**
+- **SKU tetap saat harga berubah:** harga disimpan per batch, supaya
+  daftar produk tidak penuh dengan barang kembar.
+- **Batas akses uang sekretaris:** "mengubah uang" diartikan sebagai
+  membuat koreksi berjejak. Pembayaran dan belanja tetap di bendahara.
+- **Warna status:** hijau, kuning, dan merah hanya untuk teks dan ikon
+  status, karena selisih uang harus mudah terlihat.
+
+## Session Notes
+
+- 2026-12-22: daftar unit diganti menjadi 17 unit atas persetujuan
+  pemilik proyek.
+- Uji otomatis berjalan ke proyek Supabase sungguhan dengan akun uji
+  (tanpa Docker). Akun uji dan passwordnya disimpan di
+  `.env.test.local`, tidak masuk Git.
+- Menu per peran adalah tebakan dari `ui-context.md`; pengamanan tetap
+  di RLS. Bisa disesuaikan kalau pemilik proyek ingin menu lain.
+- Daftar produk titipan yang ada sekarang belum diterima. Diperlukan
+  untuk mengisi data awal sebelum uji coba.
