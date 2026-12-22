@@ -10,7 +10,7 @@ change.
 
 ## Current Goal
 
-- Unit 5: barang masuk titipan.
+- Unit 6: mesin jurnal dan modal awal.
 
 ## Completed
 
@@ -25,6 +25,9 @@ dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
 - Unit 4: jadwal jaga. Tabel `shifts` + `shift_history`, fungsi
   `school_today`, `is_on_shift`, `require_on_shift`, view
   `staff_directory`, halaman Jadwal, uji `shifts.test.ts`.
+- Unit 5: barang masuk titipan. Tabel `stock_batches` + `stock_movements`,
+  fungsi `record_consignment_receipt`, view `product_stock`, halaman
+  Hari ini dan Barang, uji `stock.test.ts`.
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -175,6 +178,12 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
   boleh dihapus ketua atau sekretaris dan penghapusannya tercatat.
 - Unit 4: semua guru bisa melihat jadwal dan nama guru lain.
 - Unit 4: "hari ini" memakai tanggal WIB.
+- Unit 5: barang masuk titipan hanya oleh petugas terjadwal hari itu,
+  termasuk kalau ketua sendiri yang menerima barang.
+- Unit 5: satu catatan barang masuk paling banyak 10.000 barang, untuk
+  mencegah salah ketik.
+- Unit 5: salah ketik barang masuk diperbaiki lewat koreksi (unit 10)
+  atau penyesuaian stok (unit 9), bukan dihapus.
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 

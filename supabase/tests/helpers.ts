@@ -69,3 +69,29 @@ export async function clearShiftToday(ketua: TestSession): Promise<void> {
   const { error } = await ketua.client.from("shifts").delete().eq("shift_date", schoolToday())
   if (error) throw new Error(error.message)
 }
+
+type ProductFields = {
+  name: string
+  kind: "food" | "drink" | "stationery" | "service"
+  owner_type: "consignor" | "cooperative"
+  consignor_id?: string | null
+  consign_price?: number | null
+  sale_price: number
+  payment_schedule?: "daily" | "weekly" | null
+}
+
+export async function createTestProduct(ketua: TestSession, fields: ProductFields): Promise<string> {
+  const { data, error } = await ketua.client.from("products").insert(fields).select("id").single()
+  if (error) throw new Error(`Gagal membuat produk uji: ${error.message}`)
+  return String(data.id)
+}
+
+export async function stockOf(session: TestSession, productId: string): Promise<number> {
+  const { data, error } = await session.client
+    .from("product_stock")
+    .select("on_hand")
+    .eq("product_id", productId)
+    .single()
+  if (error) throw new Error(error.message)
+  return Number(data.on_hand)
+}

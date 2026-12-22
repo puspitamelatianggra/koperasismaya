@@ -7,11 +7,13 @@ import { navItemsFor } from "@/features/akun/navigation"
 import type { Profile } from "@/features/akun/types"
 import { AccountPage } from "@/pages/AccountPage"
 import { ConsignorsPage } from "@/pages/ConsignorsPage"
+import { GoodsPage } from "@/pages/GoodsPage"
 import { LoginPage } from "@/pages/LoginPage"
 import { PlaceholderPage } from "@/pages/PlaceholderPage"
 import { ProductsPage } from "@/pages/ProductsPage"
 import { SchedulePage } from "@/pages/SchedulePage"
 import { StatusPage } from "@/pages/StatusPage"
+import { TodayPage } from "@/pages/TodayPage"
 
 // Halaman yang sudah dibangun. Menu yang belum ada di sini memakai
 // PLACEHOLDERS (unit pembangunnya sesuai progress-tracker.md).
@@ -20,11 +22,11 @@ const PAGES: Record<string, (profile: Profile) => ReactNode> = {
   "/penitip": () => <ConsignorsPage />,
   "/produk": (profile) => <ProductsPage profile={profile} />,
   "/jadwal": (profile) => <SchedulePage profile={profile} />,
+  "/hari-ini": (profile) => <TodayPage profile={profile} />,
+  "/barang": () => <GoodsPage />,
 }
 
 const PLACEHOLDERS: Record<string, { title: string; unit: number }> = {
-  "/hari-ini": { title: "Hari ini", unit: 5 },
-  "/barang": { title: "Barang", unit: 5 },
   "/ringkasan": { title: "Ringkasan", unit: 17 },
   "/kas": { title: "Kas", unit: 10 },
   "/buku-besar": { title: "Buku besar", unit: 6 },
