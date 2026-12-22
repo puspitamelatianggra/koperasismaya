@@ -10,7 +10,7 @@ change.
 
 ## Current Goal
 
-- Unit 6: mesin jurnal dan modal awal.
+- Unit 7: catat penjualan barang awet dan jasa.
 
 ## Completed
 
@@ -28,6 +28,10 @@ dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
 - Unit 5: barang masuk titipan. Tabel `stock_batches` + `stock_movements`,
   fungsi `record_consignment_receipt`, view `product_stock`, halaman
   Hari ini dan Barang, uji `stock.test.ts`.
+- Unit 6: mesin jurnal dan modal awal. Tabel `accounts`,
+  `journal_entries`, `journal_lines`; fungsi `post_journal`,
+  `reverse_journal`, `record_capital`; view `account_balances`; halaman
+  Buku besar; uji `journal.test.ts` dan `tests/sql/journal_rules.sql`.
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -184,6 +188,14 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
   mencegah salah ketik.
 - Unit 5: salah ketik barang masuk diperbaiki lewat koreksi (unit 10)
   atau penyesuaian stok (unit 9), bukan dihapus.
+- Unit 6: daftar akun: Kas laci, Kas bendahara, Persediaan barang
+  koperasi, Utang penitip, Utang fee petugas, Modal, Pendapatan titipan,
+  Penjualan barang koperasi, Pendapatan jasa, Selisih kas lebih, Harga
+  pokok penjualan, Beban fee petugas, Beban bahan jasa, Beban barang
+  titipan hilang, Beban barang koperasi rusak/hilang, Selisih kas kurang.
+- Unit 6: modal dicatat bendahara dan masuk ke kas bendahara.
+- Unit 6: buku besar dilihat ketua, sekretaris, bendahara, dan pimpinan.
+  Petugas tidak melihat buku besar.
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 
@@ -191,8 +203,11 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
    Editor dengan peran `postgres` (atau berikan `SUPABASE_DB_URL`).
    Catatan 2026-12-23: tabel `consignors` belum ada di proyek, walaupun
    migrasi unit 2 sudah dicoba dijalankan.
-2. Opsional: akun uji bendahara di `.env.test.local`.
-3. `npm test` lolos, lalu coba setiap unit di HP dan laptop.
+2. Akun uji bendahara di `.env.test.local`. Mulai unit 6, uji uang
+   bendahara (modal, bayar mingguan, belanja, fee) dilewati tanpa akun ini.
+3. Jalankan `supabase/tests/sql/journal_rules.sql` di SQL Editor; harus
+   tiga baris LOLOS.
+4. `npm test` lolos, lalu coba setiap unit di HP dan laptop.
 
 ## Session Notes
 

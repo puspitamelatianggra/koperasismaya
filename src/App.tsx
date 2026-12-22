@@ -8,6 +8,7 @@ import type { Profile } from "@/features/akun/types"
 import { AccountPage } from "@/pages/AccountPage"
 import { ConsignorsPage } from "@/pages/ConsignorsPage"
 import { GoodsPage } from "@/pages/GoodsPage"
+import { LedgerPage } from "@/pages/LedgerPage"
 import { LoginPage } from "@/pages/LoginPage"
 import { PlaceholderPage } from "@/pages/PlaceholderPage"
 import { ProductsPage } from "@/pages/ProductsPage"
@@ -24,12 +25,12 @@ const PAGES: Record<string, (profile: Profile) => ReactNode> = {
   "/jadwal": (profile) => <SchedulePage profile={profile} />,
   "/hari-ini": (profile) => <TodayPage profile={profile} />,
   "/barang": () => <GoodsPage />,
+  "/buku-besar": (profile) => <LedgerPage profile={profile} />,
 }
 
 const PLACEHOLDERS: Record<string, { title: string; unit: number }> = {
   "/ringkasan": { title: "Ringkasan", unit: 17 },
   "/kas": { title: "Kas", unit: 10 },
-  "/buku-besar": { title: "Buku besar", unit: 6 },
   "/usaha": { title: "Usaha", unit: 14 },
 }
 
