@@ -10,7 +10,7 @@ change.
 
 ## Current Goal
 
-- Unit 4: jadwal jaga.
+- Unit 5: barang masuk titipan.
 
 ## Completed
 
@@ -22,6 +22,9 @@ dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
   halaman Penitip, uji `consignors.test.ts`.
 - Unit 3: produk dan SKU. Tabel `products` + `product_price_history`,
   view `consignor_names`, halaman Produk, uji `products.test.ts`.
+- Unit 4: jadwal jaga. Tabel `shifts` + `shift_history`, fungsi
+  `school_today`, `is_on_shift`, `require_on_shift`, view
+  `staff_directory`, halaman Jadwal, uji `shifts.test.ts`.
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -168,6 +171,10 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
   disimpan; produk berhenti ditandai tidak aktif.
 - Unit 3: semua guru bisa melihat produk dan nama penitip. Nomor HP dan
   rekening penitip hanya untuk ketua, sekretaris, dan bendahara.
+- Unit 4: pengganti boleh kosong. Minggu sekolah Senin–Sabtu. Jadwal
+  boleh dihapus ketua atau sekretaris dan penghapusannya tercatat.
+- Unit 4: semua guru bisa melihat jadwal dan nama guru lain.
+- Unit 4: "hari ini" memakai tanggal WIB.
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 

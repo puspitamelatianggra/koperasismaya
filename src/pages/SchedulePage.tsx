@@ -1,0 +1,15 @@
+import { PageHeader } from "@/components/PageHeader"
+import { SchedulePanel } from "@/features/akun/SchedulePanel"
+import type { Profile } from "@/features/akun/types"
+
+export function SchedulePage({ profile }: { profile: Profile }) {
+  const canEdit = profile.roles.includes("ketua") || profile.roles.includes("sekretaris")
+  return (
+    <>
+      <PageHeader title="Jadwal jaga">
+        {canEdit ? "Ketuk tanggal untuk mengisi petugas utama dan pengganti." : "Hanya ketua dan sekretaris yang bisa mengubah jadwal."}
+      </PageHeader>
+      <SchedulePanel canEdit={canEdit} />
+    </>
+  )
+}

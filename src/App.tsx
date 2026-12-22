@@ -10,6 +10,7 @@ import { ConsignorsPage } from "@/pages/ConsignorsPage"
 import { LoginPage } from "@/pages/LoginPage"
 import { PlaceholderPage } from "@/pages/PlaceholderPage"
 import { ProductsPage } from "@/pages/ProductsPage"
+import { SchedulePage } from "@/pages/SchedulePage"
 import { StatusPage } from "@/pages/StatusPage"
 
 // Halaman yang sudah dibangun. Menu yang belum ada di sini memakai
@@ -18,6 +19,7 @@ const PAGES: Record<string, (profile: Profile) => ReactNode> = {
   "/akun": (profile) => <AccountPage profile={profile} />,
   "/penitip": () => <ConsignorsPage />,
   "/produk": (profile) => <ProductsPage profile={profile} />,
+  "/jadwal": (profile) => <SchedulePage profile={profile} />,
 }
 
 const PLACEHOLDERS: Record<string, { title: string; unit: number }> = {
@@ -27,7 +29,6 @@ const PLACEHOLDERS: Record<string, { title: string; unit: number }> = {
   "/kas": { title: "Kas", unit: 10 },
   "/buku-besar": { title: "Buku besar", unit: 6 },
   "/usaha": { title: "Usaha", unit: 14 },
-  "/jadwal": { title: "Jadwal", unit: 4 },
 }
 
 function SignedInRoutes({ profile }: { profile: Profile }) {

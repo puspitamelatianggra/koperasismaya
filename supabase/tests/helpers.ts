@@ -47,3 +47,25 @@ export async function signInIfConfigured(role: TestRole): Promise<TestSession | 
   if (!process.env[`TEST_${role}_EMAIL`]) return null
   return signInAs(role)
 }
+
+/** Tanggal hari ini WIB, sama dengan public.school_today(). */
+export function schoolToday(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date())
+}
+
+/** Memastikan petugas uji terjadwal hari ini (dipakai uji pencatatan harian). */
+export async function ensureOnShiftToday(ketua: TestSession, petugasId: string): Promise<void> {
+  const today = schoolToday()
+  const existing = await ketua.client.from("shifts").select("id, main_user_id").eq("shift_date", today).maybeSingle()
+  if (existing.error) throw new Error(existing.error.message)
+  const result = existing.data
+    ? await ketua.client.from("shifts").update({ main_user_id: petugasId, backup_user_id: null }).eq("id", existing.data.id)
+    : await ketua.client.from("shifts").insert({ shift_date: today, main_user_id: petugasId })
+  if (result.error) throw new Error(`Gagal mengatur jadwal hari ini: ${result.error.message}`)
+}
+
+/** Menghapus jadwal hari ini (untuk menguji penolakan guru tidak terjadwal). */
+export async function clearShiftToday(ketua: TestSession): Promise<void> {
+  const { error } = await ketua.client.from("shifts").delete().eq("shift_date", schoolToday())
+  if (error) throw new Error(error.message)
+}
