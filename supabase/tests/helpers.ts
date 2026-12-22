@@ -24,3 +24,26 @@ export async function signInAs(role: TestRole): Promise<{ client: SupabaseClient
   if (error) throw new Error(`Gagal masuk sebagai ${role}: ${error.message}`)
   return { client, userId: data.user.id }
 }
+
+/** Awalan nama untuk baris uji. Data tidak bisa dihapus, jadi diberi tanda. */
+export function testPrefix(): string {
+  return `UJI ${new Date().toISOString()}`
+}
+
+export async function createTestConsignor(client: SupabaseClient, name: string): Promise<string> {
+  const { data, error } = await client
+    .from("consignors")
+    .insert({ name, affiliation: "teacher" })
+    .select("id")
+    .single()
+  if (error) throw new Error(`Gagal membuat penitip uji: ${error.message}`)
+  return String(data.id)
+}
+
+export type TestSession = { client: SupabaseClient; userId: string }
+
+/** Masuk sebagai peran opsional; null kalau akunnya belum diisi di .env.test.local. */
+export async function signInIfConfigured(role: TestRole): Promise<TestSession | null> {
+  if (!process.env[`TEST_${role}_EMAIL`]) return null
+  return signInAs(role)
+}

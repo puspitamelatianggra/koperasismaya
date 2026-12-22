@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { BrowserRouter, Navigate, Route, Routes } from "react-router"
 import { Toaster } from "@/components/ui/sonner"
 import { AppShell } from "@/components/AppShell"
@@ -8,14 +9,21 @@ import { AccountPage } from "@/pages/AccountPage"
 import { ConsignorsPage } from "@/pages/ConsignorsPage"
 import { LoginPage } from "@/pages/LoginPage"
 import { PlaceholderPage } from "@/pages/PlaceholderPage"
+import { ProductsPage } from "@/pages/ProductsPage"
 import { StatusPage } from "@/pages/StatusPage"
 
-// Unit tempat setiap halaman dibangun, sesuai progress-tracker.md.
+// Halaman yang sudah dibangun. Menu yang belum ada di sini memakai
+// PLACEHOLDERS (unit pembangunnya sesuai progress-tracker.md).
+const PAGES: Record<string, (profile: Profile) => ReactNode> = {
+  "/akun": (profile) => <AccountPage profile={profile} />,
+  "/penitip": () => <ConsignorsPage />,
+  "/produk": (profile) => <ProductsPage profile={profile} />,
+}
+
 const PLACEHOLDERS: Record<string, { title: string; unit: number }> = {
   "/hari-ini": { title: "Hari ini", unit: 5 },
   "/barang": { title: "Barang", unit: 5 },
   "/ringkasan": { title: "Ringkasan", unit: 17 },
-  "/produk": { title: "Produk", unit: 3 },
   "/kas": { title: "Kas", unit: 10 },
   "/buku-besar": { title: "Buku besar", unit: 6 },
   "/usaha": { title: "Usaha", unit: 14 },
@@ -29,24 +37,23 @@ function SignedInRoutes({ profile }: { profile: Profile }) {
   return (
     <AppShell items={items} userName={profile.fullName}>
       <Routes>
-        {items.map((item) =>
-          item.path === "/akun" ? (
-            <Route key={item.path} path="/akun" element={<AccountPage profile={profile} />} />
-          ) : item.path === "/penitip" ? (
-            <Route key={item.path} path="/penitip" element={<ConsignorsPage />} />
-          ) : (
+        {items.map((item) => {
+          const page = PAGES[item.path]
+          const placeholder = PLACEHOLDERS[item.path]
+          return (
             <Route
               key={item.path}
               path={item.path}
               element={
-                <PlaceholderPage
-                  title={PLACEHOLDERS[item.path]?.title ?? item.label}
-                  unit={PLACEHOLDERS[item.path]?.unit ?? 0}
-                />
+                page ? (
+                  page(profile)
+                ) : (
+                  <PlaceholderPage title={placeholder?.title ?? item.label} unit={placeholder?.unit ?? 0} />
+                )
               }
             />
-          ),
-        )}
+          )
+        })}
         <Route path="*" element={<Navigate to={home} replace />} />
       </Routes>
     </AppShell>

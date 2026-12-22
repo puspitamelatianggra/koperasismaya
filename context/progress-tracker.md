@@ -5,13 +5,23 @@ change.
 
 ## Current Phase
 
-- Unit 1 selesai (2026-12-23). Unit 2 siap dimulai.
+- Mode bangun terus. Unit 1 diuji penuh; unit 2 dan seterusnya
+  menunggu uji bersama di akhir.
 
 ## Current Goal
 
-- Unit 2: data penitip.
+- Unit 4: jadwal jaga.
 
 ## Completed
+
+Kode selesai dan tersimpan di Git. Migrasi unit 2 ke atas belum
+dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
+"Langkah untuk pemilik proyek" di bawah).
+
+- Unit 2: data penitip. Tabel `consignors` + `consignor_history`,
+  halaman Penitip, uji `consignors.test.ts`.
+- Unit 3: produk dan SKU. Tabel `products` + `product_price_history`,
+  view `consignor_names`, halaman Produk, uji `products.test.ts`.
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -29,14 +39,8 @@ change.
 
 ## In Progress
 
-- Unit 2: data penitip.
-  - Selesai: migrasi `consignors` + `consignor_history` + RLS (ketua,
-    sekretaris, bendahara), pencatat diisi database, tidak bisa
-    dihapus, halaman Penitip (daftar, tambah, ubah, tandai tidak aktif,
-    riwayat perubahan), uji `supabase/tests/consignors.test.ts`.
-    `npm run build` lolos.
-  - Belum: migrasi dijalankan di Supabase, akun uji bendahara, `npm test`
-    lolos, dicoba pemilik proyek, disimpan di Git.
+- Mode bangun terus (lihat `ai-workflow-rules.md`). Unit berikutnya
+  dikerjakan tanpa menunggu uji pemilik proyek.
 
 ## Next Up
 
@@ -148,6 +152,31 @@ Tidak menghambat pembangunan. Nominal dibuat sebagai pengaturan.
   membuat koreksi berjejak. Pembayaran dan belanja tetap di bendahara.
 - **Warna status:** hijau, kuning, dan merah hanya untuk teks dan ikon
   status, karena selisih uang harus mudah terlihat.
+
+## Keputusan Sementara (perlu ditinjau pemilik proyek)
+
+Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
+
+- Unit 3: jenis produk Makanan (MKN), Minuman (MNM), ATK (ATK), Jasa
+  (JSA). Barang awet lain dimasukkan ke ATK.
+- Unit 3: makanan dicatat lewat hitung sisa; minuman, ATK, dan jasa
+  per pembelian.
+- Unit 3: jadwal bayar titipan diusulkan otomatis (makanan harian,
+  lainnya mingguan) dan bisa diganti.
+- Unit 3: harga setor tidak boleh melebihi harga jual.
+- Unit 3: jenis, pemilik, dan penitip produk tidak bisa diubah setelah
+  disimpan; produk berhenti ditandai tidak aktif.
+- Unit 3: semua guru bisa melihat produk dan nama penitip. Nomor HP dan
+  rekening penitip hanya untuk ketua, sekretaris, dan bendahara.
+
+## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
+
+1. Jalankan semua file di `supabase/migrations/` berurutan di SQL
+   Editor dengan peran `postgres` (atau berikan `SUPABASE_DB_URL`).
+   Catatan 2026-12-23: tabel `consignors` belum ada di proyek, walaupun
+   migrasi unit 2 sudah dicoba dijalankan.
+2. Opsional: akun uji bendahara di `.env.test.local`.
+3. `npm test` lolos, lalu coba setiap unit di HP dan laptop.
 
 ## Session Notes
 
