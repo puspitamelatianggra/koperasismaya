@@ -13,7 +13,8 @@ change.
 
 ## Completed
 
-- Unit 1: fondasi dan login (2026-12-23).
+- Unit 1: fondasi dan login (2026-12-23). Repo private:
+  github.com/puspitamelatianggra/koperasismaya.
   - Vite + React + TS strict, Tailwind dengan token warna, Inter,
     shadcn (Button, Input, Toast), React Router, koneksi Supabase.
   - Migrasi `profiles` dan `user_roles` + RLS; peran rangkap dijaga
@@ -28,7 +29,14 @@ change.
 
 ## In Progress
 
-- None yet.
+- Unit 2: data penitip.
+  - Selesai: migrasi `consignors` + `consignor_history` + RLS (ketua,
+    sekretaris, bendahara), pencatat diisi database, tidak bisa
+    dihapus, halaman Penitip (daftar, tambah, ubah, tandai tidak aktif,
+    riwayat perubahan), uji `supabase/tests/consignors.test.ts`.
+    `npm run build` lolos.
+  - Belum: migrasi dijalankan di Supabase, akun uji bendahara, `npm test`
+    lolos, dicoba pemilik proyek, disimpan di Git.
 
 ## Next Up
 
@@ -63,6 +71,7 @@ Kerjakan berurutan.
 
 - Q14: ekspor data belum punya folder di `architecture.md`. Sementara
   ditaruh di `src/features/buku-besar/`. Tidak menghambat sampai unit 13.
+
 
 ### Dibahas dengan pimpinan sekolah
 
@@ -109,6 +118,15 @@ Tidak menghambat pembangunan. Nominal dibuat sebagai pengaturan.
 - Q11 dan Q12: mengikuti usulan standar kode, alat, dan folder.
 - Q13: sekretaris mengatur jadwal, produk, dan harga, melihat laporan,
   dan mengoreksi catatan uang.
+- Q15 (2026-12-23): data penitip berisi nama, HP/WhatsApp, asal
+  (guru/staf/luar), rekening atau e-wallet, dan catatan. Penitip berhenti
+  ditandai tidak aktif. Ketua, sekretaris, dan bendahara bisa menambah
+  dan mengubah.
+- Q16 (2026-12-23): tidak memakai proyek Supabase terpisah untuk uji.
+  Selama pembangunan, uji berjalan di proyek yang sama. Sebelum data
+  asli diisi (sebelum uji coba satu minggu), database dikosongkan dan
+  migrasi dijalankan ulang. Setelah data asli masuk, `npm test` tidak
+  dijalankan ke proyek ini lagi.
 
 ### Usulan dari diskusi, belum dikonfirmasi satu per satu
 
@@ -138,6 +156,8 @@ Tidak menghambat pembangunan. Nominal dibuat sebagai pengaturan.
 - Uji otomatis berjalan ke proyek Supabase sungguhan dengan akun uji
   (tanpa Docker). Akun uji dan passwordnya disimpan di
   `.env.test.local`, tidak masuk Git.
+- Uji otomatis menulis baris "UJI ..." ke database. Lihat Q16: database
+  dikosongkan sebelum uji coba satu minggu.
 - Menu per peran adalah tebakan dari `ui-context.md`; pengamanan tetap
   di RLS. Bisa disesuaikan kalau pemilik proyek ingin menu lain.
 - Daftar produk titipan yang ada sekarang belum diterima. Diperlukan

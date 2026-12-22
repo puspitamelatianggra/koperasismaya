@@ -60,6 +60,10 @@ Koperasi punya dua sumber pendapatan:
   Petugas cukup mencatat jumlahnya, misalnya print 10 lembar.
 - Bahan jasa, misalnya kertas dan tinta, dicatat bendahara sebagai
   biaya saat dibeli.
+- Data penitip: nama, nomor HP/WhatsApp, asal (guru, staf, atau luar
+  sekolah), nomor rekening atau e-wallet, dan catatan. Penitip yang
+  berhenti ditandai tidak aktif, tidak dihapus. Ketua, sekretaris, dan
+  bendahara bisa menambah dan mengubahnya. Setiap perubahan tercatat.
 - Data produk: nama, pemilik, jenis, dan harga jual. Khusus titipan
   ditambah penitip, harga setor, dan jadwal bayar.
 - SKU dibuat otomatis per jenis, misalnya `MKN-001`, `ATK-001`,

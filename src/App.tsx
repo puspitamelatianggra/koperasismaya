@@ -5,6 +5,7 @@ import { AuthProvider, useAuth } from "@/features/akun/AuthProvider"
 import { navItemsFor } from "@/features/akun/navigation"
 import type { Profile } from "@/features/akun/types"
 import { AccountPage } from "@/pages/AccountPage"
+import { ConsignorsPage } from "@/pages/ConsignorsPage"
 import { LoginPage } from "@/pages/LoginPage"
 import { PlaceholderPage } from "@/pages/PlaceholderPage"
 import { StatusPage } from "@/pages/StatusPage"
@@ -15,7 +16,6 @@ const PLACEHOLDERS: Record<string, { title: string; unit: number }> = {
   "/barang": { title: "Barang", unit: 5 },
   "/ringkasan": { title: "Ringkasan", unit: 17 },
   "/produk": { title: "Produk", unit: 3 },
-  "/penitip": { title: "Penitip", unit: 2 },
   "/kas": { title: "Kas", unit: 10 },
   "/buku-besar": { title: "Buku besar", unit: 6 },
   "/usaha": { title: "Usaha", unit: 14 },
@@ -32,6 +32,8 @@ function SignedInRoutes({ profile }: { profile: Profile }) {
         {items.map((item) =>
           item.path === "/akun" ? (
             <Route key={item.path} path="/akun" element={<AccountPage profile={profile} />} />
+          ) : item.path === "/penitip" ? (
+            <Route key={item.path} path="/penitip" element={<ConsignorsPage />} />
           ) : (
             <Route
               key={item.path}

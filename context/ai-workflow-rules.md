@@ -75,6 +75,21 @@ changes:
 - Code conventions or standards
 - Feature scope
 
+## Mode Bangun Terus (ditetapkan pemilik proyek, 2026-12-23)
+
+Pemilik proyek ingin aplikasi jadi dulu, baru dicoba. Karena itu:
+
+- Unit dikerjakan berurutan tanpa menunggu pemilik proyek di setiap
+  unit. Setiap unit tetap punya migrasi, uji otomatis, dan commit
+  sendiri.
+- Langkah yang butuh pemilik proyek (menjalankan migrasi, membuat akun,
+  mencoba di HP) dikumpulkan dan dikerjakan sekaligus di akhir.
+- Kalau detail produk belum ditentukan, pakai pilihan paling sederhana
+  yang tidak melanggar Invariants, lalu catat sebagai "keputusan
+  sementara" di `progress-tracker.md` untuk ditinjau.
+- Daftar di bawah tetap berlaku, tetapi poin 5–7 diperiksa bersama di
+  akhir, bukan per unit.
+
 ## Before Moving to the Next Unit
 
 1. The current unit works end to end within its defined scope
