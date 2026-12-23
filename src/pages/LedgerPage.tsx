@@ -1,12 +1,17 @@
 import { PageHeader } from "@/components/PageHeader"
 import type { Profile } from "@/features/akun/types"
+import { ExportPanel } from "@/features/buku-besar/ExportPanel"
 import { LedgerPanel } from "@/features/buku-besar/LedgerPanel"
 
 export function LedgerPage({ profile }: { profile: Profile }) {
+  const canExport = profile.roles.some((r) => r === "ketua" || r === "sekretaris" || r === "bendahara")
   return (
     <>
       <PageHeader title="Buku besar">Semua jurnal dibuat otomatis dari setiap transaksi.</PageHeader>
-      <LedgerPanel canRecordCapital={profile.roles.includes("bendahara")} />
+      <div className="flex flex-col gap-8">
+        {canExport && <ExportPanel />}
+        <LedgerPanel canRecordCapital={profile.roles.includes("bendahara")} />
+      </div>
     </>
   )
 }

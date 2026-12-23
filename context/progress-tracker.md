@@ -10,7 +10,7 @@ change.
 
 ## Current Goal
 
-- Unit 13: ekspor data.
+- Unit 14: usaha sendiri. (Uji coba satu minggu menunggu uji bersama unit 1–13.)
 
 ## Completed
 
@@ -59,6 +59,10 @@ dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
 - Unit 12: serah terima ke bendahara. Tabel `cash_handovers`; fungsi
   `handover_preview`, `record_handover`, `confirm_handover`; bagian
   Serah terima di halaman Kas; uji di `cash_closing.test.ts`.
+- Unit 13: ekspor data. Zip berisi CSV per tabel dari halaman Buku
+  besar (`src/features/buku-besar/export.ts`, daftar tabel di
+  `exportTables.ts`); uji `export.test.ts` memastikan setiap tabel
+  migrasi ikut diekspor.
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -110,8 +114,8 @@ Kerjakan berurutan.
 
 ### Dijawab pemilik proyek
 
-- Q14: ekspor data belum punya folder di `architecture.md`. Sementara
-  ditaruh di `src/features/buku-besar/`. Tidak menghambat sampai unit 13.
+- Q14: ekspor data ditaruh di `src/features/buku-besar/` (sudah dibangun
+  di unit 13). Pindahkan kalau pemilik proyek ingin folder lain.
 
 
 ### Dibahas dengan pimpinan sekolah
@@ -258,6 +262,9 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
 - Unit 12: serah terima dicatat petugas setelah tutup kas; uang baru
   masuk kas bendahara di buku saat bendahara menekan "Sudah diterima".
   Kalau jumlah yang diterima berbeda, belum ada alurnya (dibahas dulu).
+- Unit 13: ekspor oleh ketua, sekretaris, dan bendahara. Foto nota dan
+  bukti bayar tidak ikut di zip. Tanggal ekspor terakhir disimpan di
+  perangkat, bukan di database.
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 
