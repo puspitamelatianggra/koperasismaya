@@ -8,7 +8,7 @@ function requireEnv(name: string): string {
   return value
 }
 
-export type TestRole = "PETUGAS" | "KETUA" | "BENDAHARA"
+export type TestRole = "PETUGAS" | "KETUA" | "BENDAHARA" | "PIMPINAN"
 
 /** Klien Supabase yang sudah masuk sebagai akun uji untuk peran tertentu. */
 export async function signInAs(role: TestRole): Promise<{ client: SupabaseClient; userId: string }> {

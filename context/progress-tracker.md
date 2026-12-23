@@ -10,7 +10,7 @@ change.
 
 ## Current Goal
 
-- Unit 16: buku besar dan laporan. (Uji coba satu minggu menunggu uji bersama unit 1–13.)
+- Unit 17: ringkasan ketua. (Uji coba satu minggu menunggu uji bersama unit 1–13.)
 
 ## Completed
 
@@ -70,6 +70,9 @@ dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
   `fee_payments`; trigger fee saat tutup kas; fungsi `fee_summary`,
   `pay_shift_fees`; bagian Fee petugas di halaman Jadwal dan Akun; uji
   `fees.test.ts` dan `tests/sql/fee_rules.sql`.
+- Unit 16: buku besar dan laporan. Fungsi `ledger_report` (arus kas,
+  laba rugi, posisi, utang per penitip, fee) per rentang tanggal;
+  pilihan semester di halaman Buku besar; uji `reports.test.ts`.
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -280,6 +283,11 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
 - Unit 15: nominal fee awal Rp0 sampai ketua mengisinya. Fee hari itu
   untuk petugas yang menutup kas (utama atau pengganti), sebesar nominal
   saat tutup kas. Bendahara membayar seluruh sisa fee per petugas.
+- Unit 16: semester Ganjil = Juli–Desember, Genap = Januari–Juni.
+  Laporan menampilkan 4 semester terakhir.
+- Unit 16: arus kas tidak menghitung perpindahan antar kas (isi laci,
+  serah terima). "Laba yang belum dibagi" = semua laba sampai akhir
+  periode; pembagian dilakukan di luar aplikasi (Q9).
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 
@@ -288,7 +296,7 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
    tempel isi `supabase/setup/jalankan-migrasi.sql`.
    Catatan 2026-12-23: tabel `consignors` belum ada di proyek, walaupun
    migrasi unit 2 sudah dicoba dijalankan.
-2. Akun uji bendahara di `.env.test.local`. Mulai unit 6, uji uang
+2. Akun uji bendahara (dan opsional pimpinan) di `.env.test.local`. Mulai unit 6, uji uang
    bendahara (modal, bayar mingguan, belanja, fee) dilewati tanpa akun ini.
 3. Jalankan `supabase/tests/sql/journal_rules.sql` (harus tiga baris
    LOLOS) dan `supabase/tests/sql/fee_rules.sql` (harus LOLOS) di SQL
