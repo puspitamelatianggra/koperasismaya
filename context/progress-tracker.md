@@ -10,7 +10,7 @@ change.
 
 ## Current Goal
 
-- Unit 15: fee petugas. (Uji coba satu minggu menunggu uji bersama unit 1–13.)
+- Unit 16: buku besar dan laporan. (Uji coba satu minggu menunggu uji bersama unit 1–13.)
 
 ## Completed
 
@@ -66,6 +66,10 @@ dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
 - Unit 14: usaha sendiri. Tabel `stock_purchases`, `service_expenses`;
   fungsi `record_stock_purchase`, `record_service_expense`,
   `business_summary`; halaman Usaha; uji `business.test.ts`.
+- Unit 15: fee petugas. Pengaturan `shift_fee`; tabel `shift_fees`,
+  `fee_payments`; trigger fee saat tutup kas; fungsi `fee_summary`,
+  `pay_shift_fees`; bagian Fee petugas di halaman Jadwal dan Akun; uji
+  `fees.test.ts` dan `tests/sql/fee_rules.sql`.
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -273,6 +277,9 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
   dibatalkan (perlu unit tambahan kalau dibutuhkan).
 - Unit 14: harga jual barang koperasi diambil dari harga produk saat
   belanja dan disalin ke batch.
+- Unit 15: nominal fee awal Rp0 sampai ketua mengisinya. Fee hari itu
+  untuk petugas yang menutup kas (utama atau pengganti), sebesar nominal
+  saat tutup kas. Bendahara membayar seluruh sisa fee per petugas.
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 
@@ -283,8 +290,9 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
    migrasi unit 2 sudah dicoba dijalankan.
 2. Akun uji bendahara di `.env.test.local`. Mulai unit 6, uji uang
    bendahara (modal, bayar mingguan, belanja, fee) dilewati tanpa akun ini.
-3. Jalankan `supabase/tests/sql/journal_rules.sql` di SQL Editor; harus
-   tiga baris LOLOS.
+3. Jalankan `supabase/tests/sql/journal_rules.sql` (harus tiga baris
+   LOLOS) dan `supabase/tests/sql/fee_rules.sql` (harus LOLOS) di SQL
+   Editor.
 4. `npm test` lolos, lalu coba setiap unit di HP dan laptop.
 
 ## Session Notes

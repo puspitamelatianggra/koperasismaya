@@ -30,4 +30,6 @@ export const EXPORT_TABLES = [
   "cash_handovers",
   "stock_purchases",
   "service_expenses",
+  "shift_fees",
+  "fee_payments",
 ] as const
