@@ -1,0 +1,102 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import {
+  createTestProduct,
+  ensureOnShiftToday,
+  signInAs,
+  signInIfConfigured,
+  testPrefix,
+  type TestSession,
+} from "./helpers"
+
+// Tutup kas hanya sekali sehari. Setelah uji ini berjalan, semua
+// pencatatan hari ini ditolak sampai besok. Jalankan dengan:
+//   TEST_CLOSE_TODAY=1 npm test
+const RUN = process.env.TEST_CLOSE_TODAY === "1"
+const PREFIX = testPrefix()
+
+let petugas: TestSession
+let ketua: TestSession
+let bendahara: TestSession | null
+let printId: string
+
+beforeAll(async () => {
+  if (!RUN) return
+  petugas = await signInAs("PETUGAS")
+  ketua = await signInAs("KETUA")
+  bendahara = await signInIfConfigured("BENDAHARA")
+  await ensureOnShiftToday(ketua, petugas.userId)
+  printId = await createTestProduct(ketua, {
+    name: `${PREFIX} Fotokopi`,
+    kind: "service",
+    owner_type: "cooperative",
+    sale_price: 500,
+  })
+})
+
+afterAll(async () => {
+  if (!RUN) return
+  await Promise.all([petugas, ketua, bendahara].map((s) => s?.client.auth.signOut()))
+})
+
+describe.skipIf(!RUN)("tutup kas", () => {
+  let saleId: string
+  let expected: number
+
+  it("uang seharusnya = saldo kas laci; selisih punya keterangan", async () => {
+    if (bendahara) await bendahara.client.rpc("fill_drawer", { p_amount: 20_000 })
+    const { data: sale } = await petugas.client.rpc("record_sale", { p_items: [{ product_id: printId, quantity: 10 }] })
+    saleId = sale.sale_id
+
+    const { data: preview } = await petugas.client.rpc("cash_closing_preview")
+    expected = Number(preview.expected)
+    expect(preview.closed).toBe(false)
+
+    const noNote = await petugas.client.rpc("close_cash", { p_counted: expected - 1000, p_note: "" })
+    expect(noNote.error?.message).toContain("keterangan")
+
+    const { data, error } = await petugas.client.rpc("close_cash", {
+      p_counted: expected - 1000,
+      p_note: "Kembalian salah",
+    })
+    expect(error).toBeNull()
+    expect(data.difference).toBe(-1000)
+
+    const { data: status } = await ketua.client
+      .from("cash_closing_status")
+      .select("difference, is_settled, note")
+      .eq("id", data.closing_id)
+      .single()
+    expect(status).toEqual({ difference: -1000, is_settled: false, note: "Kembalian salah" })
+  })
+
+  it("setelah ditutup: tidak bisa ditutup lagi, tidak bisa mencatat, petugas tidak bisa mengoreksi", async () => {
+    const again = await petugas.client.rpc("close_cash", { p_counted: 0, p_note: "x" })
+    expect(again.error?.message).toContain("sudah ditutup")
+
+    const sale = await petugas.client.rpc("record_sale", { p_items: [{ product_id: printId, quantity: 1 }] })
+    expect(sale.error?.message).toContain("sudah ditutup")
+
+    const correction = await petugas.client.rpc("void_sale", { p_sale_id: saleId, p_reason: "Salah" })
+    expect(correction.error?.code).toBe("42501")
+  })
+
+  it.skipIf(!process.env.TEST_BENDAHARA_EMAIL)(
+    "bendahara mengoreksi setelah tutup kas; selisih dihitung ulang",
+    async () => {
+      if (!bendahara) throw new Error("bendahara belum masuk")
+      const { error } = await bendahara.client.rpc("void_sale", {
+        p_sale_id: saleId,
+        p_reason: "Fotokopi tidak jadi",
+      })
+      expect(error).toBeNull()
+
+      const { data: status } = await ketua.client
+        .from("cash_closing_status")
+        .select("expected_amount, difference")
+        .eq("closing_date", new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date()))
+        .single()
+      expect(status?.expected_amount).toBe(expected - 5000)
+      expect(status?.difference).toBe(-1000 + 5000)
+    },
+  )
+})

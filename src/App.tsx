@@ -6,6 +6,7 @@ import { AuthProvider, useAuth } from "@/features/akun/AuthProvider"
 import { navItemsFor } from "@/features/akun/navigation"
 import type { Profile, Role } from "@/features/akun/types"
 import { AccountPage } from "@/pages/AccountPage"
+import { CashPage } from "@/pages/CashPage"
 import { ConsignorsPage } from "@/pages/ConsignorsPage"
 import { GoodsPage } from "@/pages/GoodsPage"
 import { LedgerPage } from "@/pages/LedgerPage"
@@ -27,6 +28,7 @@ const PAGES: Record<string, (profile: Profile) => ReactNode> = {
   "/jadwal": (profile) => <SchedulePage profile={profile} />,
   "/hari-ini": (profile) => <TodayPage profile={profile} />,
   "/barang": () => <GoodsPage />,
+  "/kas": (profile) => <CashPage profile={profile} />,
   "/buku-besar": (profile) => <LedgerPage profile={profile} />,
 }
 
@@ -38,7 +40,6 @@ const EXTRA_PAGES: Record<string, { roles: Role[]; render: (profile: Profile) =>
 
 const PLACEHOLDERS: Record<string, { title: string; unit: number }> = {
   "/ringkasan": { title: "Ringkasan", unit: 17 },
-  "/kas": { title: "Kas", unit: 10 },
   "/usaha": { title: "Usaha", unit: 14 },
 }
 

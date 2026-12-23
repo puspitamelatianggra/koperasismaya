@@ -10,7 +10,7 @@ change.
 
 ## Current Goal
 
-- Unit 10: tutup kas, selisih, dan koreksi.
+- Unit 11: bayar penitip.
 
 ## Completed
 
@@ -43,6 +43,14 @@ dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
   `stock_write_off`, `record_stock_out`, `record_stock_count`; tombol
   Barang keluar dan Cek stok fisik di halaman Barang; uji
   `stock_adjustments.test.ts`.
+- Unit 10: tutup kas, selisih, dan koreksi. Tabel `settings`,
+  `cash_closings`, `cash_closing_differences`,
+  `cash_difference_resolutions`, `sale_voids`, `receipt_voids`; view
+  `cash_closing_status`; fungsi `close_cash`, `cash_closing_preview`,
+  `fill_drawer`, `resolve_cash_difference`, `void_sale`, `void_receipt`,
+  `recalculate_closing`; halaman Kas; pengaturan di halaman Akun; uji
+  `corrections.test.ts` dan `cash_closing.test.ts` (opsional,
+  `TEST_CLOSE_TODAY=1`).
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -220,6 +228,19 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
 - Unit 9: barang keluar dan cek fisik dicatat petugas terjadwal.
 - Unit 9: cek fisik yang lebih dari catatan ditambahkan ke batch
   terbaru.
+- Unit 10: uang seharusnya di laci = saldo akun Kas laci. Bendahara
+  mengisi uang kembalian awal lewat "Isi uang kembalian laci" (dari kas
+  bendahara), supaya buku sama dengan laci.
+- Unit 10: selisih dibukukan ke Selisih kas kurang/lebih. Penanggung
+  selisih belum diputuskan (dibahas dengan pimpinan).
+- Unit 10: selisih "selesai" kalau 0 setelah koreksi, atau ditandai
+  selesai dengan penjelasan oleh bendahara, sekretaris, atau ketua.
+- Unit 10: koreksi = membatalkan penjualan (stok kembali, jurnal
+  dibalik) atau barang masuk yang belum tersentuh. Hitung sisa yang
+  salah dikoreksi dengan membatalkan penjualannya lalu menghitung ulang.
+- Unit 10: setelah tutup kas, pencatatan hari itu ditolak. Hari lalu
+  yang lupa ditutup hanya bisa dikoreksi bendahara atau sekretaris.
+- Unit 10: hanya ketua yang mengubah nominal pengaturan.
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 

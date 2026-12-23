@@ -1,0 +1,177 @@
+import { supabase } from "@/lib/supabase"
+
+export type ClosingPreview = {
+  date: string
+  openingCash: number
+  salesToday: number
+  expected: number
+  closed: boolean
+}
+
+export async function getClosingPreview(): Promise<ClosingPreview> {
+  const { data, error } = await supabase.rpc("cash_closing_preview")
+  if (error) throw error
+  const d = data as { date: string; opening_cash: number; sales_today: number; expected: number; closed: boolean }
+  return {
+    date: d.date,
+    openingCash: d.opening_cash,
+    salesToday: d.sales_today,
+    expected: Number(d.expected),
+    closed: d.closed,
+  }
+}
+
+export async function closeCash(counted: number, note: string): Promise<{ difference: number }> {
+  const { data, error } = await supabase.rpc("close_cash", { p_counted: counted, p_note: note })
+  if (error) throw error
+  return { difference: (data as { difference: number }).difference }
+}
+
+export async function fillDrawer(amount: number): Promise<void> {
+  const { error } = await supabase.rpc("fill_drawer", { p_amount: amount })
+  if (error) throw error
+}
+
+export type ClosingStatus = {
+  id: string
+  closingDate: string
+  countedAmount: number
+  expectedAmount: number
+  difference: number
+  note: string | null
+  resolution: string | null
+  isSettled: boolean
+  createdAt: string
+}
+
+export async function listClosings(limit = 30): Promise<ClosingStatus[]> {
+  const { data, error } = await supabase
+    .from("cash_closing_status")
+    .select("id, closing_date, counted_amount, expected_amount, difference, note, resolution, is_settled, created_at")
+    .order("closing_date", { ascending: false })
+    .limit(limit)
+    .returns<
+      {
+        id: string
+        closing_date: string
+        counted_amount: number
+        expected_amount: number
+        difference: number
+        note: string | null
+        resolution: string | null
+        is_settled: boolean
+        created_at: string
+      }[]
+    >()
+  if (error) throw error
+  return data.map((r) => ({
+    id: r.id,
+    closingDate: r.closing_date,
+    countedAmount: r.counted_amount,
+    expectedAmount: r.expected_amount,
+    difference: r.difference,
+    note: r.note,
+    resolution: r.resolution,
+    isSettled: r.is_settled,
+    createdAt: r.created_at,
+  }))
+}
+
+export async function resolveDifference(closingId: string, explanation: string): Promise<void> {
+  const { error } = await supabase.rpc("resolve_cash_difference", {
+    p_closing_id: closingId,
+    p_explanation: explanation,
+  })
+  if (error) throw error
+}
+
+export async function voidSale(saleId: string, reason: string): Promise<void> {
+  const { error } = await supabase.rpc("void_sale", { p_sale_id: saleId, p_reason: reason })
+  if (error) throw error
+}
+
+export async function voidReceipt(batchId: string, reason: string): Promise<void> {
+  const { error } = await supabase.rpc("void_receipt", { p_batch_id: batchId, p_reason: reason })
+  if (error) throw error
+}
+
+export type DayRecord = {
+  kind: "sale" | "receipt"
+  id: string
+  createdAt: string
+  createdBy: string
+  createdByName: string
+  title: string
+  amount: number | null
+  voidReason: string | null
+}
+
+/** Penjualan dan barang masuk pada tanggal itu, untuk dikoreksi. */
+export async function listDayRecords(onDate: string): Promise<DayRecord[]> {
+  const [sales, batches, staff] = await Promise.all([
+    supabase
+      .from("sales")
+      .select(
+        "id, sale_method, total_amount, created_at, created_by, void:sale_voids(reason), lines:sale_lines(quantity, product:products(name))",
+      )
+      .eq("sale_date", onDate)
+      .returns<
+        {
+          id: string
+          sale_method: string
+          total_amount: number
+          created_at: string
+          created_by: string
+          void: { reason: string }[] | { reason: string } | null
+          lines: { quantity: number; product: { name: string } | null }[]
+        }[]
+      >(),
+    supabase
+      .from("stock_batches")
+      .select("id, quantity_received, created_at, created_by, purchase_price, void:receipt_voids(reason), product:products(name)")
+      .eq("received_on", onDate)
+      .is("purchase_price", null)
+      .returns<
+        {
+          id: string
+          quantity_received: number
+          created_at: string
+          created_by: string
+          void: { reason: string }[] | { reason: string } | null
+          product: { name: string } | null
+        }[]
+      >(),
+    supabase.from("staff_directory").select("id, full_name").returns<{ id: string; full_name: string }[]>(),
+  ])
+  if (sales.error) throw sales.error
+  if (batches.error) throw batches.error
+  const names = new Map((staff.data ?? []).map((s) => [s.id, s.full_name]))
+  const voidOf = (v: { reason: string }[] | { reason: string } | null) =>
+    Array.isArray(v) ? (v[0]?.reason ?? null) : (v?.reason ?? null)
+
+  const records: DayRecord[] = [
+    ...sales.data.map((s) => ({
+      kind: "sale" as const,
+      id: s.id,
+      createdAt: s.created_at,
+      createdBy: s.created_by,
+      createdByName: names.get(s.created_by) ?? "Guru",
+      title:
+        (s.sale_method === "leftover_count" ? "Hitung sisa: " : "Penjualan: ") +
+        s.lines.map((l) => `${l.quantity} ${l.product?.name ?? ""}`).join(", "),
+      amount: s.total_amount,
+      voidReason: voidOf(s.void),
+    })),
+    ...batches.data.map((b) => ({
+      kind: "receipt" as const,
+      id: b.id,
+      createdAt: b.created_at,
+      createdBy: b.created_by,
+      createdByName: names.get(b.created_by) ?? "Guru",
+      title: `Barang masuk: ${b.quantity_received} ${b.product?.name ?? ""}`,
+      amount: null,
+      voidReason: voidOf(b.void),
+    })),
+  ]
+  return records.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+}

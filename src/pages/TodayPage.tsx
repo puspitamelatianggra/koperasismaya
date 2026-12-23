@@ -1,4 +1,4 @@
-import { ClipboardList, PackagePlus, ShoppingCart } from "lucide-react"
+import { ClipboardList, PackagePlus, ShoppingCart, Wallet } from "lucide-react"
 import { PageHeader } from "@/components/PageHeader"
 import { TaskLink } from "@/components/TaskLink"
 import { TodayShiftCard } from "@/features/akun/TodayShiftCard"
@@ -19,6 +19,7 @@ export function TodayPage({ profile }: { profile: Profile }) {
             <TaskLink to="/barang" icon={PackagePlus} title="Barang masuk" detail="Saat penitip mengantar barang" />
             <TaskLink to="/jual" icon={ShoppingCart} title="Catat penjualan" detail="Barang awet dan jasa, setiap ada pembeli" />
             <TaskLink to="/hitung-sisa" icon={ClipboardList} title="Hitung sisa makanan" detail="Sebelum tutup kas" />
+            <TaskLink to="/kas" icon={Wallet} title="Tutup kas" detail="Hitung uang di laci di akhir hari" />
           </nav>
         )}
 
