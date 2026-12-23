@@ -28,4 +28,6 @@ export const EXPORT_TABLES = [
   "receipt_voids",
   "consignor_payments",
   "cash_handovers",
+  "stock_purchases",
+  "service_expenses",
 ] as const

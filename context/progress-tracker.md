@@ -10,7 +10,7 @@ change.
 
 ## Current Goal
 
-- Unit 14: usaha sendiri. (Uji coba satu minggu menunggu uji bersama unit 1–13.)
+- Unit 15: fee petugas. (Uji coba satu minggu menunggu uji bersama unit 1–13.)
 
 ## Completed
 
@@ -63,6 +63,9 @@ dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
   besar (`src/features/buku-besar/export.ts`, daftar tabel di
   `exportTables.ts`); uji `export.test.ts` memastikan setiap tabel
   migrasi ikut diekspor.
+- Unit 14: usaha sendiri. Tabel `stock_purchases`, `service_expenses`;
+  fungsi `record_stock_purchase`, `record_service_expense`,
+  `business_summary`; halaman Usaha; uji `business.test.ts`.
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -265,6 +268,11 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
 - Unit 13: ekspor oleh ketua, sekretaris, dan bendahara. Foto nota dan
   bukti bayar tidak ikut di zip. Tanggal ekspor terakhir disimpan di
   perangkat, bukan di database.
+- Unit 14: belanja stok dan biaya bahan jasa dicatat bendahara dari kas
+  bendahara. Foto nota opsional. Belanja yang salah belum bisa
+  dibatalkan (perlu unit tambahan kalau dibutuhkan).
+- Unit 14: harga jual barang koperasi diambil dari harga produk saat
+  belanja dan disalin ke batch.
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 
