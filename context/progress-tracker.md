@@ -10,7 +10,8 @@ change.
 
 ## Current Goal
 
-- Unit 17: ringkasan ketua. (Uji coba satu minggu menunggu uji bersama unit 1–13.)
+- Semua unit sudah dibangun. Berikutnya: pemilik proyek menjalankan
+  migrasi dan menguji semuanya (lihat "Langkah untuk Pemilik Proyek"). (Uji coba satu minggu menunggu uji bersama unit 1–13.)
 
 ## Completed
 
@@ -73,6 +74,9 @@ dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
 - Unit 16: buku besar dan laporan. Fungsi `ledger_report` (arus kas,
   laba rugi, posisi, utang per penitip, fee) per rentang tanggal;
   pilihan semester di halaman Buku besar; uji `reports.test.ts`.
+- Unit 17: ringkasan ketua. Fungsi `needs_attention`; halaman Ringkasan
+  dengan angka hari ini, "Perlu dicek", lalu transaksi terbaru; uji
+  `attention.test.ts`.
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -288,6 +292,10 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
 - Unit 16: arus kas tidak menghitung perpindahan antar kas (isi laci,
   serah terima). "Laba yang belum dibagi" = semua laba sampai akhir
   periode; pembagian dilakukan di luar aplikasi (Q9).
+- Unit 17: "Perlu dicek" menampilkan 14 hari terakhir untuk koreksi,
+  perubahan harga, dan tutup kas terlewat; selisih kas tampil sampai
+  selesai. Belum ada tombol "sudah dilihat".
+- Unit 17: Ringkasan juga terbuka untuk sekretaris dan bendahara.
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 

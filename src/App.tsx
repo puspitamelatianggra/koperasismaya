@@ -19,6 +19,7 @@ import { ProductsPage } from "@/pages/ProductsPage"
 import { SalePage } from "@/pages/SalePage"
 import { SchedulePage } from "@/pages/SchedulePage"
 import { StatusPage } from "@/pages/StatusPage"
+import { SummaryPage } from "@/pages/SummaryPage"
 import { TodayPage } from "@/pages/TodayPage"
 
 // Halaman yang sudah dibangun. Menu yang belum ada di sini memakai
@@ -32,6 +33,7 @@ const PAGES: Record<string, (profile: Profile) => ReactNode> = {
   "/barang": () => <GoodsPage />,
   "/kas": (profile) => <CashPage profile={profile} />,
   "/usaha": (profile) => <BusinessPage profile={profile} />,
+  "/ringkasan": () => <SummaryPage />,
   "/buku-besar": (profile) => <LedgerPage profile={profile} />,
 }
 
@@ -43,7 +45,6 @@ const EXTRA_PAGES: Record<string, { roles: Role[]; render: (profile: Profile) =>
 }
 
 const PLACEHOLDERS: Record<string, { title: string; unit: number }> = {
-  "/ringkasan": { title: "Ringkasan", unit: 17 },
 }
 
 function SignedInRoutes({ profile }: { profile: Profile }) {
