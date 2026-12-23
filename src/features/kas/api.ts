@@ -175,3 +175,52 @@ export async function listDayRecords(onDate: string): Promise<DayRecord[]> {
   ]
   return records.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }
+
+export type HandoverPreview = { drawer: number; openingCash: number; amount: number; closed: boolean; already: boolean }
+
+export async function getHandoverPreview(): Promise<HandoverPreview> {
+  const { data, error } = await supabase.rpc("handover_preview")
+  if (error) throw error
+  const d = data as { drawer: number; opening_cash: number; amount: number; closed: boolean; already: boolean }
+  return { drawer: Number(d.drawer), openingCash: d.opening_cash, amount: Number(d.amount), closed: d.closed, already: d.already }
+}
+
+export async function recordHandover(): Promise<{ amount: number }> {
+  const { data, error } = await supabase.rpc("record_handover")
+  if (error) throw error
+  return { amount: (data as { amount: number }).amount }
+}
+
+export async function confirmHandover(id: string): Promise<void> {
+  const { error } = await supabase.rpc("confirm_handover", { p_handover_id: id })
+  if (error) throw error
+}
+
+export type Handover = {
+  id: string
+  handoverDate: string
+  amount: number
+  createdByName: string
+  confirmedAt: string | null
+}
+
+export async function listHandovers(limit = 30): Promise<Handover[]> {
+  const [rows, staff] = await Promise.all([
+    supabase
+      .from("cash_handovers")
+      .select("id, handover_date, amount, created_by, confirmed_at")
+      .order("handover_date", { ascending: false })
+      .limit(limit)
+      .returns<{ id: string; handover_date: string; amount: number; created_by: string; confirmed_at: string | null }[]>(),
+    supabase.from("staff_directory").select("id, full_name").returns<{ id: string; full_name: string }[]>(),
+  ])
+  if (rows.error) throw rows.error
+  const names = new Map((staff.data ?? []).map((s) => [s.id, s.full_name]))
+  return rows.data.map((r) => ({
+    id: r.id,
+    handoverDate: r.handover_date,
+    amount: r.amount,
+    createdByName: names.get(r.created_by) ?? "Petugas",
+    confirmedAt: r.confirmed_at,
+  }))
+}

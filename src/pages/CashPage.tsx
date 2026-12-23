@@ -10,6 +10,8 @@ import { CashClosingPanel } from "@/features/kas/CashClosingPanel"
 import { ClosingsList } from "@/features/kas/ClosingsList"
 import { CorrectionsList } from "@/features/kas/CorrectionsList"
 import { FillDrawerDialog } from "@/features/kas/FillDrawerDialog"
+import { HandoverPanel } from "@/features/kas/HandoverPanel"
+import { HandoversList } from "@/features/kas/HandoversList"
 import { todayJakarta } from "@/lib/format"
 
 export function CashPage({ profile }: { profile: Profile }) {
@@ -46,6 +48,10 @@ export function CashPage({ profile }: { profile: Profile }) {
               />
             </section>
             <section className="flex flex-col gap-3">
+              <h2 className="text-subtitle font-semibold">Serah terima ke bendahara</h2>
+              <HandoverPanel refreshKey={refreshKey} />
+            </section>
+            <section className="flex flex-col gap-3">
               <h2 className="text-subtitle font-semibold">Catatan saya hari ini</h2>
               <p className="text-caption text-ink-muted">
                 Salah catat? Batalkan sebelum tutup kas, lalu catat ulang. Setelah tutup kas, minta bendahara atau sekretaris.
@@ -75,6 +81,11 @@ export function CashPage({ profile }: { profile: Profile }) {
                 </Button>
               </div>
             )}
+
+            <section className="flex flex-col gap-3">
+              <h2 className="text-subtitle font-semibold">Serah terima</h2>
+              <HandoversList canConfirm={roles.includes("bendahara")} refreshKey={refreshKey} />
+            </section>
 
             <section className="flex flex-col gap-3">
               <h2 className="text-subtitle font-semibold">Riwayat tutup kas</h2>

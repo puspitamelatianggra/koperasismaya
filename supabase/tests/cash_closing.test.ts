@@ -80,6 +80,34 @@ describe.skipIf(!RUN)("tutup kas", () => {
     expect(correction.error?.code).toBe("42501")
   })
 
+  it("serah terima: jumlah = uang di laci - uang kembalian; hanya sekali sehari", async () => {
+    const { data: preview } = await petugas.client.rpc("handover_preview")
+    const expectedAmount = Math.max(Number(preview.drawer) - Number(preview.opening_cash), 0)
+    const { data, error } = await petugas.client.rpc("record_handover")
+    if (expectedAmount <= 0) {
+      expect(error?.message).toContain("Tidak ada uang")
+      return
+    }
+    expect(error).toBeNull()
+    expect(data.amount).toBe(expectedAmount)
+
+    const again = await petugas.client.rpc("record_handover")
+    expect(again.error?.message).toContain("sudah dicatat")
+
+    const confirmByPetugas = await petugas.client.rpc("confirm_handover", { p_handover_id: data.handover_id })
+    expect(confirmByPetugas.error?.code).toBe("42501")
+
+    if (bendahara) {
+      const kasBefore = await ketua.client.from("account_balances").select("balance").eq("code", "1102").single()
+      const ok = await bendahara.client.rpc("confirm_handover", { p_handover_id: data.handover_id })
+      expect(ok.error).toBeNull()
+      const kasAfter = await ketua.client.from("account_balances").select("balance").eq("code", "1102").single()
+      expect(Number(kasAfter.data?.balance)).toBe(Number(kasBefore.data?.balance) + expectedAmount)
+      const twice = await bendahara.client.rpc("confirm_handover", { p_handover_id: data.handover_id })
+      expect(twice.error?.message).toContain("sudah dikonfirmasi")
+    }
+  })
+
   it.skipIf(!process.env.TEST_BENDAHARA_EMAIL)(
     "bendahara mengoreksi setelah tutup kas; selisih dihitung ulang",
     async () => {

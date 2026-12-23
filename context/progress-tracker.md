@@ -10,7 +10,7 @@ change.
 
 ## Current Goal
 
-- Unit 12: serah terima ke bendahara.
+- Unit 13: ekspor data.
 
 ## Completed
 
@@ -56,6 +56,9 @@ dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
   `list_consignor_payables`, `pay_consignor`; bucket Storage `receipts`;
   halaman Bayar penitip harian (`/bayar-penitip`) dan bagian Utang ke
   penitip di halaman Penitip; uji `consignor_payments.test.ts`.
+- Unit 12: serah terima ke bendahara. Tabel `cash_handovers`; fungsi
+  `handover_preview`, `record_handover`, `confirm_handover`; bagian
+  Serah terima di halaman Kas; uji di `cash_closing.test.ts`.
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -250,8 +253,11 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
   itu. Tidak ada bayar sebagian.
 - Unit 11: pembayaran harian boleh sebelum atau sesudah tutup kas,
   oleh petugas terjadwal hari itu. Foto bukti bayar opsional.
-- Unit 11: koreksi pembayaran penitip belum ada; kalau salah, ketua
-  menghubungi AI untuk unit tambahan.
+- Unit 11: koreksi pembayaran penitip belum ada (perlu unit tambahan
+  kalau dibutuhkan).
+- Unit 12: serah terima dicatat petugas setelah tutup kas; uang baru
+  masuk kas bendahara di buku saat bendahara menekan "Sudah diterima".
+  Kalau jumlah yang diterima berbeda, belum ada alurnya (dibahas dulu).
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 
