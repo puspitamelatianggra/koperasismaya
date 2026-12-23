@@ -10,7 +10,7 @@ change.
 
 ## Current Goal
 
-- Unit 9: barang hilang, pengembalian, cek stok fisik.
+- Unit 10: tutup kas, selisih, dan koreksi.
 
 ## Completed
 
@@ -39,6 +39,10 @@ dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
   `leftover_count_lines`; fungsi `stock_remove_fifo`,
   `record_leftover_count`; halaman Hitung sisa (`/hitung-sisa`); uji
   `leftover.test.ts`.
+- Unit 9: barang hilang, pengembalian, cek stok fisik. Fungsi
+  `stock_write_off`, `record_stock_out`, `record_stock_count`; tombol
+  Barang keluar dan Cek stok fisik di halaman Barang; uji
+  `stock_adjustments.test.ts`.
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -213,11 +217,15 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
   habis.
 - Unit 8: makanan milik koperasi: sisa tetap di stok, rusak menjadi
   beban koperasi sebesar harga beli.
+- Unit 9: barang keluar dan cek fisik dicatat petugas terjadwal.
+- Unit 9: cek fisik yang lebih dari catatan ditambahkan ke batch
+  terbaru.
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 
-1. Jalankan semua file di `supabase/migrations/` berurutan di SQL
-   Editor dengan peran `postgres` (atau berikan `SUPABASE_DB_URL`).
+1. Jalankan migrasi di SQL Editor dengan peran `postgres`. Cara mudah:
+   `bash scripts/gabung-migrasi.sh <file-pertama-yang-belum>` lalu
+   tempel isi `supabase/setup/jalankan-migrasi.sql`.
    Catatan 2026-12-23: tabel `consignors` belum ada di proyek, walaupun
    migrasi unit 2 sudah dicoba dijalankan.
 2. Akun uji bendahara di `.env.test.local`. Mulai unit 6, uji uang

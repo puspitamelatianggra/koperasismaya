@@ -91,3 +91,36 @@ export async function listReceipts(onDate: string): Promise<ReceiptEntry[]> {
     createdById: r.created_by,
   }))
 }
+
+export type StockOutType = "lost" | "damaged" | "returned"
+
+export const STOCK_OUT_LABELS: Record<StockOutType, string> = {
+  lost: "Hilang",
+  damaged: "Rusak",
+  returned: "Ditarik penitip",
+}
+
+export async function recordStockOut(
+  productId: string,
+  type: StockOutType,
+  quantity: number,
+  reason: string,
+): Promise<void> {
+  const { error } = await supabase.rpc("record_stock_out", {
+    p_product_id: productId,
+    p_type: type,
+    p_quantity: quantity,
+    p_reason: reason,
+  })
+  if (error) throw error
+}
+
+export type StockCountItem = { productId: string; counted: number; reason: string }
+
+export async function recordStockCount(items: StockCountItem[]): Promise<{ changed: number }> {
+  const { data, error } = await supabase.rpc("record_stock_count", {
+    p_items: items.map((i) => ({ product_id: i.productId, counted: i.counted, reason: i.reason })),
+  })
+  if (error) throw error
+  return data as { changed: number }
+}

@@ -30,3 +30,4 @@ dist-ssr
 
 # Berisi email guru asli
 supabase/setup/beri-peran.sql
+supabase/setup/jalankan-migrasi.sql

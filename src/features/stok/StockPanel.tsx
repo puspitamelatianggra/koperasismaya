@@ -1,17 +1,21 @@
 import { useCallback, useEffect, useState } from "react"
-import { PackagePlus } from "lucide-react"
+import { ClipboardCheck, PackageMinus, PackagePlus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { toUserMessage } from "@/lib/errors"
 import { formatRupiah } from "@/lib/format"
 import { KIND_LABELS } from "@/features/produk/types"
 import { listStock, type StockLine } from "./api"
 import { ReceiptDialog } from "./ReceiptDialog"
+import { StockCountDialog } from "./StockCountDialog"
+import { StockOutDialog } from "./StockOutDialog"
 
 /** Daftar stok untuk petugas, dengan tombol barang masuk. */
 export function StockPanel({ canRecord }: { canRecord: boolean }) {
   const [lines, setLines] = useState<StockLine[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [dialogOpen, setDialogOpen] = useState(false)
+  const [outOpen, setOutOpen] = useState(false)
+  const [countOpen, setCountOpen] = useState(false)
 
   const load = useCallback(() => {
     listStock()
@@ -29,10 +33,20 @@ export function StockPanel({ canRecord }: { canRecord: boolean }) {
   return (
     <div className="flex flex-col gap-4">
       {canRecord && (
-        <Button className="w-full sm:w-auto" onClick={() => setDialogOpen(true)} disabled={!lines}>
-          <PackagePlus className="h-5 w-5" aria-hidden />
-          Barang masuk
-        </Button>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <Button className="w-full sm:w-auto" onClick={() => setDialogOpen(true)} disabled={!lines}>
+            <PackagePlus className="h-5 w-5" aria-hidden />
+            Barang masuk
+          </Button>
+          <Button variant="outline" className="w-full sm:w-auto" onClick={() => setOutOpen(true)} disabled={!lines}>
+            <PackageMinus className="h-5 w-5" aria-hidden />
+            Barang keluar
+          </Button>
+          <Button variant="outline" className="w-full sm:w-auto" onClick={() => setCountOpen(true)} disabled={!lines}>
+            <ClipboardCheck className="h-5 w-5" aria-hidden />
+            Cek stok fisik
+          </Button>
+        </div>
       )}
 
       {error && <p className="text-body text-error">{error}</p>}
@@ -64,7 +78,11 @@ export function StockPanel({ canRecord }: { canRecord: boolean }) {
       )}
 
       {lines && (
-        <ReceiptDialog open={dialogOpen} lines={lines} onOpenChange={setDialogOpen} onSaved={load} />
+        <>
+          <ReceiptDialog open={dialogOpen} lines={lines} onOpenChange={setDialogOpen} onSaved={load} />
+          <StockOutDialog open={outOpen} lines={lines} onOpenChange={setOutOpen} onSaved={load} />
+          <StockCountDialog open={countOpen} lines={lines} onOpenChange={setCountOpen} onSaved={load} />
+        </>
       )}
     </div>
   )
