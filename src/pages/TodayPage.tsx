@@ -1,4 +1,6 @@
+import { PackagePlus, ShoppingCart } from "lucide-react"
 import { PageHeader } from "@/components/PageHeader"
+import { TaskLink } from "@/components/TaskLink"
 import { TodayShiftCard } from "@/features/akun/TodayShiftCard"
 import type { Profile } from "@/features/akun/types"
 import { useOnShiftToday } from "@/features/akun/useOnShift"
@@ -11,6 +13,14 @@ export function TodayPage({ profile }: { profile: Profile }) {
       <PageHeader title="Hari ini" />
       <div className="flex flex-col gap-6">
         <TodayShiftCard userId={profile.id} onShift={onShift} />
+
+        {onShift && (
+          <nav aria-label="Tugas hari ini" className="flex flex-col rounded-[8px] border border-line">
+            <TaskLink to="/barang" icon={PackagePlus} title="Barang masuk" detail="Saat penitip mengantar barang" />
+            <TaskLink to="/jual" icon={ShoppingCart} title="Catat penjualan" detail="Barang awet dan jasa, setiap ada pembeli" />
+          </nav>
+        )}
+
         <TodayReceipts />
       </div>
     </>

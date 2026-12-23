@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/sonner"
 import { AppShell } from "@/components/AppShell"
 import { AuthProvider, useAuth } from "@/features/akun/AuthProvider"
 import { navItemsFor } from "@/features/akun/navigation"
-import type { Profile } from "@/features/akun/types"
+import type { Profile, Role } from "@/features/akun/types"
 import { AccountPage } from "@/pages/AccountPage"
 import { ConsignorsPage } from "@/pages/ConsignorsPage"
 import { GoodsPage } from "@/pages/GoodsPage"
@@ -12,6 +12,7 @@ import { LedgerPage } from "@/pages/LedgerPage"
 import { LoginPage } from "@/pages/LoginPage"
 import { PlaceholderPage } from "@/pages/PlaceholderPage"
 import { ProductsPage } from "@/pages/ProductsPage"
+import { SalePage } from "@/pages/SalePage"
 import { SchedulePage } from "@/pages/SchedulePage"
 import { StatusPage } from "@/pages/StatusPage"
 import { TodayPage } from "@/pages/TodayPage"
@@ -26,6 +27,11 @@ const PAGES: Record<string, (profile: Profile) => ReactNode> = {
   "/hari-ini": (profile) => <TodayPage profile={profile} />,
   "/barang": () => <GoodsPage />,
   "/buku-besar": (profile) => <LedgerPage profile={profile} />,
+}
+
+// Halaman yang tidak ada di menu, dibuka dari halaman lain.
+const EXTRA_PAGES: Record<string, { roles: Role[]; render: (profile: Profile) => ReactNode }> = {
+  "/jual": { roles: ["petugas"], render: () => <SalePage /> },
 }
 
 const PLACEHOLDERS: Record<string, { title: string; unit: number }> = {
@@ -58,6 +64,11 @@ function SignedInRoutes({ profile }: { profile: Profile }) {
             />
           )
         })}
+        {Object.entries(EXTRA_PAGES)
+          .filter(([, page]) => page.roles.some((r) => profile.roles.includes(r)))
+          .map(([path, page]) => (
+            <Route key={path} path={path} element={page.render(profile)} />
+          ))}
         <Route path="*" element={<Navigate to={home} replace />} />
       </Routes>
     </AppShell>

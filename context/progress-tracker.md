@@ -10,7 +10,7 @@ change.
 
 ## Current Goal
 
-- Unit 7: catat penjualan barang awet dan jasa.
+- Unit 8: hitung sisa makanan.
 
 ## Completed
 
@@ -32,6 +32,9 @@ dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
   `journal_entries`, `journal_lines`; fungsi `post_journal`,
   `reverse_journal`, `record_capital`; view `account_balances`; halaman
   Buku besar; uji `journal.test.ts` dan `tests/sql/journal_rules.sql`.
+- Unit 7: catat penjualan barang awet dan jasa. Tabel `sales` +
+  `sale_lines`; fungsi `sale_add_item`, `sale_finish`, `record_sale`;
+  halaman Catat penjualan (`/jual`, dari Hari ini); uji `sales.test.ts`.
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -196,6 +199,11 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
 - Unit 6: modal dicatat bendahara dan masuk ke kas bendahara.
 - Unit 6: buku besar dilihat ketua, sekretaris, bendahara, dan pimpinan.
   Petugas tidak melihat buku besar.
+- Unit 7: petugas melihat semua penjualan hari ini dan catatannya
+  sendiri; pengelola dan pimpinan melihat semua.
+- Unit 7: jalur barang milik koperasi (harga pokok dari harga beli
+  batch) sudah ada di `sale_add_item`, diuji di unit 14.
+- Unit 7: halaman Catat penjualan dibuka dari Hari ini, bukan menu.
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 
