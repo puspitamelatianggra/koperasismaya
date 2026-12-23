@@ -10,7 +10,7 @@ change.
 
 ## Current Goal
 
-- Unit 11: bayar penitip.
+- Unit 12: serah terima ke bendahara.
 
 ## Completed
 
@@ -51,6 +51,11 @@ dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
   `recalculate_closing`; halaman Kas; pengaturan di halaman Akun; uji
   `corrections.test.ts` dan `cash_closing.test.ts` (opsional,
   `TEST_CLOSE_TODAY=1`).
+- Unit 11: bayar penitip. Tabel `consignor_payments`; view
+  `consignor_obligations`; fungsi `consignor_outstanding`,
+  `list_consignor_payables`, `pay_consignor`; bucket Storage `receipts`;
+  halaman Bayar penitip harian (`/bayar-penitip`) dan bagian Utang ke
+  penitip di halaman Penitip; uji `consignor_payments.test.ts`.
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -241,6 +246,12 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
 - Unit 10: setelah tutup kas, pencatatan hari itu ditolak. Hari lalu
   yang lupa ditutup hanya bisa dikoreksi bendahara atau sekretaris.
 - Unit 10: hanya ketua yang mengubah nominal pengaturan.
+- Unit 11: satu pembayaran = seluruh sisa utang penitip untuk jadwal
+  itu. Tidak ada bayar sebagian.
+- Unit 11: pembayaran harian boleh sebelum atau sesudah tutup kas,
+  oleh petugas terjadwal hari itu. Foto bukti bayar opsional.
+- Unit 11: koreksi pembayaran penitip belum ada; kalau salah, ketua
+  menghubungi AI untuk unit tambahan.
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 

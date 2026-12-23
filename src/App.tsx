@@ -12,6 +12,7 @@ import { GoodsPage } from "@/pages/GoodsPage"
 import { LedgerPage } from "@/pages/LedgerPage"
 import { LeftoverPage } from "@/pages/LeftoverPage"
 import { LoginPage } from "@/pages/LoginPage"
+import { PayConsignorsPage } from "@/pages/PayConsignorsPage"
 import { PlaceholderPage } from "@/pages/PlaceholderPage"
 import { ProductsPage } from "@/pages/ProductsPage"
 import { SalePage } from "@/pages/SalePage"
@@ -23,7 +24,7 @@ import { TodayPage } from "@/pages/TodayPage"
 // PLACEHOLDERS (unit pembangunnya sesuai progress-tracker.md).
 const PAGES: Record<string, (profile: Profile) => ReactNode> = {
   "/akun": (profile) => <AccountPage profile={profile} />,
-  "/penitip": () => <ConsignorsPage />,
+  "/penitip": (profile) => <ConsignorsPage profile={profile} />,
   "/produk": (profile) => <ProductsPage profile={profile} />,
   "/jadwal": (profile) => <SchedulePage profile={profile} />,
   "/hari-ini": (profile) => <TodayPage profile={profile} />,
@@ -36,6 +37,7 @@ const PAGES: Record<string, (profile: Profile) => ReactNode> = {
 const EXTRA_PAGES: Record<string, { roles: Role[]; render: (profile: Profile) => ReactNode }> = {
   "/jual": { roles: ["petugas"], render: () => <SalePage /> },
   "/hitung-sisa": { roles: ["petugas"], render: () => <LeftoverPage /> },
+  "/bayar-penitip": { roles: ["petugas"], render: () => <PayConsignorsPage /> },
 }
 
 const PLACEHOLDERS: Record<string, { title: string; unit: number }> = {
