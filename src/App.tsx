@@ -9,6 +9,7 @@ import { AccountPage } from "@/pages/AccountPage"
 import { ConsignorsPage } from "@/pages/ConsignorsPage"
 import { GoodsPage } from "@/pages/GoodsPage"
 import { LedgerPage } from "@/pages/LedgerPage"
+import { LeftoverPage } from "@/pages/LeftoverPage"
 import { LoginPage } from "@/pages/LoginPage"
 import { PlaceholderPage } from "@/pages/PlaceholderPage"
 import { ProductsPage } from "@/pages/ProductsPage"
@@ -32,6 +33,7 @@ const PAGES: Record<string, (profile: Profile) => ReactNode> = {
 // Halaman yang tidak ada di menu, dibuka dari halaman lain.
 const EXTRA_PAGES: Record<string, { roles: Role[]; render: (profile: Profile) => ReactNode }> = {
   "/jual": { roles: ["petugas"], render: () => <SalePage /> },
+  "/hitung-sisa": { roles: ["petugas"], render: () => <LeftoverPage /> },
 }
 
 const PLACEHOLDERS: Record<string, { title: string; unit: number }> = {

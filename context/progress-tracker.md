@@ -10,7 +10,7 @@ change.
 
 ## Current Goal
 
-- Unit 8: hitung sisa makanan.
+- Unit 9: barang hilang, pengembalian, cek stok fisik.
 
 ## Completed
 
@@ -35,6 +35,10 @@ dijalankan di Supabase dan belum dicoba pemilik proyek (lihat
 - Unit 7: catat penjualan barang awet dan jasa. Tabel `sales` +
   `sale_lines`; fungsi `sale_add_item`, `sale_finish`, `record_sale`;
   halaman Catat penjualan (`/jual`, dari Hari ini); uji `sales.test.ts`.
+- Unit 8: hitung sisa makanan. Tabel `leftover_counts` +
+  `leftover_count_lines`; fungsi `stock_remove_fifo`,
+  `record_leftover_count`; halaman Hitung sisa (`/hitung-sisa`); uji
+  `leftover.test.ts`.
 
 - Unit 1: fondasi dan login (2026-12-23). Repo private:
   github.com/puspitamelatianggra/koperasismaya.
@@ -204,6 +208,11 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
 - Unit 7: jalur barang milik koperasi (harga pokok dari harga beli
   batch) sudah ada di `sale_add_item`, diuji di unit 14.
 - Unit 7: halaman Catat penjualan dibuka dari Hari ini, bukan menu.
+- Unit 8: hitung sisa bisa dilakukan lebih dari sekali sehari (kalau
+  makanan datang lagi setelah dihitung). Sisa wajib diisi, tulis 0 kalau
+  habis.
+- Unit 8: makanan milik koperasi: sisa tetap di stok, rusak menjadi
+  beban koperasi sebesar harga beli.
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 

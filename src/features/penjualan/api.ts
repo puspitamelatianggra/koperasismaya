@@ -53,3 +53,49 @@ export async function listSales(onDate: string): Promise<SaleSummary[]> {
     })),
   }))
 }
+
+export type LeftoverItem = { productId: string; leftover: number; damaged: number }
+
+/** Terjual dihitung database: stok - sisa - rusak. */
+export async function recordLeftoverCount(items: LeftoverItem[]): Promise<{ total: number }> {
+  const { data, error } = await supabase.rpc("record_leftover_count", {
+    p_items: items.map((i) => ({ product_id: i.productId, leftover: i.leftover, damaged: i.damaged })),
+  })
+  if (error) throw error
+  return { total: (data as { total: number }).total }
+}
+
+export type LeftoverCountLine = {
+  productName: string
+  onHand: number
+  leftover: number
+  damaged: number
+  sold: number
+}
+
+export async function listLeftoverCounts(onDate: string): Promise<{ id: string; createdAt: string; lines: LeftoverCountLine[] }[]> {
+  const { data, error } = await supabase
+    .from("leftover_counts")
+    .select("id, created_at, lines:leftover_count_lines(on_hand, leftover, damaged, sold, product:products(name))")
+    .eq("count_date", onDate)
+    .order("created_at", { ascending: false })
+    .returns<
+      {
+        id: string
+        created_at: string
+        lines: { on_hand: number; leftover: number; damaged: number; sold: number; product: { name: string } | null }[]
+      }[]
+    >()
+  if (error) throw error
+  return data.map((c) => ({
+    id: c.id,
+    createdAt: c.created_at,
+    lines: c.lines.map((l) => ({
+      productName: l.product?.name ?? "Produk",
+      onHand: l.on_hand,
+      leftover: l.leftover,
+      damaged: l.damaged,
+      sold: l.sold,
+    })),
+  }))
+}
