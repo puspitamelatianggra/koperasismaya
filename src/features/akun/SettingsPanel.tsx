@@ -44,48 +44,6 @@ export function SettingsPanel({ canEdit }: { canEdit: boolean }) {
       <ul className="flex flex-col rounded-[16px] border border-line bg-card">
         {settings.map((s) => {
           const draft = drafts[s.key]
-          if (s.key === "require_shift") {
-            const on = s.value === 1
-            return (
-              <li key={s.key} className="flex flex-col gap-3 border-b border-line p-4 last:border-b-0">
-                <div>
-                  <p className="text-body font-medium">Wajib terjadwal</p>
-                  <p className="text-caption text-ink-muted">
-                    {on
-                      ? "Ya: hanya petugas utama dan pengganti hari itu yang bisa mencatat."
-                      : "Tidak: semua guru berperan petugas bisa mencatat tanpa jadwal. Pakai untuk uji coba."}
-                  </p>
-                </div>
-                {canEdit && (
-                  <div className="flex flex-wrap gap-2" role="group" aria-label="Wajib terjadwal">
-                    {[1, 0].map((v) => (
-                      <Button
-                        key={v}
-                        variant={s.value === v ? "default" : "outline"}
-                        aria-pressed={s.value === v}
-                        disabled={saving === s.key}
-                        onClick={async () => {
-                          if (s.value === v) return
-                          setSaving(s.key)
-                          try {
-                            await updateSetting(s.key, v)
-                            toast.success(v === 1 ? "Pencatatan kembali wajib sesuai jadwal." : "Pencatatan tidak lagi wajib terjadwal.")
-                            load()
-                          } catch (e) {
-                            toast.error(toUserMessage(e))
-                          } finally {
-                            setSaving(null)
-                          }
-                        }}
-                      >
-                        {v === 1 ? "Ya, wajib" : "Tidak wajib"}
-                      </Button>
-                    ))}
-                  </div>
-                )}
-              </li>
-            )
-          }
           return (
             <li key={s.key} className="flex flex-col gap-2 border-b border-line p-4 last:border-b-0">
               <p className="text-body">{s.label}</p>

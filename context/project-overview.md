@@ -20,7 +20,8 @@ Koperasi punya dua sumber pendapatan:
 
 ## Goals
 
-1. Petugas bisa menyelesaikan tutup kas tanpa bantuan ketua.
+1. Petugas bisa menyelesaikan pencatatan harian tanpa bantuan ketua;
+   ketua cukup menutup kas.
 2. Angka aplikasi sama dengan catatan buku selama 5 hari sekolah
    berturut-turut pada masa uji coba.
 3. Setiap transaksi uang masuk ke buku besar sejak hari pertama,
@@ -38,9 +39,11 @@ Koperasi punya dua sumber pendapatan:
    - Makanan harian: petugas mengisi sisa dan barang rusak sebelum
      tutup, lalu sistem menghitung jumlah terjual. Sisanya dibawa
      pulang penitip hari itu juga.
-5. Petugas memasukkan uang di laci. Sistem menampilkan jumlah yang
-   seharusnya dan selisihnya.
-6. Petugas menutup kas.
+5. Petugas boleh mencatat kapan saja pada hari jaganya, termasuk malam
+   hari dari rumah.
+6. Ketua menghitung uang di laci dan menutup kas untuk tanggal itu.
+   Sistem menampilkan jumlah yang seharusnya dan selisihnya. Setelah
+   ditutup, catatan tanggal itu tidak bisa ditambah lagi.
 7. Penitip dibayar sesuai hitungan sistem: makanan harian oleh
    petugas, barang awet mingguan oleh bendahara.
 8. Ketua melihat hal yang bermasalah di bagian "Perlu dicek".
@@ -98,6 +101,8 @@ Koperasi punya dua sumber pendapatan:
   Nominalnya berupa pengaturan.
 - Setelah tutup kas dan pembayaran penitip harian, uang di atas
   Rp20.000 diserahkan ke bendahara. Serah terimanya dicatat.
+- Tutup kas dan serah terima ke bendahara dilakukan ketua, untuk tanggal
+  yang dipilih.
 - Koreksi sebelum tutup kas oleh petugas untuk catatannya sendiri.
   Setelah tutup kas hanya oleh bendahara atau sekretaris.
 - Pembayaran penitip sesuai jadwal bayar produk.

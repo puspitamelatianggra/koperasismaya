@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Wallet } from "lucide-react"
+import { FormField } from "@/components/FormField"
 import { PageHeader } from "@/components/PageHeader"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -17,58 +18,69 @@ import { todayJakarta } from "@/lib/format"
 export function CashPage({ profile }: { profile: Profile }) {
   const roles = profile.roles
   const isPetugas = roles.includes("petugas")
+  const isKetua = roles.includes("ketua")
   const isManager = roles.some((r) => r === "ketua" || r === "sekretaris" || r === "bendahara")
   const canCorrectAfterClosing = roles.includes("bendahara") || roles.includes("sekretaris")
   const onShift = useOnShiftToday()
   const openingCash = useSetting("opening_cash")
   const today = todayJakarta()
   const [refreshKey, setRefreshKey] = useState(0)
+  const [closingDate, setClosingDate] = useState(today)
   const [selectedDate, setSelectedDate] = useState(today)
   const [fillOpen, setFillOpen] = useState(false)
-  const [closedToday, setClosedToday] = useState(false)
   const refresh = () => setRefreshKey((k) => k + 1)
-
-  useEffect(() => setClosedToday(false), [refreshKey])
 
   return (
     <>
       <PageHeader title="Kas" />
       <div className="flex flex-col gap-8">
         {isPetugas && onShift && (
-          <>
-            <section className="flex flex-col gap-3">
-              <h2 className="text-subtitle font-semibold">Tutup kas hari ini</h2>
-              <CashClosingPanel
-                key={refreshKey}
-                canRecord={onShift === true}
-                onClosed={() => {
-                  setClosedToday(true)
-                  refresh()
-                }}
-              />
-            </section>
-            <section className="flex flex-col gap-3">
-              <h2 className="text-subtitle font-semibold">Serah terima ke bendahara</h2>
-              <HandoverPanel refreshKey={refreshKey} />
-            </section>
-            <section className="flex flex-col gap-3">
-              <h2 className="text-subtitle font-semibold">Catatan saya hari ini</h2>
-              <p className="text-caption text-ink-muted">
-                Salah catat? Batalkan sebelum tutup kas, lalu catat ulang. Setelah tutup kas, minta bendahara atau sekretaris.
-              </p>
-              <CorrectionsList
-                key={`own-${refreshKey}`}
-                date={today}
-                onlyOwnBy={profile.id}
-                canCorrect={!closedToday}
-                onChanged={refresh}
-              />
-            </section>
-          </>
+          <section className="flex flex-col gap-3">
+            <h2 className="text-subtitle font-semibold">Catatan saya hari ini</h2>
+            <p className="text-caption text-ink-muted">
+              Salah catat? Batalkan lalu catat ulang, selama ketua belum menutup kas hari ini. Setelah itu, minta bendahara
+              atau sekretaris.
+            </p>
+            <CorrectionsList
+              key={`own-${refreshKey}`}
+              date={today}
+              onlyOwnBy={profile.id}
+              canCorrect
+              onChanged={refresh}
+            />
+          </section>
         )}
 
         {isPetugas && onShift === false && !isManager && (
-          <p className="text-body text-ink-muted">Anda tidak terjadwal hari ini. Tutup kas dilakukan petugas jaga.</p>
+          <p className="text-body text-ink-muted">
+            Anda tidak terjadwal hari ini. Catatan dibuat oleh petugas jaga, dan kas ditutup oleh ketua.
+          </p>
+        )}
+
+        {isKetua && (
+          <section className="flex flex-col gap-4 rounded-[16px] bg-surface p-4 sm:p-5">
+            <h2 className="text-subtitle font-semibold">Tutup kas</h2>
+            <p className="text-caption text-ink-muted">
+              Hitung uang di laci setelah petugas selesai mencatat. Setelah ditutup, catatan tanggal itu tidak bisa
+              ditambah lagi.
+            </p>
+            <FormField label="Tanggal">
+              <Input
+                type="date"
+                className="w-full bg-card sm:w-60"
+                value={closingDate}
+                max={today}
+                onChange={(e) => e.target.value && setClosingDate(e.target.value)}
+              />
+            </FormField>
+            <div className="rounded-[16px] bg-card p-4">
+              <CashClosingPanel key={`${closingDate}-${refreshKey}`} date={closingDate} canRecord onClosed={refresh} />
+            </div>
+            <div className="flex flex-col gap-3 rounded-[16px] bg-card p-4">
+              <h3 className="text-body font-medium">Serah terima ke bendahara</h3>
+              <HandoverPanel date={closingDate} refreshKey={refreshKey} />
+            </div>
+          </section>
         )}
 
         {isManager && (
@@ -89,11 +101,7 @@ export function CashPage({ profile }: { profile: Profile }) {
 
             <section className="flex flex-col gap-3">
               <h2 className="text-subtitle font-semibold">Riwayat tutup kas</h2>
-              <ClosingsList
-                canResolve
-                refreshKey={refreshKey}
-                onSelectDate={(d) => setSelectedDate(d)}
-              />
+              <ClosingsList canResolve refreshKey={refreshKey} onSelectDate={(d) => setSelectedDate(d)} />
             </section>
 
             <section className="flex flex-col gap-3">

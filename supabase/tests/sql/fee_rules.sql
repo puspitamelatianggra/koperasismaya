@@ -16,6 +16,13 @@ select set_config(
 
 update public.settings set value = 5000 where key = 'shift_fee';
 
+-- Jadwal: petugas pertama sebagai petugas utama.
+insert into public.shifts (shift_date, main_user_id, created_by, updated_by)
+select d, (select user_id from public.user_roles where role = 'petugas' limit 1),
+       (select user_id from public.user_roles where role = 'petugas' limit 1),
+       (select user_id from public.user_roles where role = 'petugas' limit 1)
+from (values ('2099-02-02'::date), ('2099-02-03'::date), ('2099-02-04'::date), ('2099-03-01'::date)) as t(d);
+
 -- Tiga hari jaga selesai di bulan Februari 2099.
 insert into public.cash_closings (closing_date, expected_amount, counted_amount, created_by)
 select d, 0, 0, (select user_id from public.user_roles where role = 'petugas' limit 1)

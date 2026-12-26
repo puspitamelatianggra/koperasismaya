@@ -8,8 +8,8 @@ export type ClosingPreview = {
   closed: boolean
 }
 
-export async function getClosingPreview(): Promise<ClosingPreview> {
-  const { data, error } = await supabase.rpc("cash_closing_preview")
+export async function getClosingPreview(date: string): Promise<ClosingPreview> {
+  const { data, error } = await supabase.rpc("cash_closing_preview", { p_date: date })
   if (error) throw error
   const d = data as { date: string; opening_cash: number; sales_today: number; expected: number; closed: boolean }
   return {
@@ -21,8 +21,8 @@ export async function getClosingPreview(): Promise<ClosingPreview> {
   }
 }
 
-export async function closeCash(counted: number, note: string): Promise<{ difference: number }> {
-  const { data, error } = await supabase.rpc("close_cash", { p_counted: counted, p_note: note })
+export async function closeCash(date: string, counted: number, note: string): Promise<{ difference: number }> {
+  const { data, error } = await supabase.rpc("close_cash", { p_counted: counted, p_note: note, p_date: date })
   if (error) throw error
   return { difference: (data as { difference: number }).difference }
 }
@@ -178,15 +178,15 @@ export async function listDayRecords(onDate: string): Promise<DayRecord[]> {
 
 export type HandoverPreview = { drawer: number; openingCash: number; amount: number; closed: boolean; already: boolean }
 
-export async function getHandoverPreview(): Promise<HandoverPreview> {
-  const { data, error } = await supabase.rpc("handover_preview")
+export async function getHandoverPreview(date: string): Promise<HandoverPreview> {
+  const { data, error } = await supabase.rpc("handover_preview", { p_date: date })
   if (error) throw error
   const d = data as { drawer: number; opening_cash: number; amount: number; closed: boolean; already: boolean }
   return { drawer: Number(d.drawer), openingCash: d.opening_cash, amount: Number(d.amount), closed: d.closed, already: d.already }
 }
 
-export async function recordHandover(): Promise<{ amount: number }> {
-  const { data, error } = await supabase.rpc("record_handover")
+export async function recordHandover(date: string): Promise<{ amount: number }> {
+  const { data, error } = await supabase.rpc("record_handover", { p_date: date })
   if (error) throw error
   return { amount: (data as { amount: number }).amount }
 }

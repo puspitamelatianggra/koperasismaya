@@ -10,7 +10,7 @@ import { formatRupiah } from "@/lib/format"
 import { closeCash, getClosingPreview, type ClosingPreview } from "./api"
 
 /** Tutup kas: jumlah seharusnya, uang di laci, selisih, keterangan. */
-export function CashClosingPanel({ canRecord, onClosed }: { canRecord: boolean; onClosed?: () => void }) {
+export function CashClosingPanel({ date, canRecord, onClosed }: { date: string; canRecord: boolean; onClosed?: () => void }) {
   const [preview, setPreview] = useState<ClosingPreview | null>(null)
   const [counted, setCounted] = useState<number | null>(null)
   const [note, setNote] = useState("")
@@ -18,13 +18,13 @@ export function CashClosingPanel({ canRecord, onClosed }: { canRecord: boolean; 
   const [saving, setSaving] = useState(false)
 
   const load = useCallback(() => {
-    getClosingPreview()
+    getClosingPreview(date)
       .then((p) => {
         setPreview(p)
         setError(null)
       })
       .catch((e: unknown) => setError(toUserMessage(e)))
-  }, [])
+  }, [date])
 
   useEffect(load, [load])
 
@@ -35,7 +35,7 @@ export function CashClosingPanel({ canRecord, onClosed }: { canRecord: boolean; 
     return (
       <p className="flex items-center gap-2 rounded-[16px] border border-line bg-card p-4 text-body">
         <CircleCheck className="size-[1.25em] text-success" aria-hidden />
-        Kas hari ini sudah ditutup.
+        Kas tanggal ini sudah ditutup.
       </p>
     )
   }
@@ -47,7 +47,7 @@ export function CashClosingPanel({ canRecord, onClosed }: { canRecord: boolean; 
     if (difference !== 0 && !note.trim()) return setError("Ada selisih. Isi keterangan.")
     setSaving(true)
     try {
-      const result = await closeCash(counted, note.trim())
+      const result = await closeCash(date, counted, note.trim())
       toast.success(
         result.difference === 0
           ? "Kas ditutup. Uang cocok."
@@ -66,7 +66,7 @@ export function CashClosingPanel({ canRecord, onClosed }: { canRecord: boolean; 
     <div className="flex flex-col gap-4">
       <dl className="flex flex-col rounded-[16px] border border-line bg-card">
         <Row label="Uang kembalian pagi" value={formatRupiah(preview.openingCash)} muted />
-        <Row label="Penjualan hari ini" value={formatRupiah(preview.salesToday)} muted />
+        <Row label="Penjualan tanggal ini" value={formatRupiah(preview.salesToday)} muted />
         <Row label="Seharusnya di laci" value={formatRupiah(preview.expected)} strong />
       </dl>
 

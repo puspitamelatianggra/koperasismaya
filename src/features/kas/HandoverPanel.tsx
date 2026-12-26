@@ -7,26 +7,26 @@ import { formatRupiah } from "@/lib/format"
 import { getHandoverPreview, recordHandover, type HandoverPreview } from "./api"
 
 /** Petugas: serah terima uang ke bendahara setelah tutup kas. */
-export function HandoverPanel({ refreshKey }: { refreshKey?: number }) {
+export function HandoverPanel({ date, refreshKey }: { date: string; refreshKey?: number }) {
   const [preview, setPreview] = useState<HandoverPreview | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
 
   const load = useCallback(() => {
-    getHandoverPreview()
+    getHandoverPreview(date)
       .then((p) => {
         setPreview(p)
         setError(null)
       })
       .catch((e: unknown) => setError(toUserMessage(e)))
-  }, [])
+  }, [date])
 
   useEffect(load, [load, refreshKey])
 
   async function handleSave() {
     setSaving(true)
     try {
-      const { amount } = await recordHandover()
+      const { amount } = await recordHandover(date)
       toast.success(`Serah terima ${formatRupiah(amount)} dicatat. Bendahara akan mengonfirmasi.`)
       load()
     } catch (e) {
@@ -43,12 +43,12 @@ export function HandoverPanel({ refreshKey }: { refreshKey?: number }) {
     return (
       <p className="flex items-center gap-2 text-body">
         <CircleCheck className="size-[1.25em] text-success" aria-hidden />
-        Serah terima hari ini sudah dicatat.
+        Serah terima tanggal ini sudah dicatat.
       </p>
     )
   }
   if (!preview.closed) {
-    return <p className="text-body text-ink-muted">Tutup kas dan bayar penitip harian dulu, lalu serahkan uang ke bendahara.</p>
+    return <p className="text-body text-ink-muted">Tutup kas tanggal ini dulu, lalu catat serah terima ke bendahara.</p>
   }
 
   return (

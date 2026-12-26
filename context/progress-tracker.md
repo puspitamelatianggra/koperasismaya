@@ -210,11 +210,15 @@ Tidak menghambat pembangunan. Nominal dibuat sebagai pengaturan.
 
 ## Keputusan Pemilik Proyek (2026-12-26)
 
-- Pengaturan "Wajib terjadwal" (`require_shift`) ditambahkan; ketua bisa
-  mematikannya untuk uji coba. Migrasi `20261226000001_optional_shift.sql`.
+- Tutup kas dan serah terima dilakukan ketua untuk tanggal yang dipilih,
+  bukan petugas. Petugas terjadwal tetap satu-satunya yang mencatat,
+  kapan saja pada hari jaganya (termasuk malam hari). Fee hari jaga untuk
+  petugas utama di jadwal tanggal itu. Migrasi
+  `20261226000001_closing_by_ketua.sql`.
+- Pengaturan "Wajib terjadwal" sempat dibuat lalu dibatalkan sebelum
+  dijalankan.
 - Data uji dihapus dengan `supabase/setup/hapus-data-uji.sql` sebelum
-  pemilik proyek mencoba sendiri. Uji otomatis "guru tidak terjadwal
-  ditolak" hanya lolos kalau pengaturan menyala.
+  pemilik proyek mencoba sendiri.
 
 ## Keputusan Sementara (perlu ditinjau pemilik proyek)
 
@@ -293,8 +297,8 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
 - Unit 14: harga jual barang koperasi diambil dari harga produk saat
   belanja dan disalin ke batch.
 - Unit 15: nominal fee awal Rp0 sampai ketua mengisinya. Fee hari itu
-  untuk petugas yang menutup kas (utama atau pengganti), sebesar nominal
-  saat tutup kas. Bendahara membayar seluruh sisa fee per petugas.
+  untuk petugas utama di jadwal tanggal itu, sebesar nominal saat ketua
+  menutup kas. Bendahara membayar seluruh sisa fee per petugas.
 - Unit 16: semester Ganjil = Juli–Desember, Genap = Januari–Juni.
   Laporan menampilkan 4 semester terakhir.
 - Unit 16: arus kas tidak menghitung perpindahan antar kas (isi laci,

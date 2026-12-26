@@ -9,7 +9,7 @@ export function LeftoverPage() {
       <PageHeader title="Hitung sisa makanan">
         {onShift === false
           ? "Anda tidak terjadwal hari ini, jadi belum bisa mencatat."
-          : "Isi sisa dan rusak sebelum tutup kas. Sisa dibawa pulang penitip."}
+          : "Isi sisa dan rusak setelah jualan selesai. Sisa dibawa pulang penitip."}
       </PageHeader>
       <LeftoverPanel canRecord={onShift === true} />
     </>
