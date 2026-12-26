@@ -38,10 +38,54 @@ export async function getClosingPreview(date: string): Promise<ClosingPreview> {
   }
 }
 
-export async function closeCash(date: string, counted: number, note: string): Promise<{ difference: number }> {
-  const { data, error } = await supabase.rpc("close_cash", { p_counted: counted, p_note: note, p_date: date })
+export type CloseResult = { difference: number; handover: number; staysInDrawer: number }
+
+export async function closeCash(date: string, counted: number, note: string, handover: boolean): Promise<CloseResult> {
+  const { data, error } = await supabase.rpc("close_cash", {
+    p_counted: counted,
+    p_note: note,
+    p_date: date,
+    p_handover: handover,
+  })
   if (error) throw error
-  return { difference: (data as { difference: number }).difference }
+  const d = data as { difference: number; handover: number; stays_in_drawer: number }
+  return { difference: d.difference, handover: d.handover, staysInDrawer: d.stays_in_drawer }
+}
+
+export type CashOverview = {
+  today: string
+  drawer: number
+  openingCash: number
+  todayClosed: boolean
+  salesToday: number
+  salesMonth: number
+  pendingHandover: number
+  pendingHandoverCount: number
+  treasurer: number | null
+  consignorPayable: number | null
+  unsettledDifferences: number | null
+  unsettledDifferenceTotal: number | null
+}
+
+export async function getCashOverview(): Promise<CashOverview> {
+  const { data, error } = await supabase.rpc("cash_overview")
+  if (error) throw error
+  const d = data as Record<string, number | string | boolean | null>
+  const num = (v: unknown) => (v === null || v === undefined ? null : Number(v))
+  return {
+    today: String(d.today),
+    drawer: Number(d.drawer),
+    openingCash: Number(d.opening_cash),
+    todayClosed: Boolean(d.today_closed),
+    salesToday: Number(d.sales_today),
+    salesMonth: Number(d.sales_month),
+    pendingHandover: Number(d.pending_handover),
+    pendingHandoverCount: Number(d.pending_handover_count),
+    treasurer: num(d.treasurer),
+    consignorPayable: num(d.consignor_payable),
+    unsettledDifferences: num(d.unsettled_differences),
+    unsettledDifferenceTotal: num(d.unsettled_difference_total),
+  }
 }
 
 export async function fillDrawer(amount: number): Promise<void> {

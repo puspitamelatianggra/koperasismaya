@@ -16,12 +16,14 @@ export const OWNER_LABELS: Record<OwnerType, string> = {
   cooperative: "Milik koperasi",
 }
 
-export const PAYMENT_SCHEDULES = ["daily", "weekly"] as const
+export const PAYMENT_SCHEDULES = ["daily", "weekly", "biweekly", "monthly"] as const
 export type PaymentSchedule = (typeof PAYMENT_SCHEDULES)[number]
 
 export const SCHEDULE_LABELS: Record<PaymentSchedule, string> = {
   daily: "Harian, oleh petugas",
   weekly: "Mingguan, oleh bendahara",
+  biweekly: "Dua mingguan, oleh bendahara",
+  monthly: "Bulanan, oleh bendahara",
 }
 
 export type Product = {

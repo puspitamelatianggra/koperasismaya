@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { toUserMessage } from "@/lib/errors"
 import { formatRupiah } from "@/lib/format"
-import { closeCash, getClosingPreview, type ClosingPreview } from "./api"
+import { closeCash, getClosingPreview, type CloseResult, type ClosingPreview } from "./api"
 
 /** Tutup kas: jumlah seharusnya, uang di laci, selisih, keterangan. */
 export function CashClosingPanel({ date, canRecord, onClosed }: { date: string; canRecord: boolean; onClosed?: () => void }) {
@@ -16,6 +16,8 @@ export function CashClosingPanel({ date, canRecord, onClosed }: { date: string; 
   const [note, setNote] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+  const [handover, setHandover] = useState(true)
+  const [result, setResult] = useState<CloseResult | null>(null)
 
   const load = useCallback(() => {
     getClosingPreview(date)
@@ -31,29 +33,54 @@ export function CashClosingPanel({ date, canRecord, onClosed }: { date: string; 
   if (error) return <p className="text-body text-error">{error}</p>
   if (!preview) return <p className="text-body text-ink-muted">Menghitung…</p>
 
+  if (result) {
+    return (
+      <div className="flex flex-col gap-3 rounded-[16px] border border-line bg-card p-4">
+        <p className="flex items-center gap-2 text-body font-medium">
+          <CircleCheck className="size-[1.25em] text-success" aria-hidden />
+          Kas sudah ditutup. Uangnya sekarang ada di sini:
+        </p>
+        <dl className="flex flex-col">
+          <Row label="Tetap di laci (uang kembalian besok)" value={formatRupiah(result.staysInDrawer)} />
+          <Row
+            label={result.handover > 0 ? "Diserahkan ke bendahara" : "Belum diserahkan ke bendahara"}
+            value={formatRupiah(result.handover)}
+            strong={result.handover > 0}
+          />
+        </dl>
+        {result.handover > 0 && (
+          <p className="text-caption text-ink-muted">
+            Bendahara menekan "Sudah diterima" di tab Serah terima setelah menerima uangnya.
+          </p>
+        )}
+      </div>
+    )
+  }
+
   if (preview.closed) {
     return (
       <p className="flex items-center gap-2 rounded-[16px] border border-line bg-card p-4 text-body">
         <CircleCheck className="size-[1.25em] text-success" aria-hidden />
-        Kas tanggal ini sudah ditutup.
+        Kas tanggal ini sudah ditutup. Lihat tab Serah terima untuk uang yang diserahkan ke bendahara.
       </p>
     )
   }
 
   const difference = counted === null ? null : counted - preview.expected
+  const handoverAmount = counted === null ? 0 : Math.max(counted - preview.openingCash, 0)
 
   async function handleClose() {
     if (counted === null) return setError("Isi jumlah uang di laci.")
     if (difference !== 0 && !note.trim()) return setError("Ada selisih. Isi keterangan.")
     setSaving(true)
     try {
-      const result = await closeCash(date, counted, note.trim())
+      const closed = await closeCash(date, counted, note.trim(), handover)
       toast.success(
-        result.difference === 0
+        closed.difference === 0
           ? "Kas ditutup. Uang cocok."
-          : `Kas ditutup dengan selisih ${formatRupiah(result.difference)}.`,
+          : `Kas ditutup dengan selisih ${formatRupiah(closed.difference)}.`,
       )
-      load()
+      setResult(closed)
       onClosed?.()
     } catch (e) {
       setError(toUserMessage(e))
@@ -114,10 +141,39 @@ export function CashClosingPanel({ date, canRecord, onClosed }: { date: string; 
         </FormField>
       )}
 
+      {counted !== null && (
+        <label className="flex cursor-pointer items-start gap-3 rounded-[16px] bg-surface p-4">
+          <input
+            type="checkbox"
+            className="mt-1 size-5 shrink-0 accent-[var(--accent-primary)]"
+            checked={handover}
+            onChange={(e) => setHandover(e.target.checked)}
+          />
+          <span className="flex flex-col gap-1">
+            <span className="text-body font-medium">Serahkan ke bendahara sekarang</span>
+            <span className="text-caption text-ink-muted">
+              {handoverAmount > 0 ? (
+                <>
+                  <span className="tabular-nums">{formatRupiah(handoverAmount)}</span> diserahkan ke bendahara,{" "}
+                  <span className="tabular-nums">{formatRupiah(Math.min(counted, preview.openingCash))}</span> tetap di
+                  laci sebagai uang kembalian besok.
+                </>
+              ) : (
+                "Uang di laci tidak lebih dari uang kembalian, jadi tidak ada yang diserahkan."
+              )}
+            </span>
+          </span>
+        </label>
+      )}
+
       {error && <p className="text-caption text-error">{error}</p>}
 
       <Button onClick={handleClose} disabled={!canRecord || saving || counted === null}>
-        {saving ? "Menyimpan…" : "Tutup kas"}
+        {saving
+          ? "Menyimpan…"
+          : handover && handoverAmount > 0
+            ? `Tutup kas & serahkan ${formatRupiah(handoverAmount)}`
+            : "Tutup kas"}
       </Button>
     </div>
   )

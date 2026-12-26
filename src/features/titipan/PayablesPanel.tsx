@@ -24,7 +24,12 @@ type Props = {
   showSettled?: boolean
 }
 
-const SCHEDULE_NAME: Record<PaymentSchedule, string> = { daily: "Harian", weekly: "Mingguan" }
+const SCHEDULE_NAME: Record<PaymentSchedule, string> = {
+  daily: "Harian",
+  weekly: "Mingguan",
+  biweekly: "Dua mingguan",
+  monthly: "Bulanan",
+}
 
 /** Utang ke penitip, dihitung sistem, dengan tombol bayar. */
 export function PayablesPanel({ payableSchedules, onlySchedule, showSettled = false }: Props) {

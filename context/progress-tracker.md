@@ -216,6 +216,11 @@ Tidak menghambat pembangunan. Nominal dibuat sebagai pengaturan.
   kapan saja pada hari jaganya (termasuk malam hari). Fee hari jaga untuk
   petugas utama di jadwal tanggal itu. Migrasi
   `20261226000001_closing_by_ketua.sql`.
+- Jadwal setor ke penitip ditambah dua mingguan dan bulanan. Tutup kas
+  langsung bisa menyerahkan uang di atas uang kembalian ke bendahara.
+  Kas dan Ringkasan jadi dashboard. Migrasi
+  `20261226000002_closing_preview_breakdown.sql` dan
+  `20261226000003_dashboard_and_handover.sql` sudah dijalankan.
 - Pengaturan "Wajib terjadwal" sempat dibuat lalu dibatalkan sebelum
   dijalankan.
 - Migrasi itu sudah dijalankan dan semua data uji sudah dihapus

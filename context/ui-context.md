@@ -103,7 +103,15 @@ Drawer, Sidebar, Badge, dan Toast.
 - "Hari ini" berisi kartu tugas, tanpa nomor: kartu hitam besar untuk
   Catat penjualan (paling sering dipakai), kartu biru muda untuk Barang
   masuk, Setor ke penitip, dan Tutup kas.
-- Ringkasan ketua menempatkan "Perlu dicek" di atas daftar transaksi.
+- Ringkasan dan Kas berbentuk dashboard: kotak angka di atas (satu
+  kotak hitam untuk angka terpenting), lalu tab untuk memilih bagian.
+  Ringkasan: "Perlu dicek" dalam tab per jenis (selisih kas, tutup kas
+  terlewat, koreksi, perubahan harga) dengan jumlahnya, di atas daftar
+  transaksi. Kas: tab Tutup kas, Serah terima, Riwayat tutup kas,
+  Catatan & koreksi.
+- Tutup kas langsung menawarkan "Serahkan ke bendahara sekarang"
+  (menyala), lalu menampilkan uang ada di mana: tetap di laci dan
+  diserahkan ke bendahara.
 - Barang masuk: pilih produk; penitip dan harga tampil otomatis; isi
   jumlah.
 - Catat penjualan: satu halaman dengan pilihan di atas, "Barang awet &

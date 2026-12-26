@@ -12,9 +12,9 @@ export function ConsignorsPage({ profile }: { profile: Profile }) {
         <section className="flex flex-col gap-3">
           <h2 className="text-subtitle font-semibold">Utang ke penitip</h2>
           <p className="text-caption text-ink-muted">
-            Harian dibayar petugas dari laci. Mingguan dibayar bendahara dari kas bendahara.
+            Harian disetor petugas dari laci. Mingguan, dua mingguan, dan bulanan dibayar bendahara dari kas bendahara.
           </p>
-          <PayablesPanel payableSchedules={isBendahara ? ["weekly"] : []} />
+          <PayablesPanel payableSchedules={isBendahara ? ["weekly", "biweekly", "monthly"] : []} />
         </section>
         <section className="flex flex-col gap-3">
           <h2 className="text-subtitle font-semibold">Data penitip</h2>

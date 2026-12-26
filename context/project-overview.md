@@ -69,7 +69,8 @@ Koperasi punya dua sumber pendapatan:
   berhenti ditandai tidak aktif, tidak dihapus. Ketua, sekretaris, dan
   bendahara bisa menambah dan mengubahnya. Setiap perubahan tercatat.
 - Data produk: nama, pemilik, jenis, dan harga jual. Khusus titipan
-  ditambah penitip, harga setor, dan jadwal bayar.
+  ditambah penitip, harga setor, dan jadwal setor: harian (oleh petugas
+  dari laci), mingguan, dua mingguan, atau bulanan (oleh bendahara).
 - SKU dibuat otomatis per jenis, misalnya `MKN-001`, `ATK-001`,
   `MNM-001`, `JSA-001`. SKU tidak berubah dan tidak dipakai ulang.
 - Hanya ketua dan sekretaris yang mendaftarkan produk dan mengatur
