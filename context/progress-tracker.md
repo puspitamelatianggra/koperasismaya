@@ -208,6 +208,14 @@ Tidak menghambat pembangunan. Nominal dibuat sebagai pengaturan.
 - **Warna status:** hijau, kuning, dan merah hanya untuk teks dan ikon
   status, karena selisih uang harus mudah terlihat.
 
+## Keputusan Pemilik Proyek (2026-12-26)
+
+- Pengaturan "Wajib terjadwal" (`require_shift`) ditambahkan; ketua bisa
+  mematikannya untuk uji coba. Migrasi `20261226000001_optional_shift.sql`.
+- Data uji dihapus dengan `supabase/setup/hapus-data-uji.sql` sebelum
+  pemilik proyek mencoba sendiri. Uji otomatis "guru tidak terjadwal
+  ditolak" hanya lolos kalau pengaturan menyala.
+
 ## Keputusan Sementara (perlu ditinjau pemilik proyek)
 
 Dibuat AI selama mode bangun terus karena belum diatur di file konteks.

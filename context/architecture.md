@@ -130,4 +130,7 @@ tidak masuk akun persediaan.
     berubah.
 12. Batch terlama selalu terjual lebih dulu.
 13. Pencatatan harian ditolak kalau pengguna tidak terjadwal pada hari
-    itu.
+    itu, selama pengaturan "Wajib terjadwal" menyala. Ketua bisa
+    mematikannya (misalnya untuk uji coba); saat mati, semua guru
+    berperan petugas boleh mencatat. Ditetapkan pemilik proyek,
+    2026-12-26.
