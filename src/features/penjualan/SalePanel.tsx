@@ -62,7 +62,7 @@ export function SalePanel({ canRecord }: { canRecord: boolean }) {
   if (sellable.length === 0) {
     return (
       <p className="rounded-[16px] border border-line bg-surface p-4 text-body text-ink-muted">
-        Tidak ada barang awet atau jasa yang bisa dijual. Makanan dicatat lewat hitung sisa.
+        Belum ada barang awet atau jasa yang bisa dijual. Makanan ada di pilihan "Makanan (habis hari ini)".
       </p>
     )
   }

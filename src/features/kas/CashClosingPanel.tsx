@@ -64,13 +64,28 @@ export function CashClosingPanel({ date, canRecord, onClosed }: { date: string; 
 
   return (
     <div className="flex flex-col gap-4">
+      <p className="text-body text-ink-muted">Hitungan uang yang seharusnya ada di laci:</p>
       <dl className="flex flex-col rounded-[16px] border border-line bg-card">
-        <Row label="Uang kembalian pagi" value={formatRupiah(preview.openingCash)} muted />
-        <Row label="Penjualan tanggal ini" value={formatRupiah(preview.salesToday)} muted />
-        <Row label="Seharusnya di laci" value={formatRupiah(preview.expected)} strong />
+        <Row label="Uang di laci pagi (kembalian)" value={formatRupiah(preview.openingBalance)} muted />
+        <Row label="+ Uang dari penjualan" value={formatRupiah(preview.salesToday)} muted />
+        <Row label="− Sudah disetor ke penitip" value={formatRupiah(preview.paidToConsignors)} muted />
+        {preview.other !== 0 && (
+          <Row
+            label={preview.other > 0 ? "+ Uang kembalian dari bendahara" : "− Uang lain yang keluar"}
+            value={formatRupiah(Math.abs(preview.other))}
+            muted
+          />
+        )}
+        <Row label="= Seharusnya di laci" value={formatRupiah(preview.expected)} strong />
       </dl>
+      {preview.paidToConsignors === 0 && preview.salesToday > 0 && (
+        <p className="text-caption text-ink-muted">
+          Belum ada setoran ke penitip hari ini. Kalau penitip makanan sudah dibayar dari laci, catat dulu di "Setor ke
+          penitip" supaya hitungannya cocok.
+        </p>
+      )}
 
-      <FormField label="Uang di laci" hint="Hitung semua uang di laci, termasuk uang kembalian.">
+      <FormField label="Uang yang ada di laci sekarang" hint="Hitung semua uang di laci, termasuk uang kembalian.">
         <RupiahInput value={counted} onChange={setCounted} />
       </FormField>
 

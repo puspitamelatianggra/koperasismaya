@@ -4,8 +4,8 @@ import { PayablesPanel } from "@/features/titipan/PayablesPanel"
 export function PayConsignorsPage() {
   return (
     <>
-      <PageHeader title="Bayar penitip harian">
-        Makanan harian dibayar hari ini dari uang laci, setelah hitung sisa.
+      <PageHeader title="Setor ke penitip">
+        Uang hasil makanan titipan diserahkan ke penitipnya hari ini, dari uang laci. Jumlahnya dihitung otomatis dari yang terjual.
       </PageHeader>
       <PayablesPanel payableSchedules={["daily"]} onlySchedule="daily" />
     </>

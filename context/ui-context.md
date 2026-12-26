@@ -100,17 +100,22 @@ Drawer, Sidebar, Badge, dan Toast.
   Penitip, Kas, Buku besar, Usaha, dan Jadwal. Isi di sebelah kanan.
 - Satu aplikasi untuk keduanya. Tampilan mengikuti ukuran layar dan
   menu mengikuti peran.
-- "Hari ini" menunjukkan tugas petugas yang belum selesai.
+- "Hari ini" berisi kartu tugas, tanpa nomor: kartu hitam besar untuk
+  Catat penjualan (paling sering dipakai), kartu biru muda untuk Barang
+  masuk, Setor ke penitip, dan Tutup kas.
 - Ringkasan ketua menempatkan "Perlu dicek" di atas daftar transaksi.
 - Barang masuk: pilih produk; penitip dan harga tampil otomatis; isi
   jumlah.
-- Catat penjualan: daftar barang awet dan jasa dengan tombol kurang
-  dan tambah, serta total bayar. Jasa tidak menampilkan stok. Jumlah
-  juga bisa diketik.
-- Hitung sisa: isi sisa per makanan; jumlah terjual langsung tampil.
-  Barang rusak punya kolom sendiri.
-- Tutup kas: jumlah seharusnya, uang di laci, selisih, dan kolom
-  keterangan kalau ada selisih.
+- Catat penjualan: satu halaman dengan pilihan di atas, "Barang awet &
+  jasa" atau "Makanan (habis hari ini)".
+  - Barang awet & jasa: daftar dengan tombol kurang dan tambah, serta
+    total bayar. Jasa tidak menampilkan stok. Jumlah juga bisa diketik.
+  - Makanan: isi sisa per makanan; jumlah terjual langsung tampil.
+    Barang rusak punya kolom sendiri.
+- Tutup kas: hitungan bertingkat yang mudah diikuti: uang di laci pagi
+  + uang dari penjualan − sudah disetor ke penitip = seharusnya di laci.
+  Lalu uang di laci yang dihitung, selisih, dan kolom keterangan kalau ada
+  selisih.
 
 ## Icons
 

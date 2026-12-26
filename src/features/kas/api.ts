@@ -3,7 +3,12 @@ import { supabase } from "@/lib/supabase"
 export type ClosingPreview = {
   date: string
   openingCash: number
+  /** Uang di laci pagi (saldo laci sebelum tanggal ini). */
+  openingBalance: number
   salesToday: number
+  paidToConsignors: number
+  /** Uang kembalian dari bendahara, selisih, dan lain-lain pada tanggal ini. */
+  other: number
   expected: number
   closed: boolean
 }
@@ -11,11 +16,23 @@ export type ClosingPreview = {
 export async function getClosingPreview(date: string): Promise<ClosingPreview> {
   const { data, error } = await supabase.rpc("cash_closing_preview", { p_date: date })
   if (error) throw error
-  const d = data as { date: string; opening_cash: number; sales_today: number; expected: number; closed: boolean }
+  const d = data as {
+    date: string
+    opening_cash: number
+    opening_balance: number
+    sales_today: number
+    paid_to_consignors: number
+    other: number
+    expected: number
+    closed: boolean
+  }
   return {
     date: d.date,
     openingCash: d.opening_cash,
-    salesToday: d.sales_today,
+    openingBalance: Number(d.opening_balance),
+    salesToday: Number(d.sales_today),
+    paidToConsignors: Number(d.paid_to_consignors),
+    other: Number(d.other),
     expected: Number(d.expected),
     closed: d.closed,
   }
