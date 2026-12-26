@@ -42,7 +42,7 @@ describe.skipIf(!RUN)("tutup kas", () => {
   let saleId: string
   let expected: number
 
-  it("ketua menutup kas: uang seharusnya = saldo kas laci; selisih punya keterangan; petugas ditolak", async () => {
+  it("tutup kas: uang seharusnya = saldo kas laci; selisih punya keterangan", async () => {
     if (bendahara) await bendahara.client.rpc("fill_drawer", { p_amount: 20_000 })
     const { data: sale } = await petugas.client.rpc("record_sale", { p_items: [{ product_id: printId, quantity: 10 }] })
     saleId = sale.sale_id
@@ -50,9 +50,6 @@ describe.skipIf(!RUN)("tutup kas", () => {
     const { data: preview } = await ketua.client.rpc("cash_closing_preview", { p_date: null })
     expected = Number(preview.expected)
     expect(preview.closed).toBe(false)
-
-    const byPetugas = await petugas.client.rpc("close_cash", { p_counted: expected, p_note: "", p_date: null })
-    expect(byPetugas.error?.code).toBe("42501")
 
     const noNote = await ketua.client.rpc("close_cash", { p_counted: expected - 1000, p_note: "", p_date: null })
     expect(noNote.error?.message).toContain("keterangan")
@@ -71,6 +68,11 @@ describe.skipIf(!RUN)("tutup kas", () => {
       .eq("id", data.closing_id)
       .single()
     expect(status).toEqual({ difference: -1000, is_settled: false, note: "Kembalian salah" })
+  })
+
+  it("petugas tidak bisa menutup tanggal lalu; hanya ketua", async () => {
+    const { error } = await petugas.client.rpc("close_cash", { p_counted: 0, p_note: "x", p_date: "2000-01-03" })
+    expect(error?.code).toBe("42501")
   })
 
   it("setelah ditutup: tidak bisa ditutup lagi, tidak bisa mencatat, petugas tidak bisa mengoreksi", async () => {

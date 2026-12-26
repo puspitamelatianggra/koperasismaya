@@ -1,8 +1,8 @@
--- Tutup kas oleh ketua (ditetapkan pemilik proyek, 2026-12-26).
+-- Tutup kas oleh ketua atau petugas (ditetapkan pemilik proyek, 2026-12-26).
 -- Petugas terjadwal tetap satu-satunya yang mencatat, kapan saja pada
--- hari jaganya (termasuk malam hari). Petugas tidak lagi menutup kas.
--- Ketua menutup kas untuk tanggal yang dipilih (hari ini atau tanggal
--- lalu yang belum ditutup) dan mencatat serah terima ke bendahara.
+-- hari jaganya (termasuk malam hari). Tutup kas dan serah terima boleh
+-- oleh petugas terjadwal (hari ini) atau ketua (tanggal yang dipilih,
+-- termasuk tanggal lalu yang belum ditutup).
 -- Fee hari jaga untuk petugas utama di jadwal tanggal itu.
 
 -- ---------------------------------------------------------------
@@ -40,8 +40,10 @@ declare
   v_closing_id uuid;
   v_entry uuid;
 begin
-  if not public.has_role('ketua') then
-    raise exception 'Tutup kas dilakukan ketua.' using errcode = '42501';
+  -- Ketua untuk tanggal mana pun; petugas terjadwal hanya untuk hari ini.
+  if not (public.has_role('ketua')
+          or (v_date = public.school_today() and public.is_on_shift(null))) then
+    raise exception 'Tutup kas dilakukan ketua, atau petugas terjadwal untuk hari ini.' using errcode = '42501';
   end if;
   if v_date > public.school_today() then
     raise exception 'Tidak bisa menutup kas untuk tanggal yang belum lewat.' using errcode = 'P0001';

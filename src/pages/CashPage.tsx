@@ -17,11 +17,12 @@ import { todayJakarta } from "@/lib/format"
 
 export function CashPage({ profile }: { profile: Profile }) {
   const roles = profile.roles
+  const onShift = useOnShiftToday()
   const isPetugas = roles.includes("petugas")
   const isKetua = roles.includes("ketua")
+  const canClose = isKetua || (isPetugas && onShift === true)
   const isManager = roles.some((r) => r === "ketua" || r === "sekretaris" || r === "bendahara")
   const canCorrectAfterClosing = roles.includes("bendahara") || roles.includes("sekretaris")
-  const onShift = useOnShiftToday()
   const openingCash = useSetting("opening_cash")
   const today = todayJakarta()
   const [refreshKey, setRefreshKey] = useState(0)
@@ -38,8 +39,8 @@ export function CashPage({ profile }: { profile: Profile }) {
           <section className="flex flex-col gap-3">
             <h2 className="text-subtitle font-semibold">Catatan saya hari ini</h2>
             <p className="text-caption text-ink-muted">
-              Salah catat? Batalkan lalu catat ulang, selama ketua belum menutup kas hari ini. Setelah itu, minta bendahara
-              atau sekretaris.
+              Salah catat? Batalkan lalu catat ulang, selama kas hari ini belum ditutup. Setelah itu, minta bendahara atau
+              sekretaris.
             </p>
             <CorrectionsList
               key={`own-${refreshKey}`}
@@ -53,32 +54,34 @@ export function CashPage({ profile }: { profile: Profile }) {
 
         {isPetugas && onShift === false && !isManager && (
           <p className="text-body text-ink-muted">
-            Anda tidak terjadwal hari ini. Catatan dibuat oleh petugas jaga, dan kas ditutup oleh ketua.
+            Anda tidak terjadwal hari ini. Catatan dan tutup kas dikerjakan petugas jaga.
           </p>
         )}
 
-        {isKetua && (
+        {canClose && (
           <section className="flex flex-col gap-4 rounded-[16px] bg-surface p-4 sm:p-5">
             <h2 className="text-subtitle font-semibold">Tutup kas</h2>
             <p className="text-caption text-ink-muted">
-              Hitung uang di laci setelah petugas selesai mencatat. Setelah ditutup, catatan tanggal itu tidak bisa
-              ditambah lagi.
+              Hitung uang di laci setelah semua catatan hari itu masuk. Bisa oleh petugas jaga atau ketua. Setelah
+              ditutup, catatan tanggal itu tidak bisa ditambah lagi.
             </p>
-            <FormField label="Tanggal">
-              <Input
-                type="date"
-                className="w-full bg-card sm:w-60"
-                value={closingDate}
-                max={today}
-                onChange={(e) => e.target.value && setClosingDate(e.target.value)}
-              />
-            </FormField>
+            {isKetua && (
+              <FormField label="Tanggal" hint="Ketua bisa menutup tanggal lalu yang terlewat.">
+                <Input
+                  type="date"
+                  className="w-full bg-card sm:w-60"
+                  value={closingDate}
+                  max={today}
+                  onChange={(e) => e.target.value && setClosingDate(e.target.value)}
+                />
+              </FormField>
+            )}
             <div className="rounded-[16px] bg-card p-4">
-              <CashClosingPanel key={`${closingDate}-${refreshKey}`} date={closingDate} canRecord onClosed={refresh} />
+              <CashClosingPanel key={`${isKetua ? closingDate : today}-${refreshKey}`} date={isKetua ? closingDate : today} canRecord onClosed={refresh} />
             </div>
             <div className="flex flex-col gap-3 rounded-[16px] bg-card p-4">
               <h3 className="text-body font-medium">Serah terima ke bendahara</h3>
-              <HandoverPanel date={closingDate} refreshKey={refreshKey} />
+              <HandoverPanel date={isKetua ? closingDate : today} refreshKey={refreshKey} />
             </div>
           </section>
         )}

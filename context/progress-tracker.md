@@ -210,15 +210,16 @@ Tidak menghambat pembangunan. Nominal dibuat sebagai pengaturan.
 
 ## Keputusan Pemilik Proyek (2026-12-26)
 
-- Tutup kas dan serah terima dilakukan ketua untuk tanggal yang dipilih,
-  bukan petugas. Petugas terjadwal tetap satu-satunya yang mencatat,
+- Tutup kas dan serah terima oleh petugas terjadwal (hari ini) atau
+  ketua (tanggal mana pun yang belum ditutup), supaya tugas ketua tidak
+  menumpuk. Petugas terjadwal tetap satu-satunya yang mencatat,
   kapan saja pada hari jaganya (termasuk malam hari). Fee hari jaga untuk
   petugas utama di jadwal tanggal itu. Migrasi
   `20261226000001_closing_by_ketua.sql`.
 - Pengaturan "Wajib terjadwal" sempat dibuat lalu dibatalkan sebelum
   dijalankan.
-- Data uji dihapus dengan `supabase/setup/hapus-data-uji.sql` sebelum
-  pemilik proyek mencoba sendiri.
+- Migrasi itu sudah dijalankan dan semua data uji sudah dihapus
+  (2026-12-26). Database kosong kecuali akun guru dan pengaturan.
 
 ## Keputusan Sementara (perlu ditinjau pemilik proyek)
 

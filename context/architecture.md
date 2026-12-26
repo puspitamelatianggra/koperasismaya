@@ -104,10 +104,10 @@ tidak masuk akun persediaan.
 
 | Peran     | Hak akses                                                                                                                |
 | --------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Petugas   | Mencatat barang dan penjualan pada hari jaganya; membayar penitip harian; mengoreksi catatannya sendiri sebelum ketua menutup kas            |
+| Petugas   | Mencatat barang dan penjualan pada hari jaganya; tutup kas dan serah terima hari itu; membayar penitip harian; mengoreksi catatannya sendiri sebelum tutup kas            |
 | Bendahara | Pembayaran mingguan, belanja stok, fee, data penitip, dan koreksi setelah tutup kas                                                   |
 | Sekretaris | Produk, harga, jadwal, dan data penitip; koreksi setelah tutup kas; melihat semua laporan. Tidak membayar penitip atau membelanjakan kas |
-| Ketua     | Akun, produk, harga, jadwal, dan data penitip; tutup kas dan serah terima ke bendahara; melihat semua laporan. Semua koreksi dan perubahan harga otomatis muncul di halamannya  |
+| Ketua     | Akun, produk, harga, jadwal, dan data penitip; tutup kas dan serah terima untuk tanggal mana pun (termasuk yang terlewat); melihat semua laporan. Semua koreksi dan perubahan harga otomatis muncul di halamannya  |
 | Pimpinan  | Hanya melihat laporan                                                                                                    |
 
 ## Invariants
@@ -131,4 +131,4 @@ tidak masuk akun persediaan.
 12. Batch terlama selalu terjual lebih dulu.
 13. Pencatatan harian ditolak kalau pengguna tidak terjadwal pada hari
     itu. Petugas terjadwal boleh mencatat kapan saja pada hari jaganya,
-    termasuk malam hari, sampai ketua menutup kas tanggal itu.
+    termasuk malam hari, sampai kas tanggal itu ditutup.
