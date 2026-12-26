@@ -299,6 +299,10 @@ Dibuat AI selama mode bangun terus karena belum diatur di file konteks.
 
 ## Langkah untuk Pemilik Proyek (dikerjakan sekaligus di akhir)
 
+Status 2026-12-26: migrasi unit 2–17 sudah dijalankan. `npm test`:
+semua uji lolos kecuali yang dilewati karena belum ada akun bendahara
+dan pimpinan, serta uji tutup kas (`TEST_CLOSE_TODAY=1`).
+
 1. Jalankan migrasi di SQL Editor dengan peran `postgres`. Cara mudah:
    `bash scripts/gabung-migrasi.sh <file-pertama-yang-belum>` lalu
    tempel isi `supabase/setup/jalankan-migrasi.sql`.

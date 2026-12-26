@@ -55,7 +55,8 @@ describe("ringkasan ketua: perlu dicek", () => {
 
     const data = await attention()
     const correction = data.corrections.find((c: { reason: string }) => c.reason === `${PREFIX} salah barang`)
-    expect(correction).toMatchObject({ kind: "sale", amount: 3000, after_closing: false })
+    // Harga sudah diubah ke 3.500 sebelum barang masuk, jadi batch dijual 3.500.
+    expect(correction).toMatchObject({ kind: "sale", amount: 3500, after_closing: false })
   })
 
   it("selisih kas dan tutup kas terlewat ada di ringkasan", async () => {
