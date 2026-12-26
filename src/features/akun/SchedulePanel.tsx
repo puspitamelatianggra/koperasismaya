@@ -66,7 +66,7 @@ export function SchedulePanel({ canEdit }: { canEdit: boolean }) {
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-2">
         <Button variant="outline" size="icon" aria-label="Minggu sebelumnya" onClick={() => setWeekOf(addDays(weekOf, -7))}>
-          <ChevronLeft className="h-5 w-5" />
+          <ChevronLeft className="size-[1.25em]" />
         </Button>
         <div className="text-center">
           <p className="text-body font-medium">Minggu {formatDate(days[0] ?? weekOf)}</p>
@@ -77,13 +77,13 @@ export function SchedulePanel({ canEdit }: { canEdit: boolean }) {
           )}
         </div>
         <Button variant="outline" size="icon" aria-label="Minggu berikutnya" onClick={() => setWeekOf(addDays(weekOf, 7))}>
-          <ChevronRight className="h-5 w-5" />
+          <ChevronRight className="size-[1.25em]" />
         </Button>
       </div>
 
       {error && <p className="text-body text-error">{error}</p>}
 
-      <ul className="flex flex-col rounded-[8px] border border-line">
+      <ul className="flex flex-col rounded-[16px] border border-line bg-card">
         {days.map((date) => {
           const shift = shiftOn(date)
           return (

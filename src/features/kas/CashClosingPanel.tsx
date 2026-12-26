@@ -33,8 +33,8 @@ export function CashClosingPanel({ canRecord, onClosed }: { canRecord: boolean; 
 
   if (preview.closed) {
     return (
-      <p className="flex items-center gap-2 rounded-[8px] border border-line p-4 text-body">
-        <CircleCheck className="h-5 w-5 text-success" aria-hidden />
+      <p className="flex items-center gap-2 rounded-[16px] border border-line bg-card p-4 text-body">
+        <CircleCheck className="size-[1.25em] text-success" aria-hidden />
         Kas hari ini sudah ditutup.
       </p>
     )
@@ -64,7 +64,7 @@ export function CashClosingPanel({ canRecord, onClosed }: { canRecord: boolean; 
 
   return (
     <div className="flex flex-col gap-4">
-      <dl className="flex flex-col rounded-[8px] border border-line">
+      <dl className="flex flex-col rounded-[16px] border border-line bg-card">
         <Row label="Uang kembalian pagi" value={formatRupiah(preview.openingCash)} muted />
         <Row label="Penjualan hari ini" value={formatRupiah(preview.salesToday)} muted />
         <Row label="Seharusnya di laci" value={formatRupiah(preview.expected)} strong />
@@ -83,9 +83,9 @@ export function CashClosingPanel({ canRecord, onClosed }: { canRecord: boolean; 
           }
         >
           {difference === 0 ? (
-            <CircleCheck className="h-5 w-5" aria-hidden />
+            <CircleCheck className="size-[1.25em]" aria-hidden />
           ) : (
-            <CircleAlert className="h-5 w-5" aria-hidden />
+            <CircleAlert className="size-[1.25em]" aria-hidden />
           )}
           {difference === 0
             ? "Cocok, tidak ada selisih."
@@ -110,9 +110,9 @@ export function CashClosingPanel({ canRecord, onClosed }: { canRecord: boolean; 
 
 function Row({ label, value, muted, strong }: { label: string; value: string; muted?: boolean; strong?: boolean }) {
   return (
-    <div className="flex justify-between gap-3 border-b border-line px-4 py-3 last:border-b-0">
+    <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 border-b border-line px-4 py-3 last:border-b-0">
       <dt className={muted ? "text-body text-ink-muted" : "text-body"}>{label}</dt>
-      <dd className={strong ? "text-subtitle font-semibold tabular-nums" : "text-body tabular-nums"}>{value}</dd>
+      <dd className={strong ? "text-subtitle font-semibold tabular-nums" : "text-body tabular-nums"}>{strong ? <span className="stabilo">{value}</span> : value}</dd>
     </div>
   )
 }

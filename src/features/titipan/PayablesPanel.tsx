@@ -57,7 +57,7 @@ export function PayablesPanel({ payableSchedules, onlySchedule, showSettled = fa
 
   return (
     <>
-      <ul className="flex flex-col rounded-[8px] border border-line">
+      <ul className="flex flex-col rounded-[16px] border border-line bg-card">
         {visible.map((r) => (
           <li
             key={`${r.consignorId}-${r.schedule}`}
@@ -133,7 +133,7 @@ function PayDialog({ payable, onClose, onPaid }: { payable: Payable | null; onCl
             Jumlah dihitung sistem dari barang terjual. Serahkan uangnya, lalu simpan.
           </DialogDescription>
         </DialogHeader>
-        <p className="text-title font-semibold tabular-nums">{formatRupiah(payable?.outstanding ?? 0)}</p>
+        <p className="text-title font-semibold tabular-nums"><span className="stabilo">{formatRupiah(payable?.outstanding ?? 0)}</span></p>
         <p className="text-caption text-ink-muted">
           {payable?.schedule === "daily" ? "Dibayar dari uang laci." : "Dibayar dari kas bendahara."}
         </p>

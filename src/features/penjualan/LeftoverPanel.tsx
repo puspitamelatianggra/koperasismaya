@@ -81,12 +81,12 @@ export function LeftoverPanel({ canRecord }: { canRecord: boolean }) {
   return (
     <div className="flex flex-col gap-6">
       {foods.length === 0 ? (
-        <p className="rounded-[8px] border border-line bg-surface p-4 text-body text-ink-muted">
+        <p className="rounded-[16px] border border-line bg-surface p-4 text-body text-ink-muted">
           Tidak ada stok makanan yang perlu dihitung.
         </p>
       ) : (
         <>
-          <ul className="flex flex-col rounded-[8px] border border-line">
+          <ul className="flex flex-col rounded-[16px] border border-line bg-card">
             {rows.map((r) => (
               <li key={r.line.product.id} className="flex flex-col gap-3 border-b border-line p-4 last:border-b-0">
                 <div className="flex items-baseline justify-between gap-3">
@@ -131,10 +131,10 @@ export function LeftoverPanel({ canRecord }: { canRecord: boolean }) {
             ))}
           </ul>
 
-          <div className="flex flex-col gap-3 rounded-[8px] border border-line p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 rounded-[16px] border border-line bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-caption text-ink-muted">Penjualan makanan</p>
-              <p className="text-title font-semibold tabular-nums">{formatRupiah(previewTotal)}</p>
+              <p className="text-title font-semibold tabular-nums"><span className="stabilo">{formatRupiah(previewTotal)}</span></p>
               {incomplete && <p className="text-caption text-ink-muted">Isi sisa semua makanan, tulis 0 kalau habis.</p>}
             </div>
             <Button onClick={handleSave} disabled={!canRecord || saving || invalid || incomplete}>
@@ -147,7 +147,7 @@ export function LeftoverPanel({ canRecord }: { canRecord: boolean }) {
       {done.length > 0 && (
         <section className="flex flex-col gap-2">
           <h2 className="text-subtitle font-semibold">Sudah dihitung hari ini</h2>
-          <ul className="flex flex-col rounded-[8px] border border-line">
+          <ul className="flex flex-col rounded-[16px] border border-line bg-card">
             {done.map((d, i) => (
               <li key={i} className="flex justify-between gap-3 border-b border-line px-4 py-3 text-body last:border-b-0">
                 <span>{d.productName}</span>

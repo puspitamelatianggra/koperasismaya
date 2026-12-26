@@ -61,15 +61,15 @@ export function SalePanel({ canRecord }: { canRecord: boolean }) {
   if (!lines) return <p className="text-body text-ink-muted">Memuat barang…</p>
   if (sellable.length === 0) {
     return (
-      <p className="rounded-[8px] border border-line bg-surface p-4 text-body text-ink-muted">
+      <p className="rounded-[16px] border border-line bg-surface p-4 text-body text-ink-muted">
         Tidak ada barang awet atau jasa yang bisa dijual. Makanan dicatat lewat hitung sisa.
       </p>
     )
   }
 
   return (
-    <div className="flex flex-col gap-4 pb-32 md:pb-0">
-      <ul className="flex flex-col rounded-[8px] border border-line">
+    <div className="flex flex-col gap-4 pb-40 md:pb-0">
+      <ul className="flex flex-col rounded-[16px] border border-line bg-card">
         {sellable.map((l) => {
           const qty = quantities[l.product.id] ?? 0
           const isService = l.product.kind === "service"
@@ -101,11 +101,11 @@ export function SalePanel({ canRecord }: { canRecord: boolean }) {
         })}
       </ul>
 
-      <div className="fixed inset-x-0 bottom-16 border-t border-line bg-base px-4 py-3 md:static md:rounded-[8px] md:border">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4">
+      <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 border-t border-line bg-card px-4 py-3 md:static md:rounded-[16px] md:border">
+        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-caption text-ink-muted">Total bayar</p>
-            <p className="text-title font-semibold tabular-nums">{formatRupiah(previewTotal)}</p>
+            <p className="text-title font-semibold tabular-nums"><span className="stabilo">{formatRupiah(previewTotal)}</span></p>
           </div>
           <Button onClick={handleSave} disabled={!canRecord || saving || chosen.length === 0}>
             {saving ? "Menyimpan…" : "Simpan penjualan"}

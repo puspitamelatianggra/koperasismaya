@@ -24,7 +24,7 @@ export function ExportPanel() {
   }
 
   return (
-    <section className="flex flex-col gap-3 rounded-[8px] border border-line p-4">
+    <section className="flex flex-col gap-3 rounded-[16px] border border-line bg-card p-4">
       <h2 className="text-subtitle font-semibold">Ekspor data</h2>
       <p className="text-body text-ink-muted">
         Supabase gratis tidak punya backup otomatis. Ekspor setiap minggu dan sebelum libur panjang, lalu simpan filenya
@@ -41,7 +41,7 @@ export function ExportPanel() {
       </p>
       <div>
         <Button variant="outline" onClick={handleExport} disabled={progress !== null}>
-          <Download className="h-5 w-5" aria-hidden />
+          <Download className="size-[1.25em]" aria-hidden />
           {progress ? `Mengunduh ${progress.done + 1}/${progress.total}…` : "Unduh semua data"}
         </Button>
       </div>

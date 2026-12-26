@@ -19,7 +19,7 @@ export function TodayReceipts() {
       ) : entries.length === 0 ? (
         <p className="text-body text-ink-muted">Belum ada. Catat di menu Barang saat penitip mengantar.</p>
       ) : (
-        <ul className="flex flex-col rounded-[8px] border border-line">
+        <ul className="flex flex-col rounded-[16px] border border-line bg-card">
           {entries.map((e) => (
             <li key={e.id} className="flex justify-between gap-3 border-b border-line px-4 py-3 last:border-b-0">
               <span className="min-w-0">

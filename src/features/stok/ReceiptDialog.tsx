@@ -83,7 +83,7 @@ export function ReceiptDialog({ open, lines, onOpenChange, onSaved }: Props) {
           </FormField>
 
           {selected && (
-            <dl className="grid grid-cols-2 gap-3 rounded-[8px] bg-surface p-4 text-body">
+            <dl className="grid grid-cols-2 gap-3 rounded-[16px] bg-surface p-4 text-body">
               <dt className="text-ink-muted">Penitip</dt>
               <dd className="text-right">{selected.product.consignorName}</dd>
               <dt className="text-ink-muted">Harga jual</dt>

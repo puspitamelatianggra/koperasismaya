@@ -119,7 +119,7 @@ export function ReportsPanel() {
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-[8px] border border-line">
+    <section className="rounded-[16px] border border-line bg-card">
       <h3 className="border-b border-line bg-surface px-4 py-2 text-body font-medium">{title}</h3>
       <dl>{children}</dl>
     </section>

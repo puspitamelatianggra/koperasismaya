@@ -39,7 +39,7 @@ export function LedgerPanel({ canRecordCapital }: { canRecordCapital: boolean })
       {canRecordCapital && (
         <div>
           <Button variant="outline" onClick={() => setCapitalOpen(true)}>
-            <Plus className="h-5 w-5" aria-hidden />
+            <Plus className="size-[1.25em]" aria-hidden />
             Catat modal
           </Button>
         </div>
@@ -56,7 +56,7 @@ export function LedgerPanel({ canRecordCapital }: { canRecordCapital: boolean })
             {TYPE_ORDER.map((type) => {
               const rows = balances.filter((b) => b.accountType === type)
               return (
-                <div key={type} className="rounded-[8px] border border-line">
+                <div key={type} className="rounded-[16px] border border-line bg-card">
                   <p className="border-b border-line bg-surface px-4 py-2 text-caption font-medium text-ink-muted">
                     {ACCOUNT_TYPE_LABELS[type]}
                   </p>

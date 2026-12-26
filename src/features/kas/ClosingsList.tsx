@@ -40,7 +40,7 @@ export function ClosingsList({ canResolve, onSelectDate, refreshKey }: Props) {
 
   return (
     <>
-      <ul className="flex flex-col rounded-[8px] border border-line">
+      <ul className="flex flex-col rounded-[16px] border border-line bg-card">
         {closings.map((c) => (
           <li key={c.id} className="flex flex-col gap-2 border-b border-line px-4 py-3 last:border-b-0">
             <div className="flex items-start justify-between gap-3">
@@ -55,12 +55,12 @@ export function ClosingsList({ canResolve, onSelectDate, refreshKey }: Props) {
             </div>
             {c.difference === 0 ? (
               <p className="flex items-center gap-1 text-caption text-success">
-                <CircleCheck className="h-4 w-4" aria-hidden /> Cocok
+                <CircleCheck className="size-[1em]" aria-hidden /> Cocok
               </p>
             ) : (
               <div className="flex flex-col gap-1">
                 <p className={`flex items-center gap-1 text-caption ${c.isSettled ? "text-ink-muted" : "text-warning"}`}>
-                  <CircleAlert className="h-4 w-4" aria-hidden />
+                  <CircleAlert className="size-[1em]" aria-hidden />
                   Selisih <span className="tabular-nums">{formatRupiah(c.difference)}</span> ·{" "}
                   {c.isSettled ? "selesai" : "belum selesai"}
                 </p>

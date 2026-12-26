@@ -22,7 +22,7 @@ export function QuantityStepper({ value, max, onChange, label }: Props) {
         disabled={value <= 0}
         onClick={() => onChange(clamp(value - 1))}
       >
-        <Minus className="h-5 w-5" />
+        <Minus className="size-[1.25em]" />
       </Button>
       <Input
         aria-label={`Jumlah ${label}`}
@@ -43,7 +43,7 @@ export function QuantityStepper({ value, max, onChange, label }: Props) {
         disabled={max !== undefined && value >= max}
         onClick={() => onChange(clamp(value + 1))}
       >
-        <Plus className="h-5 w-5" />
+        <Plus className="size-[1.25em]" />
       </Button>
     </div>
   )

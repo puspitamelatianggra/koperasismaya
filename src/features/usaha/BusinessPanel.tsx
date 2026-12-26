@@ -31,11 +31,11 @@ export function BusinessPanel({ canRecord }: { canRecord: boolean }) {
       {canRecord && (
         <div className="flex flex-col gap-2 sm:flex-row">
           <Button onClick={() => setPurchaseOpen(true)}>
-            <ShoppingBag className="h-5 w-5" aria-hidden />
+            <ShoppingBag className="size-[1.25em]" aria-hidden />
             Belanja stok
           </Button>
           <Button variant="outline" onClick={() => setExpenseOpen(true)}>
-            <Printer className="h-5 w-5" aria-hidden />
+            <Printer className="size-[1.25em]" aria-hidden />
             Biaya bahan jasa
           </Button>
         </div>
@@ -47,7 +47,7 @@ export function BusinessPanel({ canRecord }: { canRecord: boolean }) {
         <>
           <section className="flex flex-col gap-3">
             <h2 className="text-subtitle font-semibold">Barang milik koperasi</h2>
-            <dl className="flex flex-col rounded-[8px] border border-line">
+            <dl className="flex flex-col rounded-[16px] border border-line bg-card">
               <Line label="Penjualan" value={summary.goodsSales} />
               <Line label="Harga pokok (harga beli barang terjual)" value={-summary.cogs} />
               <Line label="Laba kotor" value={summary.grossProfit} strong />
@@ -58,7 +58,7 @@ export function BusinessPanel({ canRecord }: { canRecord: boolean }) {
 
           <section className="flex flex-col gap-3">
             <h2 className="text-subtitle font-semibold">Jasa</h2>
-            <dl className="flex flex-col rounded-[8px] border border-line">
+            <dl className="flex flex-col rounded-[16px] border border-line bg-card">
               <Line label="Pendapatan jasa" value={summary.serviceIncome} />
               <Line label="Biaya bahan jasa" value={-summary.serviceCosts} />
               <Line label="Hasil jasa" value={summary.serviceIncome - summary.serviceCosts} strong />
@@ -70,7 +70,7 @@ export function BusinessPanel({ canRecord }: { canRecord: boolean }) {
             {inventory.length === 0 ? (
               <p className="text-body text-ink-muted">Belum ada persediaan barang koperasi.</p>
             ) : (
-              <ul className="flex flex-col rounded-[8px] border border-line">
+              <ul className="flex flex-col rounded-[16px] border border-line bg-card">
                 {inventory.map((i) => (
                   <li key={i.productId} className="flex justify-between gap-3 border-b border-line px-4 py-3 last:border-b-0">
                     <span className="text-body">

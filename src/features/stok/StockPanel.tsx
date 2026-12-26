@@ -35,15 +35,15 @@ export function StockPanel({ canRecord }: { canRecord: boolean }) {
       {canRecord && (
         <div className="flex flex-col gap-2 sm:flex-row">
           <Button className="w-full sm:w-auto" onClick={() => setDialogOpen(true)} disabled={!lines}>
-            <PackagePlus className="h-5 w-5" aria-hidden />
+            <PackagePlus className="size-[1.25em]" aria-hidden />
             Barang masuk
           </Button>
           <Button variant="outline" className="w-full sm:w-auto" onClick={() => setOutOpen(true)} disabled={!lines}>
-            <PackageMinus className="h-5 w-5" aria-hidden />
+            <PackageMinus className="size-[1.25em]" aria-hidden />
             Barang keluar
           </Button>
           <Button variant="outline" className="w-full sm:w-auto" onClick={() => setCountOpen(true)} disabled={!lines}>
-            <ClipboardCheck className="h-5 w-5" aria-hidden />
+            <ClipboardCheck className="size-[1.25em]" aria-hidden />
             Cek stok fisik
           </Button>
         </div>
@@ -52,13 +52,13 @@ export function StockPanel({ canRecord }: { canRecord: boolean }) {
       {error && <p className="text-body text-error">{error}</p>}
       {!lines && !error && <p className="text-body text-ink-muted">Memuat stok…</p>}
       {lines && goods.length === 0 && (
-        <p className="rounded-[8px] border border-line bg-surface p-4 text-body text-ink-muted">
+        <p className="rounded-[16px] border border-line bg-surface p-4 text-body text-ink-muted">
           Belum ada produk. Ketua atau sekretaris menambahkannya di menu Produk.
         </p>
       )}
 
       {goods.length > 0 && (
-        <ul className="flex flex-col rounded-[8px] border border-line">
+        <ul className="flex flex-col rounded-[16px] border border-line bg-card">
           {goods.map((l) => (
             <li key={l.product.id} className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 last:border-b-0">
               <div className="min-w-0">

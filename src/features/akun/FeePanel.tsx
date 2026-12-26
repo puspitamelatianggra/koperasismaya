@@ -62,7 +62,7 @@ export function FeePanel({ canPay }: { canPay: boolean }) {
       {error && <p className="text-body text-error">{error}</p>}
       {rows && rows.length === 0 && <p className="text-body text-ink-muted">Belum ada hari jaga yang selesai.</p>}
       {rows && rows.length > 0 && (
-        <ul className="flex flex-col rounded-[8px] border border-line">
+        <ul className="flex flex-col rounded-[16px] border border-line bg-card">
           {rows.map((r) => (
             <li key={r.userId} className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 last:border-b-0">
               <div>

@@ -76,7 +76,7 @@ export function CashPage({ profile }: { profile: Profile }) {
             {roles.includes("bendahara") && (
               <div>
                 <Button variant="outline" onClick={() => setFillOpen(true)}>
-                  <Wallet className="h-5 w-5" aria-hidden />
+                  <Wallet className="size-[1.25em]" aria-hidden />
                   Isi uang kembalian laci
                 </Button>
               </div>

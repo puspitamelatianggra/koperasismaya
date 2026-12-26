@@ -8,7 +8,7 @@ export function JournalList({ entries }: { entries: JournalEntry[] }) {
   return (
     <ul className="flex flex-col gap-3">
       {entries.map((e) => (
-        <li key={e.id} className="rounded-[8px] border border-line p-4">
+        <li key={e.id} className="rounded-[16px] border border-line bg-card p-4">
           <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
             <p className="text-body font-medium">{e.description}</p>
             <p className="text-caption text-ink-muted">{formatDate(e.entryDate)}</p>

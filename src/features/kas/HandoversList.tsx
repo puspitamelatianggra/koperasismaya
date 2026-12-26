@@ -41,7 +41,7 @@ export function HandoversList({ canConfirm, refreshKey }: { canConfirm: boolean;
   if (rows.length === 0) return <p className="text-body text-ink-muted">Belum ada serah terima.</p>
 
   return (
-    <ul className="flex flex-col rounded-[8px] border border-line">
+    <ul className="flex flex-col rounded-[16px] border border-line bg-card">
       {rows.map((h) => (
         <li key={h.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 last:border-b-0">
           <div>
@@ -49,11 +49,11 @@ export function HandoversList({ canConfirm, refreshKey }: { canConfirm: boolean;
             <p className="text-caption text-ink-muted">Dari {h.createdByName}</p>
             {h.confirmedAt ? (
               <p className="flex items-center gap-1 text-caption text-success">
-                <CircleCheck className="h-4 w-4" aria-hidden /> Diterima bendahara
+                <CircleCheck className="size-[1em]" aria-hidden /> Diterima bendahara
               </p>
             ) : (
               <p className="flex items-center gap-1 text-caption text-warning">
-                <Clock className="h-4 w-4" aria-hidden /> Menunggu konfirmasi
+                <Clock className="size-[1em]" aria-hidden /> Menunggu konfirmasi
               </p>
             )}
           </div>

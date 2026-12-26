@@ -37,7 +37,7 @@ export function ProductsPanel({ canEdit }: { canEdit: boolean }) {
       {canEdit && (
         <div>
           <Button onClick={() => open(null)}>
-            <Plus className="h-5 w-5" aria-hidden />
+            <Plus className="size-[1.25em]" aria-hidden />
             Tambah produk
           </Button>
         </div>
@@ -46,7 +46,7 @@ export function ProductsPanel({ canEdit }: { canEdit: boolean }) {
       {state.status === "loading" && <p className="text-body text-ink-muted">Memuat daftar produk…</p>}
 
       {state.status === "error" && (
-        <div className="flex flex-col items-start gap-3 rounded-[8px] border border-line p-4">
+        <div className="flex flex-col items-start gap-3 rounded-[16px] border border-line bg-card p-4">
           <p className="text-body text-error">{state.message}</p>
           <Button variant="outline" onClick={load}>
             Coba lagi
@@ -55,13 +55,13 @@ export function ProductsPanel({ canEdit }: { canEdit: boolean }) {
       )}
 
       {state.status === "ready" && state.products.length === 0 && (
-        <p className="rounded-[8px] border border-line bg-surface p-4 text-body text-ink-muted">
+        <p className="rounded-[16px] border border-line bg-surface p-4 text-body text-ink-muted">
           Belum ada produk.
         </p>
       )}
 
       {state.status === "ready" && state.products.length > 0 && (
-        <div className="rounded-[8px] border border-line">
+        <div className="rounded-[16px] border border-line bg-card">
           <Table>
             <TableHeader>
               <TableRow>

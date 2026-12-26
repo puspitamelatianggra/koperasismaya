@@ -23,7 +23,7 @@ export function AttentionPanel() {
 
   return (
     <div className="flex flex-col gap-6">
-      <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <dl className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4">
         <Stat label="Penjualan hari ini" value={data.today.sales} />
         <Stat label="Kas laci" value={data.today.drawer} />
         <Stat label="Kas bendahara" value={data.today.treasurer} />
@@ -37,8 +37,8 @@ export function AttentionPanel() {
         </h2>
 
         {count === 0 ? (
-          <p className="flex items-center gap-2 rounded-[8px] border border-line p-4 text-body">
-            <CircleCheck className="h-5 w-5 text-success" aria-hidden />
+          <p className="flex items-center gap-2 rounded-[16px] border border-line bg-card p-4 text-body">
+            <CircleCheck className="size-[1.25em] text-success" aria-hidden />
             Tidak ada yang perlu dicek dalam 14 hari terakhir.
           </p>
         ) : (
@@ -124,7 +124,7 @@ export function AttentionPanel() {
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-[8px] border border-line p-4">
+    <div className="min-w-0 rounded-[16px] bg-surface p-4">
       <dt className="text-caption text-ink-muted">{label}</dt>
       <dd className="text-subtitle font-semibold tabular-nums">{formatRupiah(value)}</dd>
     </div>
@@ -133,9 +133,9 @@ function Stat({ label, value }: { label: string; value: number }) {
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="rounded-[8px] border border-line">
+    <div className="rounded-[16px] border border-line bg-card">
       <h3 className="flex items-center gap-2 border-b border-line bg-surface px-4 py-2 text-body font-medium">
-        <CircleAlert className="h-4 w-4 text-warning" aria-hidden />
+        <CircleAlert className="size-[1em] text-warning" aria-hidden />
         {title}
       </h3>
       <ul>{children}</ul>

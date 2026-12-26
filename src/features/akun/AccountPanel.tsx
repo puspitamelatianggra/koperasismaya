@@ -20,7 +20,7 @@ export function AccountPanel({ profile }: { profile: Profile }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <dl className="flex flex-col gap-4 rounded-[8px] border border-line p-4">
+      <dl className="flex flex-col gap-4 rounded-[16px] border border-line bg-card p-4">
         <div>
           <dt className="text-caption text-ink-muted">Nama</dt>
           <dd className="text-body">{profile.fullName}</dd>

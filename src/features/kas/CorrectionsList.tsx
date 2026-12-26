@@ -45,7 +45,7 @@ export function CorrectionsList({ date, onlyOwnBy, canCorrect, onChanged }: Prop
 
   return (
     <>
-      <ul className="flex flex-col rounded-[8px] border border-line">
+      <ul className="flex flex-col rounded-[16px] border border-line bg-card">
         {records.map((r) => {
           const mayVoid = canCorrect && !r.voidReason && (!onlyOwnBy || r.createdBy === onlyOwnBy)
           return (

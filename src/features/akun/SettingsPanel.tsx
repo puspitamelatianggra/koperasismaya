@@ -41,7 +41,7 @@ export function SettingsPanel({ canEdit }: { canEdit: boolean }) {
   return (
     <section className="flex flex-col gap-3">
       <h2 className="text-subtitle font-semibold">Pengaturan</h2>
-      <ul className="flex flex-col rounded-[8px] border border-line">
+      <ul className="flex flex-col rounded-[16px] border border-line bg-card">
         {settings.map((s) => {
           const draft = drafts[s.key]
           return (

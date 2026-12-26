@@ -15,7 +15,7 @@ export function TodayPage({ profile }: { profile: Profile }) {
         <TodayShiftCard userId={profile.id} onShift={onShift} />
 
         {onShift && (
-          <nav aria-label="Tugas hari ini" className="flex flex-col rounded-[8px] border border-line">
+          <nav aria-label="Tugas hari ini" className="flex flex-col rounded-[16px] border border-line bg-card">
             <TaskLink to="/barang" icon={PackagePlus} title="Barang masuk" detail="Saat penitip mengantar barang" />
             <TaskLink to="/jual" icon={ShoppingCart} title="Catat penjualan" detail="Barang awet dan jasa, setiap ada pembeli" />
             <TaskLink to="/hitung-sisa" icon={ClipboardList} title="Hitung sisa makanan" detail="Sebelum tutup kas" />

@@ -42,7 +42,7 @@ export function HandoverPanel({ refreshKey }: { refreshKey?: number }) {
   if (preview.already) {
     return (
       <p className="flex items-center gap-2 text-body">
-        <CircleCheck className="h-5 w-5 text-success" aria-hidden />
+        <CircleCheck className="size-[1.25em] text-success" aria-hidden />
         Serah terima hari ini sudah dicatat.
       </p>
     )
@@ -52,7 +52,7 @@ export function HandoverPanel({ refreshKey }: { refreshKey?: number }) {
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-[8px] border border-line p-4">
+    <div className="flex flex-col gap-3 rounded-[16px] border border-line bg-card p-4">
       <dl className="flex flex-col gap-2">
         <div className="flex justify-between gap-3">
           <dt className="text-body text-ink-muted">Uang di laci</dt>
@@ -64,7 +64,7 @@ export function HandoverPanel({ refreshKey }: { refreshKey?: number }) {
         </div>
         <div className="flex justify-between gap-3">
           <dt className="text-body font-medium">Diserahkan ke bendahara</dt>
-          <dd className="text-subtitle font-semibold tabular-nums">{formatRupiah(preview.amount)}</dd>
+          <dd className="text-subtitle font-semibold tabular-nums"><span className="stabilo">{formatRupiah(preview.amount)}</span></dd>
         </div>
       </dl>
       <Button onClick={handleSave} disabled={saving || preview.amount <= 0}>

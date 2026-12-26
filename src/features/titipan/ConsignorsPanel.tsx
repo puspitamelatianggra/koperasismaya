@@ -48,7 +48,7 @@ export function ConsignorsPanel() {
     <div className="flex flex-col gap-4">
       <div>
         <Button onClick={openNew}>
-          <Plus className="h-5 w-5" aria-hidden />
+          <Plus className="size-[1.25em]" aria-hidden />
           Tambah penitip
         </Button>
       </div>
@@ -56,7 +56,7 @@ export function ConsignorsPanel() {
       {state.status === "loading" && <p className="text-body text-ink-muted">Memuat daftar penitip…</p>}
 
       {state.status === "error" && (
-        <div className="flex flex-col items-start gap-3 rounded-[8px] border border-line p-4">
+        <div className="flex flex-col items-start gap-3 rounded-[16px] border border-line bg-card p-4">
           <p className="text-body text-error">{state.message}</p>
           <Button variant="outline" onClick={load}>
             Coba lagi
@@ -65,13 +65,13 @@ export function ConsignorsPanel() {
       )}
 
       {state.status === "ready" && state.consignors.length === 0 && (
-        <p className="rounded-[8px] border border-line bg-surface p-4 text-body text-ink-muted">
+        <p className="rounded-[16px] border border-line bg-surface p-4 text-body text-ink-muted">
           Belum ada penitip. Tambahkan penitip sebelum mendaftarkan produk titipan.
         </p>
       )}
 
       {state.status === "ready" && state.consignors.length > 0 && (
-        <div className="rounded-[8px] border border-line">
+        <div className="rounded-[16px] border border-line bg-card">
           <Table>
             <TableHeader>
               <TableRow>
