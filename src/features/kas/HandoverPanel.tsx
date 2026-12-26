@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react"
-import { CircleCheck } from "lucide-react"
 import { toast } from "sonner"
+import { StateMessage } from "@/components/StateMessage"
+import { StatusText } from "@/components/StatusText"
+import { SummaryList, SummaryRow } from "@/components/SummaryList"
 import { Button } from "@/components/ui/button"
 import { toUserMessage } from "@/lib/errors"
 import { formatRupiah } from "@/lib/format"
@@ -36,14 +38,13 @@ export function HandoverPanel({ date, refreshKey }: { date: string; refreshKey?:
     }
   }
 
-  if (error) return <p className="text-body text-error">{error}</p>
-  if (!preview) return null
+  if (error) return <StateMessage kind="error" onRetry={load}>{error}</StateMessage>
+  if (!preview) return <StateMessage kind="loading">Menghitung…</StateMessage>
 
   if (preview.already) {
     return (
-      <p className="flex items-center gap-2 text-body">
-        <CircleCheck className="size-[1.25em] text-success" aria-hidden />
-        Serah terima tanggal ini sudah dicatat.
+      <p className="text-body">
+        <StatusText tone="success">Serah terima tanggal ini sudah dicatat.</StatusText>
       </p>
     )
   }
@@ -52,22 +53,21 @@ export function HandoverPanel({ date, refreshKey }: { date: string; refreshKey?:
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-[16px] border border-line bg-card p-4">
-      <dl className="flex flex-col gap-2">
-        <div className="flex justify-between gap-3">
-          <dt className="text-body text-ink-muted">Uang di laci</dt>
-          <dd className="text-body tabular-nums">{formatRupiah(preview.drawer)}</dd>
-        </div>
-        <div className="flex justify-between gap-3">
-          <dt className="text-body text-ink-muted">Tetap di laci (kembalian)</dt>
-          <dd className="text-body tabular-nums">{formatRupiah(Math.min(preview.openingCash, preview.drawer))}</dd>
-        </div>
-        <div className="flex justify-between gap-3">
-          <dt className="text-body font-medium">Diserahkan ke bendahara</dt>
-          <dd className="text-subtitle font-semibold tabular-nums"><span className="stabilo">{formatRupiah(preview.amount)}</span></dd>
-        </div>
-      </dl>
-      <Button onClick={handleSave} disabled={saving || preview.amount <= 0}>
+    <div className="flex flex-col gap-4">
+      <div className="-mx-4 border-y border-line md:-mx-5">
+        <SummaryList>
+          <SummaryRow label="Uang di laci" value={preview.drawer} tone="muted" />
+          <SummaryRow
+            sign="−"
+            label="Tetap di laci"
+            hint="Uang kembalian"
+            value={Math.min(preview.openingCash, preview.drawer)}
+            tone="muted"
+          />
+          <SummaryRow sign="=" label="Diserahkan ke bendahara" value={preview.amount} tone="total" highlight />
+        </SummaryList>
+      </div>
+      <Button onClick={handleSave} disabled={saving || preview.amount <= 0} className="w-full sm:w-auto sm:self-start">
         {saving ? "Menyimpan…" : "Uang sudah diserahkan"}
       </Button>
     </div>

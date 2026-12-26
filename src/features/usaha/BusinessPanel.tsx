@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useState } from "react"
 import { Printer, ShoppingBag } from "lucide-react"
+import { Card, RowList } from "@/components/Card"
+import { Section } from "@/components/Page"
+import { StateMessage } from "@/components/StateMessage"
+import { SummaryList, SummaryRow } from "@/components/SummaryList"
 import { Button } from "@/components/ui/button"
 import { toUserMessage } from "@/lib/errors"
 import { formatRupiah } from "@/lib/format"
@@ -29,73 +33,74 @@ export function BusinessPanel({ canRecord }: { canRecord: boolean }) {
   return (
     <div className="flex flex-col gap-8">
       {canRecord && (
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="flex flex-col gap-2 @sm:flex-row">
           <Button onClick={() => setPurchaseOpen(true)}>
-            <ShoppingBag className="size-[1.25em]" aria-hidden />
+            <ShoppingBag aria-hidden />
             Belanja stok
           </Button>
           <Button variant="outline" onClick={() => setExpenseOpen(true)}>
-            <Printer className="size-[1.25em]" aria-hidden />
+            <Printer aria-hidden />
             Biaya bahan jasa
           </Button>
         </div>
       )}
 
-      {error && <p className="text-body text-error">{error}</p>}
+      {error && <StateMessage kind="error" onRetry={load}>{error}</StateMessage>}
+      {!summary && !error && <StateMessage kind="loading">Menghitung hasil usaha…</StateMessage>}
 
       {summary && (
         <>
-          <section className="flex flex-col gap-3">
-            <h2 className="text-subtitle font-semibold">Barang milik koperasi</h2>
-            <dl className="flex flex-col rounded-[16px] border border-line bg-card">
-              <Line label="Penjualan" value={summary.goodsSales} />
-              <Line label="Harga pokok (harga beli barang terjual)" value={-summary.cogs} />
-              <Line label="Laba kotor" value={summary.grossProfit} strong />
-              <Line label="Barang rusak atau hilang" value={-summary.goodsLosses} muted />
-              <Line label="Sisa persediaan (harga beli)" value={summary.inventoryValue} />
-            </dl>
-          </section>
+          <div className="grid items-start gap-4 @3xl:grid-cols-2">
+            <Card title="Barang milik koperasi" description="Penjualan dikurangi harga beli barang yang terjual." flush>
+              <SummaryList>
+                <SummaryRow label="Penjualan" value={summary.goodsSales} tone="muted" />
+                <SummaryRow sign="−" label="Harga pokok" hint="Harga beli barang terjual" value={summary.cogs} tone="muted" />
+                <SummaryRow sign="=" label="Laba kotor" value={summary.grossProfit} tone="total" highlight />
+              </SummaryList>
+              <SummaryList className="border-t border-line">
+                <SummaryRow label="Barang rusak atau hilang" hint="Ditanggung koperasi" value={summary.goodsLosses} tone="muted" />
+                <SummaryRow label="Sisa persediaan" hint="Dinilai dengan harga beli" value={summary.inventoryValue} />
+              </SummaryList>
+            </Card>
 
-          <section className="flex flex-col gap-3">
-            <h2 className="text-subtitle font-semibold">Jasa</h2>
-            <dl className="flex flex-col rounded-[16px] border border-line bg-card">
-              <Line label="Pendapatan jasa" value={summary.serviceIncome} />
-              <Line label="Biaya bahan jasa" value={-summary.serviceCosts} />
-              <Line label="Hasil jasa" value={summary.serviceIncome - summary.serviceCosts} strong />
-            </dl>
-          </section>
+            <Card title="Jasa" description="Print dan fotokopi dikurangi biaya bahan." flush>
+              <SummaryList>
+                <SummaryRow label="Pendapatan jasa" value={summary.serviceIncome} tone="muted" />
+                <SummaryRow sign="−" label="Biaya bahan jasa" value={summary.serviceCosts} tone="muted" />
+                <SummaryRow
+                  sign="="
+                  label="Hasil jasa"
+                  value={summary.serviceIncome - summary.serviceCosts}
+                  tone="total"
+                />
+              </SummaryList>
+            </Card>
+          </div>
 
-          <section className="flex flex-col gap-3">
-            <h2 className="text-subtitle font-semibold">Persediaan per barang</h2>
+          <Section title="Persediaan per barang" description="Jumlah tersisa dan nilainya dengan harga beli.">
             {inventory.length === 0 ? (
-              <p className="text-body text-ink-muted">Belum ada persediaan barang koperasi.</p>
+              <StateMessage kind="empty">
+                Belum ada persediaan barang koperasi.{canRecord && ' Catat lewat "Belanja stok".'}
+              </StateMessage>
             ) : (
-              <ul className="flex flex-col rounded-[16px] border border-line bg-card">
+              <RowList>
                 {inventory.map((i) => (
-                  <li key={i.productId} className="flex justify-between gap-3 border-b border-line px-4 py-3 last:border-b-0">
-                    <span className="text-body">
-                      {i.productName} <span className="text-caption text-ink-muted tabular-nums">× {i.remaining}</span>
+                  <li key={i.productId} className="flex items-center justify-between gap-3 px-4 py-3 md:px-5">
+                    <span className="min-w-0">
+                      <span className="block text-body font-semibold">{i.productName}</span>
+                      <span className="text-caption text-ink-muted tabular-nums">{i.remaining} tersisa</span>
                     </span>
-                    <span className="text-body tabular-nums">{formatRupiah(i.value)}</span>
+                    <span className="shrink-0 text-body font-bold tabular-nums">{formatRupiah(i.value)}</span>
                   </li>
                 ))}
-              </ul>
+              </RowList>
             )}
-          </section>
+          </Section>
         </>
       )}
 
       <PurchaseDialog open={purchaseOpen} onOpenChange={setPurchaseOpen} onSaved={load} />
       <ServiceExpenseDialog open={expenseOpen} onOpenChange={setExpenseOpen} onSaved={load} />
-    </div>
-  )
-}
-
-function Line({ label, value, strong, muted }: { label: string; value: number; strong?: boolean; muted?: boolean }) {
-  return (
-    <div className="flex justify-between gap-3 border-b border-line px-4 py-3 last:border-b-0">
-      <dt className={muted ? "text-body text-ink-muted" : "text-body"}>{label}</dt>
-      <dd className={strong ? "text-subtitle font-semibold tabular-nums" : "text-body tabular-nums"}>{formatRupiah(value)}</dd>
     </div>
   )
 }

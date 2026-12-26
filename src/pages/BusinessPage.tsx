@@ -1,12 +1,14 @@
-import { PageHeader } from "@/components/PageHeader"
+import { Page } from "@/components/Page"
 import type { Profile } from "@/features/akun/types"
 import { BusinessPanel } from "@/features/usaha/BusinessPanel"
 
 export function BusinessPage({ profile }: { profile: Profile }) {
   return (
-    <>
-      <PageHeader title="Usaha sendiri">Barang yang dibeli dengan modal koperasi, dan jasa print/fotokopi.</PageHeader>
+    <Page
+      title="Usaha sendiri"
+      description="Barang yang dibeli dengan modal koperasi, dan jasa print/fotokopi. Angka sejak awal pencatatan."
+    >
       <BusinessPanel canRecord={profile.roles.includes("bendahara")} />
-    </>
+    </Page>
   )
 }

@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react"
 import { Wallet } from "lucide-react"
+import { Card } from "@/components/Card"
 import { FormField } from "@/components/FormField"
-import { PageHeader } from "@/components/PageHeader"
+import { Page } from "@/components/Page"
 import { StatTile } from "@/components/StatTile"
+import { StateMessage } from "@/components/StateMessage"
+import { DayClosedStatus } from "@/components/StatusText"
+import { SummaryList, SummaryRow } from "@/components/SummaryList"
 import { Tabs, type TabItem } from "@/components/Tabs"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -63,151 +67,162 @@ export function CashPage({ profile }: { profile: Profile }) {
 
   if (!isManager && onShift === false) {
     return (
-      <>
-        <PageHeader title="Kas" />
-        <p className="text-body text-ink-muted">
+      <Page title="Kas" width="narrow">
+        <StateMessage kind="empty">
           Anda tidak terjadwal hari ini. Catatan dan tutup kas dikerjakan petugas jaga.
-        </p>
-      </>
+        </StateMessage>
+      </Page>
     )
   }
 
   return (
-    <>
-      <PageHeader title="Kas" />
-      <div className="flex flex-col gap-6">
-        {overviewError && <p className="text-body text-error">{overviewError}</p>}
+    <Page
+      title="Kas"
+      description="Uang di laci, tutup kas harian, dan serah terima ke bendahara."
+      actions={
+        roles.includes("bendahara") && (
+          <Button variant="outline" onClick={() => setFillOpen(true)}>
+            <Wallet aria-hidden />
+            Isi uang kembalian laci
+          </Button>
+        )
+      }
+    >
+      <div className="flex flex-col gap-8">
+        {overviewError && <StateMessage kind="error" onRetry={refresh}>{overviewError}</StateMessage>}
+        {!overview && !overviewError && <StateMessage kind="loading">Memuat ringkasan kas…</StateMessage>}
         {overview && (
-          <dl className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4">
-            <StatTile
-              primary
-              label="Uang di laci sekarang"
-              value={formatRupiah(overview.drawer)}
-              note={overview.todayClosed ? "Kas hari ini sudah ditutup" : "Kas hari ini belum ditutup"}
-            />
-            <StatTile label="Penjualan hari ini" value={formatRupiah(overview.salesToday)} />
-            <StatTile
-              label="Menunggu diterima bendahara"
-              value={formatRupiah(overview.pendingHandover)}
-              note={
-                overview.pendingHandoverCount > 0
-                  ? `${overview.pendingHandoverCount} serah terima belum dikonfirmasi`
-                  : "Semua sudah diterima"
-              }
-            />
-            {overview.treasurer !== null ? (
+          <div className="grid gap-3 @2xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <dl className="grid">
               <StatTile
-                label="Kas bendahara"
-                value={formatRupiah(overview.treasurer)}
-                note={
-                  overview.unsettledDifferences
-                    ? `${overview.unsettledDifferences} selisih kas belum selesai`
-                    : "Tidak ada selisih yang tertunda"
-                }
+                primary
+                highlight={false}
+                label="Uang di laci sekarang"
+                value={formatRupiah(overview.drawer)}
+                note={<DayClosedStatus closed={overview.todayClosed} />}
+                className="justify-center"
               />
-            ) : (
-              <StatTile label="Penjualan bulan ini" value={formatRupiah(overview.salesMonth)} />
-            )}
-          </dl>
-        )}
-
-        {roles.includes("bendahara") && (
-          <div>
-            <Button variant="outline" onClick={() => setFillOpen(true)}>
-              <Wallet className="size-[1.25em]" aria-hidden />
-              Isi uang kembalian laci
-            </Button>
+            </dl>
+            <Card flush>
+              <SummaryList>
+                <SummaryRow label="Penjualan hari ini" value={overview.salesToday} />
+                <SummaryRow
+                  label="Menunggu diterima bendahara"
+                  hint={
+                    overview.pendingHandoverCount > 0
+                      ? `${overview.pendingHandoverCount} serah terima belum dikonfirmasi`
+                      : "Semua sudah diterima"
+                  }
+                  value={overview.pendingHandover}
+                />
+                {overview.treasurer !== null ? (
+                  <SummaryRow
+                    label="Kas bendahara"
+                    hint={
+                      overview.unsettledDifferences
+                        ? `${overview.unsettledDifferences} selisih kas belum selesai`
+                        : "Tidak ada selisih yang tertunda"
+                    }
+                    value={overview.treasurer}
+                  />
+                ) : (
+                  <SummaryRow label="Penjualan bulan ini" value={overview.salesMonth} />
+                )}
+              </SummaryList>
+            </Card>
           </div>
         )}
 
-        <Tabs label="Bagian kas" items={tabs} value={activeTab} onChange={setTab} />
+        <div className="flex flex-col gap-5">
+          <Tabs label="Bagian kas" items={tabs} value={activeTab} onChange={setTab} />
 
-        <div role="tabpanel" className="flex flex-col gap-4">
-          {activeTab === "tutup" && canClose && (
-            <>
-              <p className="text-caption text-ink-muted">
-                Hitung uang di laci setelah semua catatan hari itu masuk. Setelah ditutup, catatan tanggal itu tidak bisa
-                ditambah lagi.
-              </p>
-              {isKetua && (
-                <FormField label="Tanggal" hint="Ketua bisa menutup tanggal lalu yang terlewat.">
-                  <Input
-                    type="date"
-                    className="w-full sm:w-60"
-                    value={closingDate}
-                    max={today}
-                    onChange={(e) => e.target.value && setClosingDate(e.target.value)}
-                  />
-                </FormField>
-              )}
-              <CashClosingPanel
-                key={`${isKetua ? closingDate : today}-${refreshKey}`}
-                date={isKetua ? closingDate : today}
-                canRecord
-                onClosed={refresh}
-              />
-            </>
-          )}
-
-          {activeTab === "serah" && (
-            <>
-              {roles.includes("bendahara") && (
-                <p className="text-caption text-ink-muted">
-                  Tekan "Sudah diterima" setelah uangnya ada di tangan Anda. Baru saat itu uang tercatat masuk kas
-                  bendahara.
+          <div role="tabpanel" className="flex flex-col gap-5">
+            {activeTab === "tutup" && canClose && (
+              <div className="flex max-w-2xl flex-col gap-5">
+                <p className="text-body text-ink-muted">
+                  Hitung uang di laci setelah semua catatan hari itu masuk. Setelah ditutup, catatan tanggal itu tidak
+                  bisa ditambah lagi.
                 </p>
-              )}
-              <HandoversList canConfirm={roles.includes("bendahara")} refreshKey={refreshKey} />
-              {canClose && (
-                <div className="flex flex-col gap-3 rounded-[16px] bg-surface p-4">
-                  <h3 className="text-body font-medium">Serah terima yang tertunda</h3>
-                  <p className="text-caption text-ink-muted">
-                    Kalau saat tutup kas uang belum diserahkan, catat di sini setelah diserahkan.
+                {isKetua && (
+                  <FormField label="Tanggal" hint="Ketua bisa menutup tanggal lalu yang terlewat.">
+                    <Input
+                      type="date"
+                      className="w-full sm:w-60"
+                      value={closingDate}
+                      max={today}
+                      onChange={(e) => e.target.value && setClosingDate(e.target.value)}
+                    />
+                  </FormField>
+                )}
+                <CashClosingPanel
+                  key={`${isKetua ? closingDate : today}-${refreshKey}`}
+                  date={isKetua ? closingDate : today}
+                  canRecord
+                  onClosed={refresh}
+                />
+              </div>
+            )}
+
+            {activeTab === "serah" && (
+              <>
+                {roles.includes("bendahara") && (
+                  <p className="text-body text-ink-muted">
+                    Tekan "Sudah diterima" setelah uangnya ada di tangan Anda. Baru saat itu uang tercatat masuk kas
+                    bendahara.
                   </p>
-                  <HandoverPanel date={isKetua ? closingDate : today} refreshKey={refreshKey} />
-                </div>
-              )}
-            </>
-          )}
+                )}
+                <HandoversList canConfirm={roles.includes("bendahara")} refreshKey={refreshKey} />
+                {canClose && (
+                  <Card
+                    title="Serah terima yang tertunda"
+                    description="Kalau saat tutup kas uang belum diserahkan, catat di sini setelah diserahkan."
+                    className="max-w-2xl"
+                  >
+                    <HandoverPanel date={isKetua ? closingDate : today} refreshKey={refreshKey} />
+                  </Card>
+                )}
+              </>
+            )}
 
-          {activeTab === "riwayat" && isManager && (
-            <ClosingsList
-              canResolve
-              refreshKey={refreshKey}
-              onSelectDate={(d) => {
-                setRecordsDate(d)
-                setTab("catatan")
-              }}
-            />
-          )}
-
-          {activeTab === "catatan" && (
-            <>
-              {isManager ? (
-                <FormField label="Tanggal">
-                  <Input
-                    type="date"
-                    className="w-full sm:w-60"
-                    value={recordsDate}
-                    max={today}
-                    onChange={(e) => e.target.value && setRecordsDate(e.target.value)}
-                  />
-                </FormField>
-              ) : (
-                <p className="text-caption text-ink-muted">
-                  Salah catat? Batalkan lalu catat ulang, selama kas hari ini belum ditutup. Setelah itu, minta bendahara
-                  atau sekretaris.
-                </p>
-              )}
-              <CorrectionsList
-                key={`${isManager ? recordsDate : today}-${refreshKey}`}
-                date={isManager ? recordsDate : today}
-                onlyOwnBy={isManager ? undefined : profile.id}
-                canCorrect={isManager ? canCorrectAfterClosing : true}
-                onChanged={refresh}
+            {activeTab === "riwayat" && isManager && (
+              <ClosingsList
+                canResolve
+                refreshKey={refreshKey}
+                onSelectDate={(d) => {
+                  setRecordsDate(d)
+                  setTab("catatan")
+                }}
               />
-            </>
-          )}
+            )}
+
+            {activeTab === "catatan" && (
+              <>
+                {isManager ? (
+                  <FormField label="Tanggal">
+                    <Input
+                      type="date"
+                      className="w-full sm:w-60"
+                      value={recordsDate}
+                      max={today}
+                      onChange={(e) => e.target.value && setRecordsDate(e.target.value)}
+                    />
+                  </FormField>
+                ) : (
+                  <p className="text-body text-ink-muted">
+                    Salah catat? Batalkan lalu catat ulang, selama kas hari ini belum ditutup. Setelah itu, minta
+                    bendahara atau sekretaris.
+                  </p>
+                )}
+                <CorrectionsList
+                  key={`${isManager ? recordsDate : today}-${refreshKey}`}
+                  date={isManager ? recordsDate : today}
+                  onlyOwnBy={isManager ? undefined : profile.id}
+                  canCorrect={isManager ? canCorrectAfterClosing : true}
+                  onChanged={refresh}
+                />
+              </>
+            )}
+          </div>
         </div>
 
         {roles.includes("bendahara") && (
@@ -219,6 +234,6 @@ export function CashPage({ profile }: { profile: Profile }) {
           />
         )}
       </div>
-    </>
+    </Page>
   )
 }

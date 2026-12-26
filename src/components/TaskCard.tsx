@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react"
+import { ChevronRight } from "lucide-react"
 import { Link } from "react-router"
 import { cn } from "@/lib/utils"
 
@@ -12,29 +13,41 @@ type Props = {
   className?: string
 }
 
-/** Kartu tugas di halaman Hari ini. */
+/**
+ * Kartu tugas di halaman Hari ini. Panah kanan menandai bahwa kartu
+ * membuka halaman lain, bukan hiasan.
+ */
 export function TaskCard({ to, icon: Icon, title, detail, primary = false, className }: Props) {
   return (
     <Link
       to={to}
       className={cn(
-        "group flex min-h-32 flex-col justify-between gap-4 rounded-[20px] p-4 transition-colors sm:p-5",
-        primary ? "bg-nav text-white hover:bg-nav/90" : "bg-surface text-ink hover:bg-surface/70",
+        "group flex items-center gap-4 rounded-[14px] transition-colors",
+        primary
+          ? "bg-primary p-5 text-white hover:bg-primary-hover active:bg-ink md:p-6"
+          : "border border-line bg-card p-4 text-ink hover:border-primary/40 hover:bg-surface/50 active:bg-surface",
         className,
       )}
     >
       <span
         className={cn(
-          "flex size-11 items-center justify-center rounded-[12px]",
-          primary ? "bg-highlight text-ink" : "bg-card text-ink",
+          "flex shrink-0 items-center justify-center rounded-[12px]",
+          primary ? "size-14 bg-highlight text-ink" : "size-12 bg-surface text-primary",
         )}
       >
-        <Icon className="size-[1.4em]" aria-hidden />
+        <Icon className={primary ? "size-7" : "size-6"} aria-hidden />
       </span>
-      <span className="flex flex-col gap-1">
-        <span className={cn("font-semibold", primary ? "text-subtitle" : "text-body")}>{title}</span>
-        <span className={cn("text-caption", primary ? "text-on-nav" : "text-ink-muted")}>{detail}</span>
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className={cn("font-bold", primary ? "text-subtitle" : "text-body")}>{title}</span>
+        <span className={cn(primary ? "text-body text-white/85" : "text-caption text-ink-muted")}>{detail}</span>
       </span>
+      <ChevronRight
+        className={cn(
+          "size-6 shrink-0 transition-transform group-hover:translate-x-0.5",
+          primary ? "text-white/85" : "text-ink-muted",
+        )}
+        aria-hidden
+      />
     </Link>
   )
 }

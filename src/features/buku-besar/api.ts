@@ -20,6 +20,8 @@ export type AccountBalance = {
 export type JournalLine = {
   accountCode: string
   accountName: string
+  /** Jenis akun, untuk menerjemahkan debit/kredit menjadi bertambah/berkurang. */
+  accountType: AccountType | null
   debit: number
   credit: number
 }
@@ -55,14 +57,19 @@ type EntryRow = {
   reverses_entry_id: string | null
   correction_reason: string | null
   creator: { full_name: string } | null
-  lines: { account_code: string; debit: number; credit: number; account: { name: string } | null }[]
+  lines: {
+    account_code: string
+    debit: number
+    credit: number
+    account: { name: string; account_type: AccountType } | null
+  }[]
 }
 
 export async function listJournal(params: { from?: string; to?: string; limit?: number } = {}): Promise<JournalEntry[]> {
   let query = supabase
     .from("journal_entries")
     .select(
-      "id, entry_date, description, source_type, created_at, reverses_entry_id, correction_reason, creator:profiles(full_name), lines:journal_lines(account_code, debit, credit, account:accounts(name))",
+      "id, entry_date, description, source_type, created_at, reverses_entry_id, correction_reason, creator:profiles(full_name), lines:journal_lines(account_code, debit, credit, account:accounts(name, account_type))",
     )
     .order("entry_date", { ascending: false })
     .order("created_at", { ascending: false })
@@ -85,6 +92,7 @@ export async function listJournal(params: { from?: string; to?: string; limit?: 
       .map((l) => ({
         accountCode: l.account_code,
         accountName: l.account?.name ?? l.account_code,
+        accountType: l.account?.account_type ?? null,
         debit: l.debit,
         credit: l.credit,
       }))

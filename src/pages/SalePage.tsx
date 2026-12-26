@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useSearchParams } from "react-router"
-import { PageHeader } from "@/components/PageHeader"
-import { cn } from "@/lib/utils"
+import { Page } from "@/components/Page"
+import { Tabs } from "@/components/Tabs"
 import { useOnShiftToday } from "@/features/akun/useOnShift"
 import { LeftoverPanel } from "@/features/penjualan/LeftoverPanel"
 import { SalePanel } from "@/features/penjualan/SalePanel"
@@ -34,32 +34,16 @@ export function SalePage() {
   }
 
   return (
-    <>
-      <PageHeader title="Catat penjualan">
-        {onShift === false ? "Anda tidak terjadwal hari ini, jadi belum bisa mencatat." : undefined}
-      </PageHeader>
-
+    <Page
+      title="Catat penjualan"
+      description={onShift === false ? "Anda tidak terjadwal hari ini, jadi belum bisa mencatat." : undefined}
+      width="narrow"
+    >
       <div className="flex flex-col gap-4">
-        <div role="tablist" aria-label="Jenis barang" className="grid grid-cols-2 gap-1 rounded-[14px] bg-surface p-1">
-          {MODES.map((m) => (
-            <button
-              key={m.value}
-              type="button"
-              role="tab"
-              aria-selected={mode === m.value}
-              onClick={() => choose(m.value)}
-              className={cn(
-                "min-h-12 rounded-[10px] px-2 py-2 text-body leading-tight font-medium transition-colors",
-                mode === m.value ? "bg-nav text-white" : "text-ink hover:bg-card",
-              )}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-        <p className="text-caption text-ink-muted">{current?.hint}</p>
+        <Tabs label="Jenis barang" items={MODES} value={mode} onChange={choose} equal />
+        <p className="text-body text-ink-muted">{current?.hint}</p>
 
-        <div role="tabpanel">
+        <div role="tabpanel" className="pt-1">
           {mode === "awet" ? (
             <SalePanel canRecord={onShift === true} />
           ) : (
@@ -67,6 +51,6 @@ export function SalePage() {
           )}
         </div>
       </div>
-    </>
+    </Page>
   )
 }

@@ -83,17 +83,17 @@ export function ReceiptDialog({ open, lines, onOpenChange, onSaved }: Props) {
           </FormField>
 
           {selected && (
-            <dl className="grid grid-cols-2 gap-3 rounded-[16px] bg-surface p-4 text-body">
+            <dl className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-[14px] bg-page p-4 text-body">
               <dt className="text-ink-muted">Penitip</dt>
-              <dd className="text-right">{selected.product.consignorName}</dd>
+              <dd className="text-right font-semibold">{selected.product.consignorName}</dd>
               <dt className="text-ink-muted">Harga jual</dt>
-              <dd className="text-right tabular-nums">{formatRupiah(selected.product.salePrice)}</dd>
+              <dd className="text-right font-semibold tabular-nums">{formatRupiah(selected.product.salePrice)}</dd>
               <dt className="text-ink-muted">Harga setor</dt>
-              <dd className="text-right tabular-nums">
-                {selected.product.consignPrice !== null ? formatRupiah(selected.product.consignPrice) : "—"}
+              <dd className="text-right font-semibold tabular-nums">
+                {selected.product.consignPrice !== null ? formatRupiah(selected.product.consignPrice) : "Tidak ada"}
               </dd>
               <dt className="text-ink-muted">Stok sekarang</dt>
-              <dd className="text-right tabular-nums">{selected.onHand}</dd>
+              <dd className="text-right font-semibold tabular-nums">{selected.onHand}</dd>
             </dl>
           )}
 

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react"
 import { Plus } from "lucide-react"
+import { StateMessage } from "@/components/StateMessage"
 import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { toUserMessage } from "@/lib/errors"
@@ -32,42 +33,48 @@ export function ProductsPanel({ canEdit }: { canEdit: boolean }) {
     setDialogOpen(true)
   }
 
+  const count = state.status === "ready" ? state.products.length : null
+
   return (
     <div className="flex flex-col gap-4">
-      {canEdit && (
-        <div>
-          <Button onClick={() => open(null)}>
-            <Plus className="size-[1.25em]" aria-hidden />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-body text-ink-muted" aria-live="polite">
+          {count !== null && (
+            <>
+              <b className="text-ink tabular-nums">{count}</b> produk terdaftar
+            </>
+          )}
+        </p>
+        {canEdit && (
+          <Button onClick={() => open(null)} className="w-full @sm:w-auto">
+            <Plus aria-hidden />
             Tambah produk
           </Button>
-        </div>
-      )}
+        )}
+      </div>
 
-      {state.status === "loading" && <p className="text-body text-ink-muted">Memuat daftar produk…</p>}
+      {state.status === "loading" && <StateMessage kind="loading">Memuat daftar produk…</StateMessage>}
 
       {state.status === "error" && (
-        <div className="flex flex-col items-start gap-3 rounded-[16px] border border-line bg-card p-4">
-          <p className="text-body text-error">{state.message}</p>
-          <Button variant="outline" onClick={load}>
-            Coba lagi
-          </Button>
-        </div>
+        <StateMessage kind="error" onRetry={load}>
+          {state.message}
+        </StateMessage>
       )}
 
       {state.status === "ready" && state.products.length === 0 && (
-        <p className="rounded-[16px] border border-line bg-surface p-4 text-body text-ink-muted">
-          Belum ada produk.
-        </p>
+        <StateMessage kind="empty">
+          {canEdit ? 'Belum ada produk. Tekan "Tambah produk" untuk mendaftarkan yang pertama.' : "Belum ada produk."}
+        </StateMessage>
       )}
 
       {state.status === "ready" && state.products.length > 0 && (
-        <div className="rounded-[16px] border border-line bg-card">
+        <div className="overflow-hidden rounded-[14px] border border-line bg-card">
           <Table>
             <TableHeader>
-              <TableRow>
+              <TableRow className="hover:bg-transparent">
                 <TableHead>Produk</TableHead>
-                <TableHead className="hidden md:table-cell">Pemilik</TableHead>
-                <TableHead className="hidden text-right sm:table-cell">Harga setor</TableHead>
+                <TableHead className="hidden @2xl:table-cell">Pemilik</TableHead>
+                <TableHead className="hidden text-right @lg:table-cell">Harga setor</TableHead>
                 <TableHead className="text-right">Harga jual</TableHead>
               </TableRow>
             </TableHeader>
@@ -81,7 +88,7 @@ export function ProductsPanel({ canEdit }: { canEdit: boolean }) {
                   <TableCell>
                     <button
                       type="button"
-                      className="text-left font-medium underline-offset-4 hover:underline"
+                      className="min-h-6 text-left font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
                       onClick={(e) => {
                         e.stopPropagation()
                         open(p)
@@ -91,17 +98,19 @@ export function ProductsPanel({ canEdit }: { canEdit: boolean }) {
                     </button>
                     <span className="block text-caption text-ink-muted">
                       <span className="tabular-nums">{p.sku}</span> · {KIND_LABELS[p.kind]}
-                      {!p.isActive && " · Tidak aktif"}
-                      <span className="md:hidden"> · {p.consignorName ?? OWNER_LABELS[p.ownerType]}</span>
+                      {!p.isActive && <b className="font-semibold"> · Tidak aktif</b>}
+                      <span className="@2xl:hidden"> · {p.consignorName ?? OWNER_LABELS[p.ownerType]}</span>
                     </span>
                   </TableCell>
-                  <TableCell className="hidden md:table-cell">
+                  <TableCell className="hidden @2xl:table-cell">
                     {p.consignorName ?? OWNER_LABELS[p.ownerType]}
                   </TableCell>
-                  <TableCell className="hidden text-right tabular-nums sm:table-cell">
-                    {p.consignPrice !== null ? formatRupiah(p.consignPrice) : "—"}
+                  <TableCell className="hidden text-right tabular-nums @lg:table-cell">
+                    {p.consignPrice !== null ? formatRupiah(p.consignPrice) : <span className="text-ink-muted">Tidak ada</span>}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">{formatRupiah(p.salePrice)}</TableCell>
+                  <TableCell className="text-right font-semibold whitespace-nowrap tabular-nums">
+                    {formatRupiah(p.salePrice)}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>

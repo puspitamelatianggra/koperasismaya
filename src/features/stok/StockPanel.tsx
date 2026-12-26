@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { ClipboardCheck, PackageMinus, PackagePlus } from "lucide-react"
+import { RowList } from "@/components/Card"
+import { StateMessage } from "@/components/StateMessage"
 import { Button } from "@/components/ui/button"
 import { toUserMessage } from "@/lib/errors"
 import { formatRupiah } from "@/lib/format"
@@ -31,50 +33,50 @@ export function StockPanel({ canRecord }: { canRecord: boolean }) {
   const goods = lines?.filter((l) => l.product.kind !== "service") ?? []
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       {canRecord && (
-        <div className="flex flex-col gap-2 sm:flex-row">
-          <Button className="w-full sm:w-auto" onClick={() => setDialogOpen(true)} disabled={!lines}>
-            <PackagePlus className="size-[1.25em]" aria-hidden />
+        <div className="grid gap-2 @sm:grid-cols-2 @xl:grid-cols-3">
+          <Button className="@sm:col-span-2 @xl:col-span-1" onClick={() => setDialogOpen(true)} disabled={!lines}>
+            <PackagePlus aria-hidden />
             Barang masuk
           </Button>
-          <Button variant="outline" className="w-full sm:w-auto" onClick={() => setOutOpen(true)} disabled={!lines}>
-            <PackageMinus className="size-[1.25em]" aria-hidden />
+          <Button variant="outline" onClick={() => setOutOpen(true)} disabled={!lines}>
+            <PackageMinus aria-hidden />
             Barang keluar
           </Button>
-          <Button variant="outline" className="w-full sm:w-auto" onClick={() => setCountOpen(true)} disabled={!lines}>
-            <ClipboardCheck className="size-[1.25em]" aria-hidden />
+          <Button variant="outline" onClick={() => setCountOpen(true)} disabled={!lines}>
+            <ClipboardCheck aria-hidden />
             Cek stok fisik
           </Button>
         </div>
       )}
 
-      {error && <p className="text-body text-error">{error}</p>}
-      {!lines && !error && <p className="text-body text-ink-muted">Memuat stok…</p>}
+      {error && <StateMessage kind="error" onRetry={load}>{error}</StateMessage>}
+      {!lines && !error && <StateMessage kind="loading">Memuat stok…</StateMessage>}
       {lines && goods.length === 0 && (
-        <p className="rounded-[16px] border border-line bg-surface p-4 text-body text-ink-muted">
-          Belum ada produk. Ketua atau sekretaris menambahkannya di menu Produk.
-        </p>
+        <StateMessage kind="empty">Belum ada produk. Ketua atau sekretaris menambahkannya di menu Produk.</StateMessage>
       )}
 
       {goods.length > 0 && (
-        <ul className="flex flex-col rounded-[16px] border border-line bg-card">
+        <RowList>
           {goods.map((l) => (
-            <li key={l.product.id} className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 last:border-b-0">
+            <li key={l.product.id} className="flex items-center justify-between gap-4 px-4 py-3 md:px-5">
               <div className="min-w-0">
-                <p className="truncate text-body font-medium">{l.product.name}</p>
-                <p className="truncate text-caption text-ink-muted">
+                <p className="text-body font-semibold">{l.product.name}</p>
+                <p className="text-caption text-ink-muted">
                   {KIND_LABELS[l.product.kind]} · {l.product.consignorName ?? "Koperasi"} ·{" "}
                   <span className="tabular-nums">{formatRupiah(l.currentSalePrice)}</span>
                 </p>
               </div>
-              <div className="text-right">
-                <p className="text-subtitle font-semibold tabular-nums">{l.onHand}</p>
-                <p className="text-caption text-ink-muted">stok</p>
+              <div className="shrink-0 text-right">
+                <p className={l.onHand === 0 ? "text-figure font-bold text-ink-muted tabular-nums" : "text-figure font-bold tabular-nums"}>
+                  {l.onHand}
+                </p>
+                <p className="text-caption text-ink-muted">{l.onHand === 0 ? "habis" : "stok"}</p>
               </div>
             </li>
           ))}
-        </ul>
+        </RowList>
       )}
 
       {lines && (

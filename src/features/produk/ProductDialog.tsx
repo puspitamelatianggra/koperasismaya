@@ -231,7 +231,7 @@ export function ProductDialog({ open, product, canEdit, onOpenChange, onSaved }:
                   </SelectContent>
                 </Select>
               ) : (
-                <Input value={product.consignorName ?? "—"} disabled />
+                <Input value={product.consignorName ?? "Tidak ada"} disabled />
               )}
             </FormField>
           )}

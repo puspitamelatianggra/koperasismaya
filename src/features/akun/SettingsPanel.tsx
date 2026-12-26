@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
+import { RowList } from "@/components/Card"
+import { Section } from "@/components/Page"
 import { RupiahInput } from "@/components/RupiahInput"
 import { Button } from "@/components/ui/button"
 import { toUserMessage } from "@/lib/errors"
@@ -39,24 +41,33 @@ export function SettingsPanel({ canEdit }: { canEdit: boolean }) {
   if (!settings || settings.length === 0) return null
 
   return (
-    <section className="flex flex-col gap-3">
-      <h2 className="text-subtitle font-semibold">Pengaturan</h2>
-      <ul className="flex flex-col rounded-[16px] border border-line bg-card">
+    <Section
+      title="Pengaturan"
+      description={canEdit ? "Nominal ini dipakai di seluruh aplikasi." : "Hanya ketua yang bisa mengubah nominal ini."}
+    >
+      <RowList>
         {settings.map((s) => {
           const draft = drafts[s.key]
+          const inputId = `setting-${s.key}`
           return (
-            <li key={s.key} className="flex flex-col gap-2 border-b border-line p-4 last:border-b-0">
-              <p className="text-body">{s.label}</p>
+            <li key={s.key} className="flex flex-col gap-2 px-4 py-4 md:px-5">
+              {canEdit ? (
+                <label htmlFor={inputId} className="text-body font-semibold">
+                  {s.label}
+                </label>
+              ) : (
+                <p className="text-body font-semibold">{s.label}</p>
+              )}
               {canEdit ? (
                 <div className="flex gap-2">
-                  <div className="flex-1">
+                  <div className="min-w-0 flex-1">
                     <RupiahInput
+                      id={inputId}
                       value={draft === undefined ? s.value : draft}
                       onChange={(v) => setDrafts((d) => ({ ...d, [s.key]: v }))}
                     />
                   </div>
                   <Button
-                    variant="outline"
                     disabled={draft === undefined || draft === null || draft === s.value || saving === s.key}
                     onClick={() => save(s.key)}
                   >
@@ -64,7 +75,9 @@ export function SettingsPanel({ canEdit }: { canEdit: boolean }) {
                   </Button>
                 </div>
               ) : (
-                <p className="text-subtitle tabular-nums">{formatRupiah(s.value)}</p>
+                <p className="text-figure font-bold tabular-nums">
+                  {formatRupiah(s.value)}
+                </p>
               )}
               <p className="text-caption text-ink-muted">
                 Diubah <span className="tabular-nums">{formatDateTime(s.updatedAt)}</span>
@@ -72,7 +85,7 @@ export function SettingsPanel({ canEdit }: { canEdit: boolean }) {
             </li>
           )
         })}
-      </ul>
-    </section>
+      </RowList>
+    </Section>
   )
 }

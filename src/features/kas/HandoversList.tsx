@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react"
-import { CircleCheck, Clock } from "lucide-react"
 import { toast } from "sonner"
+import { RowList } from "@/components/Card"
+import { StateMessage } from "@/components/StateMessage"
+import { StatusText } from "@/components/StatusText"
 import { Button } from "@/components/ui/button"
 import { toUserMessage } from "@/lib/errors"
 import { formatDate, formatRupiah } from "@/lib/format"
@@ -36,37 +38,37 @@ export function HandoversList({ canConfirm, refreshKey }: { canConfirm: boolean;
     }
   }
 
-  if (error) return <p className="text-body text-error">{error}</p>
-  if (!rows) return <p className="text-body text-ink-muted">Memuat…</p>
-  if (rows.length === 0) return <p className="text-body text-ink-muted">Belum ada serah terima.</p>
+  if (error) return <StateMessage kind="error" onRetry={load}>{error}</StateMessage>
+  if (!rows) return <StateMessage kind="loading">Memuat serah terima…</StateMessage>
+  if (rows.length === 0) {
+    return <StateMessage kind="empty">Belum ada serah terima. Serah terima tercatat saat kas ditutup.</StateMessage>
+  }
 
   return (
-    <ul className="flex flex-col rounded-[16px] border border-line bg-card">
+    <RowList>
       {rows.map((h) => (
-        <li key={h.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 last:border-b-0">
-          <div>
-            <p className="text-body font-medium">{formatDate(h.handoverDate)}</p>
+        <li key={h.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 md:px-5">
+          <div className="flex min-w-0 flex-col gap-1">
+            <p className="text-body font-bold">{formatDate(h.handoverDate)}</p>
             <p className="text-caption text-ink-muted">Dari {h.createdByName}</p>
-            {h.confirmedAt ? (
-              <p className="flex items-center gap-1 text-caption text-success">
-                <CircleCheck className="size-[1em]" aria-hidden /> Diterima bendahara
-              </p>
-            ) : (
-              <p className="flex items-center gap-1 text-caption text-warning">
-                <Clock className="size-[1em]" aria-hidden /> Menunggu konfirmasi
-              </p>
-            )}
+            <p className="text-caption">
+              {h.confirmedAt ? (
+                <StatusText tone="success">Diterima bendahara</StatusText>
+              ) : (
+                <StatusText tone="pending">Menunggu konfirmasi</StatusText>
+              )}
+            </p>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="text-subtitle font-semibold tabular-nums">{formatRupiah(h.amount)}</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-figure font-bold tabular-nums">{formatRupiah(h.amount)}</span>
             {canConfirm && !h.confirmedAt && (
-              <Button variant="outline" disabled={busy === h.id} onClick={() => handleConfirm(h.id)}>
+              <Button disabled={busy === h.id} onClick={() => handleConfirm(h.id)}>
                 Sudah diterima
               </Button>
             )}
           </div>
         </li>
       ))}
-    </ul>
+    </RowList>
   )
 }

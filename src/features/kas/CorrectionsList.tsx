@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
+import { RowList } from "@/components/Card"
+import { StateMessage } from "@/components/StateMessage"
+import { StatusText } from "@/components/StatusText"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -39,27 +42,41 @@ export function CorrectionsList({ date, onlyOwnBy, canCorrect, onChanged }: Prop
 
   useEffect(load, [load])
 
-  if (error) return <p className="text-body text-error">{error}</p>
-  if (!records) return <p className="text-body text-ink-muted">Memuat catatan…</p>
-  if (records.length === 0) return <p className="text-body text-ink-muted">Belum ada catatan.</p>
+  if (error) return <StateMessage kind="error" onRetry={load}>{error}</StateMessage>
+  if (!records) return <StateMessage kind="loading">Memuat catatan…</StateMessage>
+  if (records.length === 0) return <StateMessage kind="empty">Belum ada catatan pada tanggal ini.</StateMessage>
 
   return (
     <>
-      <ul className="flex flex-col rounded-[16px] border border-line bg-card">
+      <RowList>
         {records.map((r) => {
           const mayVoid = canCorrect && !r.voidReason && (!onlyOwnBy || r.createdBy === onlyOwnBy)
           return (
-            <li key={`${r.kind}-${r.id}`} className="flex flex-col gap-2 border-b border-line px-4 py-3 last:border-b-0">
+            <li key={`${r.kind}-${r.id}`} className="flex flex-col gap-2 px-4 py-4 md:px-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className={r.voidReason ? "text-body text-ink-muted line-through" : "text-body"}>{r.title}</p>
+                  <p className={r.voidReason ? "text-body text-ink-muted line-through" : "text-body font-semibold"}>
+                    {r.title}
+                  </p>
                   <p className="text-caption text-ink-muted">
                     {r.createdByName} · <span className="tabular-nums">{formatDateTime(r.createdAt)}</span>
                   </p>
-                  {r.voidReason && <p className="text-caption text-warning">Dibatalkan: {r.voidReason}</p>}
+                  {r.voidReason && (
+                    <p className="mt-1 text-caption">
+                      <StatusText tone="warning">Dibatalkan: {r.voidReason}</StatusText>
+                    </p>
+                  )}
                 </div>
                 {r.amount !== null && (
-                  <span className="shrink-0 text-body tabular-nums">{formatRupiah(r.amount)}</span>
+                  <span
+                    className={
+                      r.voidReason
+                        ? "shrink-0 text-body text-ink-muted tabular-nums line-through"
+                        : "shrink-0 text-body font-bold tabular-nums"
+                    }
+                  >
+                    {formatRupiah(r.amount)}
+                  </span>
                 )}
               </div>
               {mayVoid && (
@@ -72,7 +89,7 @@ export function CorrectionsList({ date, onlyOwnBy, canCorrect, onChanged }: Prop
             </li>
           )
         })}
-      </ul>
+      </RowList>
       <VoidDialog
         record={target}
         onClose={() => setTarget(null)}
@@ -116,16 +133,19 @@ function VoidDialog({ record, onClose, onDone }: { record: DayRecord | null; onC
     <Dialog open={record !== null} onOpenChange={(o) => !o && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle className="text-subtitle">Batalkan catatan</DialogTitle>
+          <DialogTitle>Batalkan catatan</DialogTitle>
           <DialogDescription>
             {record?.title}. Catatan tidak dihapus: dibuat koreksi dengan nama Anda dan alasannya.
             {record?.kind === "sale" ? " Stok dikembalikan." : ""}
           </DialogDescription>
         </DialogHeader>
-        <Input placeholder="Alasan, misalnya salah jumlah" value={reason} onChange={(e) => setReason(e.target.value)} />
-        {error && <p className="text-caption text-error">{error}</p>}
+        <label className="flex flex-col gap-2">
+          <span className="text-body font-semibold">Alasan</span>
+          <Input placeholder="Misalnya: salah jumlah" value={reason} onChange={(e) => setReason(e.target.value)} />
+        </label>
+        {error && <p role="alert" className="text-caption font-medium text-error">{error}</p>}
         <DialogFooter>
-          <Button onClick={handleVoid} disabled={saving}>
+          <Button variant="destructive" onClick={handleVoid} disabled={saving}>
             {saving ? "Menyimpan…" : "Batalkan catatan"}
           </Button>
         </DialogFooter>

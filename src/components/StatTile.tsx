@@ -5,24 +5,29 @@ type Props = {
   label: string
   value: ReactNode
   note?: ReactNode
-  /** Angka terpenting di layar: latar hitam. */
+  /** Angka terpenting di layar: huruf paling besar dan stabilo kuning. */
   primary?: boolean
+  /** Matikan stabilo kalau angka lain di layar yang sama lebih penting. */
+  highlight?: boolean
   className?: string
+  children?: ReactNode
 }
 
-/** Kotak angka di dashboard. */
-export function StatTile({ label, value, note, primary = false, className }: Props) {
+/** Kotak angka di dashboard. Dipakai di dalam <dl>. */
+export function StatTile({ label, value, note, primary = false, highlight = primary, className, children }: Props) {
   return (
-    <div
-      className={cn(
-        "flex min-w-0 flex-col gap-1 rounded-[20px] p-4",
-        primary ? "bg-nav text-white" : "bg-card",
-        className,
-      )}
-    >
-      <dt className={cn("text-caption", primary ? "text-on-nav" : "text-ink-muted")}>{label}</dt>
-      <dd className="text-title font-semibold tabular-nums">{value}</dd>
-      {note && <dd className={cn("text-caption", primary ? "text-on-nav" : "text-ink-muted")}>{note}</dd>}
+    <div className={cn("flex min-w-0 flex-col gap-1.5 rounded-[14px] border border-line bg-card p-4 md:p-5", className)}>
+      <dt className="text-caption font-semibold text-ink-muted">{label}</dt>
+      <dd
+        className={cn(
+          "tabular-nums",
+          primary ? "text-display font-extrabold tracking-[-0.02em]" : "text-figure font-bold",
+        )}
+      >
+        {highlight ? <span className="stabilo">{value}</span> : value}
+      </dd>
+      {note && <dd className="text-caption text-ink-muted">{note}</dd>}
+      {children}
     </div>
   )
 }

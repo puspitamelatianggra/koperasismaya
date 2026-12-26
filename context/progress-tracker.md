@@ -226,6 +226,31 @@ Tidak menghambat pembangunan. Nominal dibuat sebagai pengaturan.
 - Migrasi itu sudah dijalankan dan semua data uji sudah dihapus
   (2026-12-26). Database kosong kecuali akun guru dan pengaturan.
 
+## Rombak Tampilan (2026-12-26)
+
+Atas permintaan pemilik proyek: semua tampilan dirombak tanpa mengubah alur
+kerja, hitungan uang, atau panggilan database. Rinciannya di `ui-context.md`.
+
+- Palet baru "buku kas pulpen biru" (kertas, tinta biru, stabilo kuning),
+  huruf Plus Jakarta Sans menggantikan Inter, skala huruf baru.
+- Menu bawah HP paling banyak lima tombol plus "Lainnya"; menu samping
+  laptop putih.
+- Komponen bersama baru: `Page`, `Section`, `Card`, `SummaryList`,
+  `StateMessage`, `StatusText`. `PageHeader` dihapus.
+- Ringkasan, Kas, Tutup kas, dan Buku besar disusun ulang sebagai laporan
+  (angka utama, lalu rincian bergaya buku kas). Buku besar memakai tab.
+- Perbaikan perilaku tampilan: galat tutup kas (misalnya keterangan selisih
+  belum diisi) sekarang tampil di bawah form; sebelumnya seluruh form hilang.
+- Dicek di Edge pada lebar 360, 768, dan 1280px dengan akun petugas dan
+  ketua: tidak ada luapan horizontal dan tidak ada galat konsol.
+- Buku besar dibuat mudah dibaca orang awam: tabel laporan keuangan
+  (`ReportTable`), jurnal Bertambah/Berkurang dengan pilihan Debit/Kredit,
+  panduan cara membaca. `listJournal` kini juga membaca `account_type`
+  setiap akun (hanya baca, tanpa migrasi).
+- Catatan: `npm test` sempat dijalankan dalam sesi ini dan menulis baris
+  "UJI ..." ke database. Jalankan lagi `supabase/setup/hapus-data-uji.sql`
+  sebelum data asli diisi.
+
 ## Keputusan Sementara (perlu ditinjau pemilik proyek)
 
 Dibuat AI selama mode bangun terus karena belum diatur di file konteks.

@@ -13,7 +13,7 @@ type Props = {
 export function QuantityStepper({ value, max, onChange, label }: Props) {
   const clamp = (n: number) => Math.max(0, max === undefined ? n : Math.min(n, max))
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex shrink-0 items-center gap-1.5">
       <Button
         type="button"
         variant="outline"
@@ -22,12 +22,12 @@ export function QuantityStepper({ value, max, onChange, label }: Props) {
         disabled={value <= 0}
         onClick={() => onChange(clamp(value - 1))}
       >
-        <Minus className="size-[1.25em]" />
+        <Minus className="size-[1.25em]" aria-hidden />
       </Button>
       <Input
         aria-label={`Jumlah ${label}`}
         inputMode="numeric"
-        className="w-16 px-1 text-center tabular-nums"
+        className="w-14 px-1 text-center font-semibold tabular-nums"
         value={value === 0 ? "" : String(value)}
         placeholder="0"
         onChange={(e) => {
@@ -43,7 +43,7 @@ export function QuantityStepper({ value, max, onChange, label }: Props) {
         disabled={max !== undefined && value >= max}
         onClick={() => onChange(clamp(value + 1))}
       >
-        <Plus className="size-[1.25em]" />
+        <Plus className="size-[1.25em]" aria-hidden />
       </Button>
     </div>
   )

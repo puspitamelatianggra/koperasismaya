@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { PhotoInput } from "@/components/PhotoInput"
+import { StateMessage } from "@/components/StateMessage"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -48,8 +49,8 @@ export function PayablesPanel({ payableSchedules, onlySchedule, showSettled = fa
 
   useEffect(load, [load])
 
-  if (error) return <p className="text-body text-error">{error}</p>
-  if (!rows) return <p className="text-body text-ink-muted">Menghitung utang penitip…</p>
+  if (error) return <StateMessage kind="error" onRetry={load}>{error}</StateMessage>
+  if (!rows) return <StateMessage kind="loading">Menghitung utang penitip…</StateMessage>
 
   const visible = rows.filter(
     (r) => (!onlySchedule || r.schedule === onlySchedule) && (showSettled || r.outstanding > 0),
@@ -57,19 +58,19 @@ export function PayablesPanel({ payableSchedules, onlySchedule, showSettled = fa
   const total = visible.reduce((s, r) => s + r.outstanding, 0)
 
   if (visible.length === 0) {
-    return <p className="text-body text-ink-muted">Tidak ada utang penitip yang perlu dibayar.</p>
+    return <StateMessage kind="empty">Tidak ada utang penitip yang perlu dibayar.</StateMessage>
   }
 
   return (
     <>
-      <ul className="flex flex-col rounded-[16px] border border-line bg-card">
+      <ul className="flex flex-col divide-y divide-line rounded-[14px] border border-line bg-card">
         {visible.map((r) => (
           <li
             key={`${r.consignorId}-${r.schedule}`}
-            className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 last:border-b-0"
+            className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 md:px-5"
           >
             <div className="min-w-0">
-              <p className="text-body font-medium">{r.consignorName}</p>
+              <p className="text-body font-bold">{r.consignorName}</p>
               <p className="text-caption text-ink-muted">
                 {SCHEDULE_NAME[r.schedule]}
                 {r.lastPaidAt && (
@@ -80,19 +81,17 @@ export function PayablesPanel({ payableSchedules, onlySchedule, showSettled = fa
                 )}
               </p>
             </div>
-            <div className="flex items-center gap-3">
-              <span className="text-subtitle font-semibold tabular-nums">{formatRupiah(r.outstanding)}</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-figure font-bold tabular-nums">{formatRupiah(r.outstanding)}</span>
               {payableSchedules.includes(r.schedule) && r.outstanding > 0 && (
-                <Button variant="outline" onClick={() => setTarget(r)}>
-                  Bayar
-                </Button>
+                <Button onClick={() => setTarget(r)}>Bayar</Button>
               )}
             </div>
           </li>
         ))}
-        <li className="flex justify-between gap-3 bg-surface px-4 py-3">
-          <span className="text-body">Total</span>
-          <span className="text-body font-semibold tabular-nums">{formatRupiah(total)}</span>
+        <li className="flex items-baseline justify-between gap-3 bg-page/60 px-4 py-3 md:px-5">
+          <span className="text-body font-bold">Total</span>
+          <span className="text-figure font-extrabold tabular-nums">{formatRupiah(total)}</span>
         </li>
       </ul>
       <PayDialog payable={target} onClose={() => setTarget(null)} onPaid={load} />
@@ -133,20 +132,27 @@ function PayDialog({ payable, onClose, onPaid }: { payable: Payable | null; onCl
     <Dialog open={payable !== null} onOpenChange={(o) => !o && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle className="text-subtitle">Bayar {payable?.consignorName}</DialogTitle>
+          <DialogTitle>Bayar {payable?.consignorName}</DialogTitle>
           <DialogDescription>
             Jumlah dihitung sistem dari barang terjual. Serahkan uangnya, lalu simpan.
           </DialogDescription>
         </DialogHeader>
-        <p className="text-title font-semibold tabular-nums"><span className="stabilo">{formatRupiah(payable?.outstanding ?? 0)}</span></p>
-        <p className="text-caption text-ink-muted">
-          {payable?.schedule === "daily" ? "Dibayar dari uang laci." : "Dibayar dari kas bendahara."}
-        </p>
+        <div className="rounded-[14px] bg-page px-4 py-4">
+          <p className="text-caption font-semibold text-ink-muted">
+            {payable?.schedule === "daily" ? "Dibayar dari uang laci" : "Dibayar dari kas bendahara"}
+          </p>
+          <p className="text-display font-extrabold tracking-[-0.02em] tabular-nums">
+            <span className="stabilo">{formatRupiah(payable?.outstanding ?? 0)}</span>
+          </p>
+        </div>
         <div className="flex flex-col gap-3">
           <PhotoInput file={file} onChange={setFile} />
-          <Input placeholder="Catatan (opsional)" value={note} onChange={(e) => setNote(e.target.value)} />
+          <label className="flex flex-col gap-2">
+            <span className="text-body font-semibold">Catatan (opsional)</span>
+            <Input value={note} onChange={(e) => setNote(e.target.value)} />
+          </label>
         </div>
-        {error && <p className="text-caption text-error">{error}</p>}
+        {error && <p role="alert" className="text-caption font-medium text-error">{error}</p>}
         <DialogFooter>
           <Button onClick={handlePay} disabled={saving}>
             {saving ? "Menyimpan…" : "Sudah dibayar"}

@@ -1,35 +1,29 @@
 import { HandCoins, PackagePlus, ShoppingCart, Wallet } from "lucide-react"
-import { PageHeader } from "@/components/PageHeader"
+import { Page } from "@/components/Page"
 import { TaskCard } from "@/components/TaskCard"
 import { TodayShiftCard } from "@/features/akun/TodayShiftCard"
 import type { Profile } from "@/features/akun/types"
 import { useOnShiftToday } from "@/features/akun/useOnShift"
 import { TodayReceipts } from "@/features/stok/TodayReceipts"
+import { formatDate, todayJakarta } from "@/lib/format"
 
 export function TodayPage({ profile }: { profile: Profile }) {
   const onShift = useOnShiftToday()
   return (
-    <>
-      <PageHeader title="Hari ini" />
-      <div className="flex flex-col gap-6">
+    <Page title="Hari ini" description={formatDate(todayJakarta())} width="narrow">
+      <div className="flex flex-col gap-8">
         <TodayShiftCard userId={profile.id} onShift={onShift} />
 
         {onShift && (
-          <nav aria-label="Tugas hari ini" className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
+          <nav aria-label="Tugas hari ini" className="flex flex-col gap-3">
             <TaskCard
               primary
-              className="min-[380px]:col-span-2"
               to="/jual"
               icon={ShoppingCart}
               title="Catat penjualan"
               detail="Barang awet setiap ada pembeli. Makanan cukup isi sisanya setelah jualan selesai."
             />
-            <TaskCard
-              to="/barang"
-              icon={PackagePlus}
-              title="Barang masuk"
-              detail="Saat penitip mengantar barang."
-            />
+            <TaskCard to="/barang" icon={PackagePlus} title="Barang masuk" detail="Saat penitip mengantar barang." />
             <TaskCard
               to="/bayar-penitip"
               icon={HandCoins}
@@ -37,7 +31,6 @@ export function TodayPage({ profile }: { profile: Profile }) {
               detail="Bayar penitip makanan dari uang laci."
             />
             <TaskCard
-              className="min-[380px]:col-span-2"
               to="/kas"
               icon={Wallet}
               title="Tutup kas"
@@ -48,6 +41,6 @@ export function TodayPage({ profile }: { profile: Profile }) {
 
         <TodayReceipts />
       </div>
-    </>
+    </Page>
   )
 }

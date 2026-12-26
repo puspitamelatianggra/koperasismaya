@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
+import { RowList } from "@/components/Card"
 import { QuantityStepper } from "@/components/QuantityStepper"
+import { StateMessage } from "@/components/StateMessage"
 import { Button } from "@/components/ui/button"
 import { toUserMessage } from "@/lib/errors"
 import { formatRupiah } from "@/lib/format"
+import { cn } from "@/lib/utils"
 import { listStock, type StockLine } from "@/features/stok/api"
 import { usesLeftoverCount } from "@/features/produk/types"
 import { recordSale } from "./api"
@@ -39,6 +42,7 @@ export function SalePanel({ canRecord }: { canRecord: boolean }) {
 
   const previewTotal = sellable.reduce((sum, l) => sum + (quantities[l.product.id] ?? 0) * l.currentSalePrice, 0)
   const chosen = sellable.filter((l) => (quantities[l.product.id] ?? 0) > 0)
+  const itemCount = chosen.reduce((sum, l) => sum + (quantities[l.product.id] ?? 0), 0)
 
   async function handleSave() {
     if (chosen.length === 0) return
@@ -57,29 +61,32 @@ export function SalePanel({ canRecord }: { canRecord: boolean }) {
     }
   }
 
-  if (error) return <p className="text-body text-error">{error}</p>
-  if (!lines) return <p className="text-body text-ink-muted">Memuat barang…</p>
+  if (error) return <StateMessage kind="error" onRetry={load}>{error}</StateMessage>
+  if (!lines) return <StateMessage kind="loading">Memuat barang…</StateMessage>
   if (sellable.length === 0) {
     return (
-      <p className="rounded-[16px] border border-line bg-surface p-4 text-body text-ink-muted">
+      <StateMessage kind="empty">
         Belum ada barang awet atau jasa yang bisa dijual. Makanan ada di pilihan "Makanan (habis hari ini)".
-      </p>
+      </StateMessage>
     )
   }
 
   return (
-    <div className="flex flex-col gap-4 pb-40 md:pb-0">
-      <ul className="flex flex-col rounded-[16px] border border-line bg-card">
+    <div className="flex flex-col gap-4 pb-36 md:pb-0">
+      <RowList>
         {sellable.map((l) => {
           const qty = quantities[l.product.id] ?? 0
           const isService = l.product.kind === "service"
           return (
             <li
               key={l.product.id}
-              className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 last:border-b-0"
+              className={cn(
+                "flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-3 transition-colors md:px-5",
+                qty > 0 && "bg-surface/50",
+              )}
             >
-              <div className="min-w-0">
-                <p className="truncate text-body font-medium">{l.product.name}</p>
+              <div className="min-w-0 flex-1 basis-28">
+                <p className="text-body font-semibold">{l.product.name}</p>
                 <p className="text-caption text-ink-muted">
                   <span className="tabular-nums">{formatRupiah(l.currentSalePrice)}</span>
                   {!isService && (
@@ -99,15 +106,20 @@ export function SalePanel({ canRecord }: { canRecord: boolean }) {
             </li>
           )
         })}
-      </ul>
+      </RowList>
 
-      <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 border-t border-line bg-card px-4 py-3 md:static md:rounded-[16px] md:border">
-        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-caption text-ink-muted">Total bayar</p>
-            <p className="text-title font-semibold tabular-nums"><span className="stabilo">{formatRupiah(previewTotal)}</span></p>
+      {/* HP: menempel di atas menu bawah, bayangan menandai bilah ini melayang di atas daftar. */}
+      <div className="fixed inset-x-0 bottom-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom))] z-30 border-t border-line bg-card px-4 py-3 shadow-[0_-6px_20px_rgba(23,32,46,0.08)] md:static md:rounded-[14px] md:border md:px-5 md:py-4 md:shadow-none">
+        <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div aria-live="polite" className="min-w-0">
+            <p className="text-caption font-semibold text-ink-muted">
+              Total bayar{itemCount > 0 && <span className="tabular-nums"> · {itemCount} barang</span>}
+            </p>
+            <p className="text-figure font-extrabold tracking-[-0.02em] tabular-nums md:text-display">
+              <span className="stabilo">{formatRupiah(previewTotal)}</span>
+            </p>
           </div>
-          <Button onClick={handleSave} disabled={!canRecord || saving || chosen.length === 0}>
+          <Button onClick={handleSave} disabled={!canRecord || saving || chosen.length === 0} className="px-4 md:min-w-40">
             {saving ? "Menyimpan…" : "Simpan penjualan"}
           </Button>
         </div>

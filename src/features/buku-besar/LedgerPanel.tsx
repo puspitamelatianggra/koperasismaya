@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from "react"
 import { Plus } from "lucide-react"
+import { Card } from "@/components/Card"
+import { Section } from "@/components/Page"
+import { StateMessage } from "@/components/StateMessage"
+import { ReportLine, ReportTable, ReportTotal } from "@/components/ReportTable"
 import { Button } from "@/components/ui/button"
 import { toUserMessage } from "@/lib/errors"
-import { formatRupiah } from "@/lib/format"
 import {
   ACCOUNT_TYPE_LABELS,
   listBalances,
@@ -15,6 +18,15 @@ import { CapitalDialog } from "./CapitalDialog"
 import { JournalList } from "./JournalList"
 
 const TYPE_ORDER: AccountType[] = ["asset", "liability", "equity", "income", "expense"]
+
+/** Arti setiap kelompok akun untuk pembaca yang bukan akuntan. */
+const TYPE_MEANING: Record<AccountType, string> = {
+  asset: "Uang dan barang yang dipegang koperasi sekarang.",
+  liability: "Uang milik orang lain yang masih dipegang koperasi, misalnya hak penitip.",
+  equity: "Uang yang disetor ke koperasi sebagai modal.",
+  income: "Semua pendapatan sejak awal pencatatan. Menambah laba.",
+  expense: "Semua biaya sejak awal pencatatan. Mengurangi laba.",
+}
 
 export function LedgerPanel({ canRecordCapital }: { canRecordCapital: boolean }) {
   const [balances, setBalances] = useState<AccountBalance[] | null>(null)
@@ -35,50 +47,50 @@ export function LedgerPanel({ canRecordCapital }: { canRecordCapital: boolean })
   useEffect(load, [load])
 
   return (
-    <div className="flex flex-col gap-6">
-      {canRecordCapital && (
-        <div>
-          <Button variant="outline" onClick={() => setCapitalOpen(true)}>
-            <Plus className="size-[1.25em]" aria-hidden />
-            Catat modal
-          </Button>
-        </div>
-      )}
+    <div className="flex flex-col gap-10">
+      {error && <StateMessage kind="error" onRetry={load}>{error}</StateMessage>}
 
-      {error && <p className="text-body text-error">{error}</p>}
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-subtitle font-semibold">Saldo akun</h2>
+      <Section
+        title="Saldo akun"
+        description="Saldo setiap akun sampai hari ini."
+        actions={
+          canRecordCapital && (
+            <Button variant="outline" onClick={() => setCapitalOpen(true)}>
+              <Plus aria-hidden />
+              Catat modal
+            </Button>
+          )
+        }
+      >
         {!balances ? (
-          <p className="text-body text-ink-muted">Memuat…</p>
+          !error && <StateMessage kind="loading">Memuat saldo…</StateMessage>
         ) : (
-          <div className="flex flex-col gap-4">
+          <div className="grid items-start gap-4 @3xl:grid-cols-2">
             {TYPE_ORDER.map((type) => {
               const rows = balances.filter((b) => b.accountType === type)
               return (
-                <div key={type} className="rounded-[16px] border border-line bg-card">
-                  <p className="border-b border-line bg-surface px-4 py-2 text-caption font-medium text-ink-muted">
-                    {ACCOUNT_TYPE_LABELS[type]}
-                  </p>
-                  <ul>
-                    {rows.map((b) => (
-                      <li key={b.code} className="flex justify-between gap-3 border-b border-line px-4 py-3 last:border-b-0">
-                        <span className="text-body">{b.name}</span>
-                        <span className="text-body tabular-nums">{formatRupiah(b.balance)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <Card key={type} title={ACCOUNT_TYPE_LABELS[type]} description={TYPE_MEANING[type]} flush>
+                  <ReportTable columns={["Saldo"]} caption={`Saldo akun ${ACCOUNT_TYPE_LABELS[type]}`}>
+                    {rows.length === 0 ? (
+                      <ReportLine indent={false} label="Belum ada akun" values={[null]} muted />
+                    ) : (
+                      rows.map((b) => <ReportLine key={b.code} indent={false} label={b.name} values={[b.balance]} />)
+                    )}
+                    <ReportTotal
+                      label={`Total ${ACCOUNT_TYPE_LABELS[type].toLowerCase()}`}
+                      values={[rows.reduce((s, b) => s + b.balance, 0)]}
+                    />
+                  </ReportTable>
+                </Card>
               )
             })}
           </div>
         )}
-      </section>
+      </Section>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="text-subtitle font-semibold">Jurnal terbaru</h2>
-        {!entries ? <p className="text-body text-ink-muted">Memuat…</p> : <JournalList entries={entries} />}
-      </section>
+      <Section title="Jurnal terbaru" description="50 jurnal terakhir.">
+        {!entries ? !error && <StateMessage kind="loading">Memuat jurnal…</StateMessage> : <JournalList entries={entries} />}
+      </Section>
 
       <CapitalDialog open={capitalOpen} onOpenChange={setCapitalOpen} onSaved={load} />
     </div>

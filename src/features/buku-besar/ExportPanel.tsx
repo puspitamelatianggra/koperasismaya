@@ -1,6 +1,8 @@
 import { useState } from "react"
 import { Download } from "lucide-react"
 import { toast } from "sonner"
+import { Card } from "@/components/Card"
+import { StatusText } from "@/components/StatusText"
 import { Button } from "@/components/ui/button"
 import { toUserMessage } from "@/lib/errors"
 import { formatDateTime } from "@/lib/format"
@@ -24,27 +26,29 @@ export function ExportPanel() {
   }
 
   return (
-    <section className="flex flex-col gap-3 rounded-[16px] border border-line bg-card p-4">
-      <h2 className="text-subtitle font-semibold">Ekspor data</h2>
-      <p className="text-body text-ink-muted">
-        Supabase gratis tidak punya backup otomatis. Ekspor setiap minggu dan sebelum libur panjang, lalu simpan filenya
-        di tempat aman.
-      </p>
-      <p className="text-caption text-ink-muted">
-        {last ? (
-          <>
-            Terakhir diekspor dari perangkat ini: <span className="tabular-nums">{formatDateTime(last)}</span>
-          </>
-        ) : (
-          "Belum pernah diekspor dari perangkat ini."
-        )}
-      </p>
-      <div>
-        <Button variant="outline" onClick={handleExport} disabled={progress !== null}>
-          <Download className="size-[1.25em]" aria-hidden />
-          {progress ? `Mengunduh ${progress.done + 1}/${progress.total}…` : "Unduh semua data"}
-        </Button>
+    <Card title="Ekspor data" className="max-w-2xl">
+      <div className="flex flex-col gap-4">
+        <p className="text-body">
+          Supabase gratis tidak punya backup otomatis. Ekspor setiap minggu dan sebelum libur panjang, lalu simpan
+          filenya di tempat aman.
+        </p>
+        <p className="text-body">
+          {last ? (
+            <span className="text-ink-muted">
+              Terakhir diekspor dari perangkat ini:{" "}
+              <b className="text-ink tabular-nums">{formatDateTime(last)}</b>
+            </span>
+          ) : (
+            <StatusText tone="warning">Belum pernah diekspor dari perangkat ini.</StatusText>
+          )}
+        </p>
+        <div>
+          <Button onClick={handleExport} disabled={progress !== null} aria-live="polite">
+            <Download aria-hidden />
+            {progress ? `Mengunduh ${progress.done + 1}/${progress.total}…` : "Unduh semua data (zip)"}
+          </Button>
+        </div>
       </div>
-    </section>
+    </Card>
   )
 }

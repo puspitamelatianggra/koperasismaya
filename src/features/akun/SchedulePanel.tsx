@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { toast } from "sonner"
 import { FormField } from "@/components/FormField"
+import { StateMessage } from "@/components/StateMessage"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -40,7 +41,7 @@ export function SchedulePanel({ canEdit }: { canEdit: boolean }) {
   const [editingDate, setEditingDate] = useState<string | null>(null)
 
   const nameOf = useCallback(
-    (id: string | null) => (id ? (staff.find((s) => s.id === id)?.fullName ?? "Guru") : "—"),
+    (id: string | null) => (id ? (staff.find((s) => s.id === id)?.fullName ?? "Guru") : "tidak ada"),
     [staff],
   )
 
@@ -63,66 +64,78 @@ export function SchedulePanel({ canEdit }: { canEdit: boolean }) {
   const shiftOn = (date: string) => shifts?.find((s) => s.shiftDate === date) ?? null
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between gap-2">
-        <Button variant="outline" size="icon" aria-label="Minggu sebelumnya" onClick={() => setWeekOf(addDays(weekOf, -7))}>
-          <ChevronLeft className="size-[1.25em]" />
-        </Button>
-        <div className="text-center">
-          <p className="text-body font-medium">Minggu {formatDate(days[0] ?? weekOf)}</p>
-          {!days.includes(today) && (
-            <button type="button" className="text-caption text-ink-muted underline" onClick={() => setWeekOf(today)}>
-              Kembali ke minggu ini
-            </button>
-          )}
-        </div>
-        <Button variant="outline" size="icon" aria-label="Minggu berikutnya" onClick={() => setWeekOf(addDays(weekOf, 7))}>
-          <ChevronRight className="size-[1.25em]" />
-        </Button>
-      </div>
-
-      {error && <p className="text-body text-error">{error}</p>}
-
-      <ul className="flex flex-col rounded-[16px] border border-line bg-card">
-        {days.map((date) => {
-          const shift = shiftOn(date)
-          return (
-            <li key={date} className="border-b border-line last:border-b-0">
+    <div className="flex flex-col gap-8">
+      <section className="flex flex-col gap-3" aria-label="Jadwal minggu ini">
+        <div className="flex items-center justify-between gap-2">
+          <Button variant="outline" size="icon" aria-label="Minggu sebelumnya" onClick={() => setWeekOf(addDays(weekOf, -7))}>
+            <ChevronLeft className="size-[1.25em]" aria-hidden />
+          </Button>
+          <div className="flex min-w-0 flex-col items-center text-center">
+            <h2 className="text-body font-bold">Minggu {formatDate(days[0] ?? weekOf)}</h2>
+            {!days.includes(today) && (
               <button
                 type="button"
-                disabled={!canEdit}
-                onClick={() => setEditingDate(date)}
-                className={cn(
-                  "flex min-h-16 w-full flex-col items-start gap-1 px-4 py-3 text-left",
-                  canEdit && "hover:bg-surface",
-                  date === today && "bg-surface",
-                )}
+                className="min-h-11 text-caption font-semibold text-primary underline underline-offset-4"
+                onClick={() => setWeekOf(today)}
               >
-                <span className="text-body font-medium">
-                  {formatDate(date)}
-                  {date === today && <span className="text-caption text-ink-muted"> · Hari ini</span>}
-                </span>
-                {shifts === null ? (
-                  <span className="text-caption text-ink-muted">Memuat…</span>
-                ) : shift ? (
-                  <span className="text-caption">
-                    Utama: {nameOf(shift.mainUserId)} · Pengganti: {nameOf(shift.backupUserId)}
-                  </span>
-                ) : (
-                  <span className="text-caption text-ink-muted">Belum ada jadwal</span>
-                )}
+                Kembali ke minggu ini
               </button>
-            </li>
-          )
-        })}
-      </ul>
+            )}
+          </div>
+          <Button variant="outline" size="icon" aria-label="Minggu berikutnya" onClick={() => setWeekOf(addDays(weekOf, 7))}>
+            <ChevronRight className="size-[1.25em]" aria-hidden />
+          </Button>
+        </div>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="text-subtitle font-semibold">Perubahan terakhir</h2>
+        {error && <StateMessage kind="error" onRetry={load}>{error}</StateMessage>}
+
+        <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-[14px] border border-line bg-card">
+          {days.map((date) => {
+            const shift = shiftOn(date)
+            return (
+              <li key={date}>
+                <button
+                  type="button"
+                  disabled={!canEdit}
+                  onClick={() => setEditingDate(date)}
+                  className={cn(
+                    "flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left disabled:cursor-default disabled:opacity-100 md:px-5",
+                    canEdit && "hover:bg-surface/50",
+                    date === today && "bg-surface/60",
+                  )}
+                >
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
+                    <span className="flex flex-wrap items-center gap-2 text-body font-bold">
+                      {formatDate(date)}
+                      {date === today && (
+                        <span className="rounded-[6px] bg-primary px-1.5 text-caption font-bold text-white">Hari ini</span>
+                      )}
+                    </span>
+                    {shifts === null ? (
+                      <span className="text-caption text-ink-muted">Memuat…</span>
+                    ) : shift ? (
+                      <span className="text-caption">
+                        <span className="text-ink-muted">Utama</span> <b>{nameOf(shift.mainUserId)}</b>
+                        <span className="text-ink-muted"> · Pengganti</span> <b>{nameOf(shift.backupUserId)}</b>
+                      </span>
+                    ) : (
+                      <span className="text-caption font-semibold text-warning">Belum ada jadwal</span>
+                    )}
+                  </span>
+                  {canEdit && <span className="shrink-0 text-caption font-semibold text-primary">Ubah</span>}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-subtitle font-bold">Perubahan terakhir</h2>
         {changes.length === 0 ? (
-          <p className="text-caption text-ink-muted">Belum ada perubahan.</p>
+          <p className="text-body text-ink-muted">Belum ada perubahan.</p>
         ) : (
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-col gap-2.5">
             {changes.map((c) => (
               <li key={c.id} className="text-caption">
                 <span className="tabular-nums text-ink-muted">{formatDateTime(c.changedAt)}</span> ·{" "}

@@ -13,10 +13,10 @@ const Toaster = ({ ...props }: ToasterProps) => {
       theme="light"
       className="toaster group"
       icons={{
-        success: <CircleCheckIcon className="size-4 text-success" />,
+        success: <CircleCheckIcon className="size-5 text-success" />,
         info: <InfoIcon className="size-4" />,
-        warning: <TriangleAlertIcon className="size-4 text-warning" />,
-        error: <OctagonXIcon className="size-4 text-error" />,
+        warning: <TriangleAlertIcon className="size-5 text-warning" />,
+        error: <OctagonXIcon className="size-5 text-error" />,
         loading: <Loader2Icon className="size-4 animate-spin" />,
       }}
       style={
@@ -24,7 +24,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
           "--normal-bg": "var(--bg-card)",
           "--normal-text": "var(--text-primary)",
           "--normal-border": "var(--border-default)",
-          "--border-radius": "8px",
+          "--border-radius": "12px",
         } as React.CSSProperties
       }
       {...props}
